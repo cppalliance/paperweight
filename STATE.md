@@ -19,6 +19,7 @@ V1 is archived untouched in [2026-12-30-v1/](2026-12-30-v1/README.md) (git tag `
 
 ## Remaining gate (no model runs yet)
 
-1. Confirm or override the four edge-case defaults in [RUBRIC.md](RUBRIC.md) (`problem`, `adoption_cost`, `checkable_artifact`, `field_experience`).
-2. Confirm the direct-vs-indirect beneficiary wording in [PRINCIPLES.md](PRINCIPLES.md) and the candidate rule in [AGENTS.md](AGENTS.md).
-3. Select and freeze a fresh stratified V2 holdout manifest (including `> 65 KB` papers in both tracks) and record human passage labels before any V2 model run.
+1. Resolve the four edge-case defaults in [RUBRIC.md](RUBRIC.md) (`problem`, `adoption_cost`, `checkable_artifact`, `field_experience`) after prose review of the V1 holdout split quotes.
+2. Select and freeze a fresh stratified V2 holdout manifest (including `> 65 KB` papers in both tracks) and record human passage labels before any V2 model run.
+
+`PRINCIPLES.md` and `AGENTS.md` (including the pre-run sign-off rule, Entry 002) are approved. Commits and tag `v1` stay local until the holdout manifest is ready.

@@ -33,3 +33,12 @@
 4. **Triage:** Added `early_design` as a fourth label for exploratory or feedback papers without proposed wording (such as P1635R0, P2685R0, and P2481R0), distinct from administrative `not_proposal` documents.
 
 **Still awaiting PI sign-off before any V2 model run:** Four proposed edge-case defaults in [RUBRIC.md](RUBRIC.md) (`problem`, `adoption_cost`, `checkable_artifact`, `field_experience`), the beneficiary-reach wording in [PRINCIPLES.md](PRINCIPLES.md), the candidate rule in [AGENTS.md](AGENTS.md), and the fresh stratified V2 holdout manifest (including papers over 65,000 bytes) with pre-run human labels.
+
+## 2026-12-30 | 002 | Approve PRINCIPLES.md wording and AGENTS.md gate rule
+
+**PI approvals:**
+- Accepted the direct-vs-indirect beneficiary wording in [PRINCIPLES.md](PRINCIPLES.md) (no edits needed).
+- Accepted the candidate rule into [AGENTS.md](AGENTS.md): *"Pause before any model run until the investigator signs off on changes to `PRINCIPLES.md`, `RUBRIC.md`, or the holdout manifest."*
+- Kept repository local until the V2 holdout manifest is ready.
+
+**Held for prose review.** The investigator asked to review the four edge-case defaults in [RUBRIC.md](RUBRIC.md) (`problem`, `adoption_cost`, `checkable_artifact`, `field_experience`) against the exact V1 holdout split quotes before locking them.

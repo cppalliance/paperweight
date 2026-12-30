@@ -12,7 +12,7 @@ These are our expectations for a first proposal. They guide what we investigate.
 
 **What changes if WG21 acts?** Show the same task with the proposal. Compare that outcome with what users could reasonably expect if WG21 did nothing. Libraries, tools, and programming practices can keep improving while the standard stands still.
 
-**How widely are the benefits distributed?** *(Needs PI wording review from V1.)* Identify who benefits directly and indirectly. Describe how much they gain and what evidence shows the reach of that benefit across independent users, organizations, and application domains. Explain whether the benefit grows as adoption increases. For example, few programmers write allocators, but improvements to an allocator can benefit everyone who uses a container built on it.
+**How widely are the benefits distributed?** Identify who benefits directly and indirectly. Describe how much they gain and what evidence shows the reach of that benefit across independent users, organizations, and application domains. Explain whether the benefit grows as adoption increases. For example, few programmers write allocators, but improvements to an allocator can benefit everyone who uses a container built on it.
 
 ### Why this remedy, and why this much?
 

@@ -17,7 +17,8 @@ Vinnie Falco is the principal investigator. You are the research assistant. Star
 - Never ask a model to return structured data as text; have it call an `adhoc` stop tool and let Lua validate and return the structured data.
 - Never run the same inference multiple times to vote away variance; earn repeatability in a single pass through sharper decomposition and unambiguous criteria.
 - Commit each conclusion with the evidence needed to reproduce it.
+- Pause before any model run until the investigator signs off on changes to `PRINCIPLES.md`, `RUBRIC.md`, or the holdout manifest.
 
 ## Candidate rule
 
-Pause before any model run until the investigator signs off on changes to `PRINCIPLES.md`, `RUBRIC.md`, or the holdout manifest.
+None pending.
