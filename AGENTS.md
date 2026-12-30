@@ -18,7 +18,8 @@ Vinnie Falco is the principal investigator. You are the research assistant. Star
 - Never run the same inference multiple times to vote away variance; earn repeatability in a single pass through sharper decomposition and unambiguous criteria.
 - Commit each conclusion with the evidence needed to reproduce it.
 - Pause before any model run until the investigator signs off on changes to `PRINCIPLES.md`, `RUBRIC.md`, or the holdout manifest.
+- Always report counts with their denominator (for example 12/330) and define non-obvious metrics when first logged.
 
 ## Candidate rule
 
-Always report counts with their denominator (for example 12/330) and define non-obvious metrics when first logged.
+None pending.

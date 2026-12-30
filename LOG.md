@@ -202,3 +202,15 @@ The denominator is the number of accepted stop-tool submissions (`1` triage call
 - **Pooled Experiments 011 + 013 (`42` doc runs per arm):** `direct` `19/462` (`4.1%`), `hybrid_dossier` `16/462` (`3.5%`).
 
 Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDINGS.md), and [STATE.md](STATE.md) to print and display denominators alongside retry counts.
+
+## 2026-12-30 | 016 | Pre-registration: Gemini Helium vs DeepSeek V4 Flash on Joaquín's 10 papers
+
+**Accepted rule.** PI approved adding *"Always report counts with their denominator (for example 12/330) and define non-obvious metrics when first logged."* to [AGENTS.md](AGENTS.md).
+
+**Question.** Does the remaining `5/100` instability in Experiment 013 `direct` (`future_evolution` `8/10`, `adoption_cost` `9/10`, `why_standard` `9/10`, `checkable_artifact` `9/10`, `P3045R9` triage flip) come from `runpod/deepseek-v4-flash` or from ambiguous rubric wording?
+
+**Design.** Single-variable model swap using [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) unmodified (`context_mode = "direct"`, untouched provider defaults) on Joaquín's 10 legacy papers (`19-431 KB`, [joaquin-10-hashes.json](joaquin-10-hashes.json)), comparing `gemini/gemini-helium` (`context` `1,048,576`, `thinking: always`, `default_effort: high`) against Experiment 013's `runpod/deepseek-v4-flash` `direct` baseline (`3` single-pass runs, `30` doc runs, `330` accepted stop-tool submissions). Avoids circularity with Experiment 008's parent-model reference labels.
+
+**Predictions / diagnostics:**
+- If `gemini/gemini-helium` hits `10/10` on `future_evolution` and `>= 98/100` overall repeatability, DeepSeek is the bottleneck.
+- If `gemini/gemini-helium` flips on the same papers/criteria (`future_evolution`, `P3045R9` triage, `P3091R6`), rubric ambiguity is the bottleneck and a bigger model alone will not fix it.
