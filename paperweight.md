@@ -220,7 +220,7 @@ local COMMON = {
   {
     id = "alternatives",
     label = "External competing alternatives",
-    rule = "Does the paper name at least one EXTERNAL competing design, prior WG21 proposal, or existing ecosystem library/language approach (beyond simply doing nothing) AND state a concrete difference, tradeoff, limitation, or reason for preferring one over the other? The single `quote` must contain both the external alternative (or direct reference to it) and the stated comparison/tradeoff. Exclude: (1) internal naming, parameter, or spelling tweaks inside this proposal's own design, and (2) bare citations or bibliography entries without a stated comparison.",
+    rule = "Does the paper compare its proposed design against at least one concrete ALTERNATIVE approach for the same problem - an external competing design, another WG21 proposal, an existing `std::` or ecosystem library/language facility, a modified existing `std::` type (vs adding a new type), or an earlier revision's distinct mechanism - AND state a concrete difference, tradeoff, limitation, or reason for preferring one over the other? The single `quote` must contain both the alternative and the stated tradeoff or reason. Exclude: (1) background history merely explaining how current C++ or a past adopted paper works without comparing a competing alternative, (2) citing a precedent solely to imitate it ('follow the example of X') with no rejected alternative or tradeoff, (3) internal naming, parameter, or spelling tweaks inside this proposal's own design, and (4) bare citations or bibliography entries without a stated comparison.",
   },
   {
     id = "scope_restraint",

@@ -378,3 +378,9 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
   - `P2287R6`: Astra `[1,1,1] -> [1,1,1]`, Helium `low` `[0,1,1] -> [1,1,1]` (same prior-revision `b1` passage).
   - `P2930R0` (control): `[1,1,1] -> [1,1,1]` on both.
 - **Overfitting caveat:** These 5 papers informed the edit; `alternatives` wording stays in [experiments/028-alternatives.md](experiments/028-alternatives.md) pending PI sign-off to fold into [paperweight.md](paperweight.md) and [RUBRIC.md](RUBRIC.md). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).
+
+## 2026-12-30 | 030 | Fold Exp 028 `alternatives` wording into `paperweight.md` and `RUBRIC.md`, push to `origin`
+
+**PI sign-off.** Approved folding [experiments/028-alternatives.md](experiments/028-alternatives.md)'s tightened `alternatives` wording into [paperweight.md](paperweight.md) and [RUBRIC.md](RUBRIC.md) (also syncing `early_design` and `future_evolution` from Entry 018 into [RUBRIC.md](RUBRIC.md) so the rubric doc matches [paperweight.md](paperweight.md)), committing, and pushing `master` to `origin`.
+
+**Verification.** `runvil_check` on [paperweight.md](paperweight.md) passed with zero warnings. Out-of-sample check of the tightened `alternatives` wording on a fresh untouched batch remains optional future work.
