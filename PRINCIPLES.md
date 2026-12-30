@@ -10,6 +10,8 @@ These are our expectations for a first proposal. They guide what we investigate.
 
 **What changes if WG21 acts?** Show the same task with the proposal. Compare that outcome with what users could reasonably expect if WG21 did nothing. Libraries, tools and programming practices can keep improving while the standard stands still.
 
+**How widely are the benefits distributed?** Identify who benefits directly and indirectly. Describe how much they gain and what evidence shows the reach of that benefit across independent users, organizations and application domains. Explain whether the benefit grows as adoption increases. For example, few programmers write allocators, but improvements to an allocator can benefit everyone who uses a container built on it.
+
 **What informed the design?** Describe the alternatives considered, what the author learned from trying or studying them, and what the proposed choice costs users or implementers. Identify assumptions that still need testing. At first submission, an account of an unsuccessful attempt can be as informative as a demonstration that works.
 
 ## 2. Library proposals
@@ -17,6 +19,8 @@ These are our expectations for a first proposal. They guide what we investigate.
 **Why would users benefit from a standard facility over an independently distributed library?** An author can often publish a library and let users adopt it without changing compilers. We want to know how far that route gets them.
 
 For example, two libraries might each provide a perfectly usable type for the same concept. Show where a caller must convert between them, what gets lost, and how a shared type would change that interaction. If the obstacle is distribution, describe who cannot use the library and why standard distribution would help.
+
+The narrower the population served, the stronger the case for independent distribution. If a facility primarily serves one organization or a specialized industry, explain why including it in the standard library benefits the wider C++ community.
 
 Where implementations exist, describe who tried them, what they built and what changed as a result. Adoption can establish demand. The separate question is what those users still need from WG21.
 

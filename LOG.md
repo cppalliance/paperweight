@@ -13,3 +13,7 @@
 ## 2026-12-30 | 001 | Starting position
 
 **Design decision.** Record [our expectations](PRINCIPLES.md) before labeling papers. Both kinds of proposal should explain what standardization changes. We expect different opportunities to gather experience because trying a compiler fork can require replacing a project's toolchain. This is a starting assumption. Future entries will track passages that challenge it or reveal forms of evidence we missed.
+
+## 2026-12-30 | 002 | Reach of the benefit
+
+**Design decision.** The investigator identified a gap: evidence of a large gain for one organization says little about who else benefits. We added reach, magnitude and the effect of wider adoption to [the principles](PRINCIPLES.md). Counting only direct users could understate the reach of infrastructure such as allocators. Readers decide whether the reach warrants standardization.
