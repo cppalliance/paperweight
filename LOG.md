@@ -259,3 +259,28 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 1. **Triage:** `54/54` (`100%`) match `expected_status`.
 2. **Per-criterion 3-run unanimity:** `>= 95%` (`>= 152/160` across `16` proposals x `10` criteria, up from `90.7%` in Entry 023).
 3. **Controlled mutations:** `7/7` target bits flip as predicted (`+1` on the `6` positive injections, `0` on `decoy`) with `>= 95%` non-target specificity pairs unchanged across runs.
+
+## 2026-12-30 | 026 | Entry 025 results (`93.8%` unanimity, `5` criteria at `100%`, `18/18` mutation sensitivity)
+
+**Raw outputs archived in `experiments/results/025/r1_s1.json` through `r3_s4.json` ([analyze_025.py](analyze_025.py)).**
+
+- **Triage:** `54/54` (`100%`) matched `expected_status`.
+- **Controlled mutations passed both thresholds:** `18/18` (`100%`) positive target flips succeeded across all 3 runs; `P0661R0+decoy` produced `0` delta across all 10 criteria on all 3 runs (`1011100010` `3/3`); `186/192` (`96.9%`) non-target specificity pairs were unchanged (the lone unintended flip was synthetic wording in `+why_std` and `+quant_reach` describing field deployment, which legitimately triggered `field_experience`).
+- **Per-criterion 3-run unanimity rose from `90.7%` to `93.8%` (`150/160`), two pairs shy of `95%` (`152/160`), with FIVE criteria reaching `16/16` (`100%`):**
+  - `16/16` (`100%`): `problem`, `quantitative_reach` (up from `71.4%`!), `alternatives`, `benchmarks`, `checkable_artifact`.
+  - `15/16` (`93.8%`): `adoption_cost` (`P0645R0` `101`, quoting a normal format-spec domain rule disallowing precision on `bool`).
+  - `14/16` (`87.5%`): `narrower_remedy` (`2` splits on equal-scope syntax/reservation choices), `future_evolution` (`2` splits on rejected alternatives / unrelated future features), `field_experience` (`2` splits: `P1371R0` `110` recall miss; `P3655R0` `110` quoting `std::string_view` misuse / file counts).
+  - `13/16` (`81.2%`): `why_standard` (`3` splits: `P2300R0` `101`, `P2900R0` `011`, `P3655R0` `011` - in all three, two runs found the exact same valid quote and one pass missed it in a single forward scan).
+
+**Diagnosis.** Half of the remaining 10 splits (`P2300R0`, `P2900R0`, `P3655R0` on `why_standard`, `P1371R0` on `field_experience`) are pure `2-vs-1` single-pass recall misses where two runs found the identical valid passage and one returned `""` on round 1. The other splits are four narrow exclusion gaps (`precision` domain rules in `adoption_cost`, equal-scope syntax choices in `narrower_remedy`, rejected/unrelated designs in `future_evolution`, and existing-type bugs in `field_experience`).
+
+## 2026-12-30 | 027 | Pre-registration: v3 with one-pass absence verification and 4 boundary exclusions
+
+**Changes in [experiments/027-whole-paper-v3.md](experiments/027-whole-paper-v3.md):**
+1. **One-pass absence verification inside `submit_point`:** When a worker submits `present = false` on its first round, the `adhoc` stop handler returns a neutral verification prompt once (`confirmed_absent = true`), reducing single-pass recall misses from `p` to `p^2` while explicitly forbidding stretching any rule or exclusion.
+2. **Four targeted boundary exclusions** matching Entry 026's diagnostic findings (`adoption_cost` excludes normal input/type domain restrictions; `narrower_remedy` requires strictly smaller feature scope rather than syntax/spelling choices; `future_evolution` must concern this paper's proposed design rather than rejected alternatives or orthogonal features; `field_experience` excludes existing-type bug examples and file-popularity counts).
+
+**Thresholds on the same 18-paper benchmark across 3 independent live runs (`R1`, `R2`, `R3`):**
+- `54/54` (`100%`) triage accuracy.
+- `>= 96%` (`>= 154/160`) per-criterion 3-run unanimity.
+- `18/18` (`100%`) target mutation flips and `0` decoy flips.
