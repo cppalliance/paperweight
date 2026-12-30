@@ -25,7 +25,6 @@ mailing,paper,area,feature
 2022-10,P2668R0,language,Role-based parameter passing
 2022-10,P2685R0,language,Scoped allocator support
 2023-10,P2900R0,language,Contracts for C++
-2023-12,P3038R0,language,Safety profiles
 2023-12,P3072R0,library,Thread attributes
 2023-12,P3074R0,language,Constexpr union lifetime
 2024-10,P3394R0,language,Reflection annotations

@@ -77,3 +77,7 @@
 ## 2026-12-30 | 009 | Replace the networking comparison
 
 Moved P4240R0 to `controls.csv`. Commit `f175abe` preserves the original cohort. Selected P3999R0 from the same December mailing for its proposed guaranteed tail call semantics (254-272) and wording (650-831). Lines 941-973 discuss GCC prototype experience. The new extract retains 889 of 1,021 lines. Rebuild both manifests as described in [SCREENING.md](SCREENING.md). Earlier observations refer to the original sample.
+
+## 2026-12-30 | 010 | Eligibility review
+
+Reviewed the stated purpose of all 38 candidates. P3038R0 explicitly stops short of a standards proposal (14, 26). Moved it to controls. P2685R0 seeks feedback before a full proposal (23-25). P1635R0 explores a proof of concept alongside an existing effort (17, 270, 282). Keep both as borderline candidates for studying eligibility, separate from clear positives. A first-submission gate should distinguish the action requested from the maturity of the design. The resulting 37 candidates still cover each year with three or four papers.
