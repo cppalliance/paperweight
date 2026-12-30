@@ -224,3 +224,17 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 - **Cross-model majority-vote agreement:** **`95/100` (`95.0%`)**; four papers (`P2728R14`, `P0260R20`, `P1040R11`, `P2719R7`) produced identical 10-bit vectors on `6/6` runs across both unrelated model families.
 - **Disagreements (`5/100`):** 3 were `future_evolution` (`P3045R9` DeepSeek right on `'L'` reservation; `P3091R6` and `P3100R8` Helium right rejecting current `optional` and pending design options), 1 was `P2826R4` `scope_restraint` (DeepSeek right on explicit recursion exclusion), and 1 was `P3100R8` `checkable_artifact` (P3850 prototype reference). Both models flagged `P3045R9` as `early_design` (`2/3` DeepSeek, `3/3` Helium).
 - **Conclusion:** A frontier thinking model improves formatting hygiene (`0/330` retries), quote stability (`29/60` vs `21/63`), and triage unanimity (`10/10`), yet does not eliminate single-check whole-paper flips (`7/10` vs `7/10`) and is stricter on borderline disclosures. `future_evolution` drove `3/5` cross-model disagreements. Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).
+
+## 2026-12-30 | 018 | Pre-registration: tightened future_evolution and early_design (dual-model)
+
+**Standing rule recorded in [AGENTS.md](AGENTS.md).** Until the PI says otherwise, run every experiment separately on both `runpod/deepseek-v4-flash` and `gemini/gemini-helium`.
+
+**Note on PI's Helium+RAG spot-check idea (deferred to a separate experiment so variables stay isolated):** Re-checking only `false` answers with a stronger model risks V1 Entry 028's one-sided recall-vs-FP shift, and Helium was *stricter* than DeepSeek in Exp 016. Testing Helium+RAG specifically as a *quote verifier on `true` hits* is logged as a clean follow-up hypothesis after Experiment 018.
+
+**Two surgical wording edits in [experiments/018-tightened.md](experiments/018-tightened.md) (all other criteria and logic unchanged from `011-extreme-ablation.md`):**
+1. **`future_evolution`:** Explicitly admit (b) reserving a syntax slot/specifier/token for a named future capability and (c) stating an ABI choice cannot be changed later without breaking ABI; explicitly exclude leveraging existing C++ features (`std::optional`), pending unchosen options (`Options C and D`), and alternative designs (`we could instead introduce`).
+2. **`early_design` triage:** Clarify that a formal `Proposed Wording` section overrides stale introductory feedback notes, while an explicit `"incomplete... gather early feedback"` disclaimer with *no* formal wording stays `early_design` (so `P3045R9`, which genuinely has no formal wording section and keeps that note on line 200, is faithfully expected to stay `early_design`).
+
+**Design and predictions (Joaquín's 10 papers, `direct` mode, 3 single-pass runs per model = `60` doc runs, `660` accepted submissions total):**
+- Baseline comparison: Exp 013 DeepSeek (`95/100` rep, `8/10` `future_evolution`, `12/330` retries, `95/100` cross-model agreement) and Exp 016 Helium (`97/100` rep, `10/10` `future_evolution` with `0/10` pos, `0/330` retries).
+- **Predictions:** (1) `future_evolution` cross-model agreement rises from `7/10` to `>= 9/10` (both models marking `P2728R14 = 1`, `P3045R9 = 1`, `P3091R6 = 0`, `P3100R8 = 0`, `P2806R5 = 0`); (2) overall cross-model majority-vote agreement rises above `95/100`; (3) DeepSeek `future_evolution` repeatability improves from `8/10` to `>= 9/10`.
