@@ -52,3 +52,14 @@
 **Test.** Run `python extract.py` then `python check_examples.py`. The first command verified 38 source hashes and range bounds. The second found every line of all 12 spans in the selections. The exact spans are in [the check](check_examples.py).
 
 **Limit.** This checks known examples across seven papers. Some were discovered through the extracts themselves. Use this as a regression check, not an estimate of recall.
+
+## 2026-12-30 | 007 | What is the language proposal comparing against?
+
+**Method.** Targeted search and contextual reads across the language candidates. Labels apply to the cited original Markdown passages only.
+
+- P1985R0 (108-110) says a general trait is impossible to write today and shows how the proposal enables it. P3628R0 (64-76) explains where `goto` and early return fail.
+- P2662R0 (26-28) names working alternatives and identifies complexity and compiler throughput costs. P1112R0 (28-32) describes the readability cost of manual layout. Both attempt a comparison even without quantifying the cost.
+- P3394R0 (17, 29-37) compares against a workaround built on proposed reflection. That answers a design question distinct from what users can do today.
+- P2900R0 (16) describes benefits of annotations. A reader would have to supply the comparison with assertion libraries.
+
+**Decision.** Record the alternative the author names. Both a stated cost and an expressibility limit can explain why existing practice falls short. Keep a benefit alone as a negative control for an explicit comparison. Test passages before applying these distinctions to whole papers.
