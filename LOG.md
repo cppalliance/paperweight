@@ -338,3 +338,16 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 **Conclusions driving Entry 032:**
 1. **Preserve surrounding section context via adaptive `rag` + `std/read` investigation (`> 40 KB` papers):** Papers `<= 40 KB` fit directly in context with full section structure intact; papers `> 40 KB` should be indexed in Runvil's `rag` plugin (`hybrid` BM25 + local CPU BGE embeddings) and explored by a child task armed with `rag.query` and `std/read` line-range reads so no passage is judged out of context and no `175 KB` monolith floods the prompt.
 2. **Replace `narrower_remedy` with `scope_restraint` (explicitly excluded/deferred scope):** Instead of asking the model to judge which of two designs is "smaller", check whether the author explicitly names a concrete related capability, case or extension that *this* proposal deliberately excludes/omits/defers from standardization and states why.
+
+## 2026-12-30 | 032 | Pre-registration: adaptive RAG + std/read investigator and scope_restraint (`19` papers)
+
+**Architecture ([experiments/032-rag-paperweight.md](experiments/032-rag-paperweight.md)).**
+- Single pass per criterion (`10` child tasks total, zero multi-sample voting, provider-default `temperature` untouched).
+- **Papers `<= 40 KB` (`GradeDirect`, `15` of `19` benchmark files):** Graded directly in one `models.loop()` with full section context preserved.
+- **Papers `> 40 KB` (`InvestigateLarge`, `P1371R0` 51 KB, `P1144R0` 58 KB, `P2300R0` 171 KB, `P2392R0` 175 KB):** Indexed once in Runvil's `rag` plugin (`method = "hybrid"`, `chunk_chars = 1400`, `overlap = 200`) and staged in `.papers/vfs/` for `std/read`. Each child task starts with the full section outline (`L<n>:` line numbers) plus top-6 hybrid `rag.query` hits with line spans, and can call `search_paper` (`rag.query`) and `read_lines` (`std/read`) to inspect full surrounding section context before calling `submit_point(quote, present)`.
+- **Criterion update:** Replaced `narrower_remedy` (`75%`) with `scope_restraint` (explicitly naming a related feature/case deliberately excluded or deferred from this proposal and why), and added `P0661R0+scope_restraint` to [whole-paper-fixtures-v3.json](whole-paper-fixtures-v3.json) (`19` papers total: `2` controls, `9` R0 proposals, `8` mutations/decoys).
+
+**Pre-registered thresholds across 3 independent single-pass runs (`R1`, `R2`, `R3` = `57` full-paper evaluations, `170` proposal-criterion pairs):**
+1. **Triage:** `57/57` (`100%`).
+2. **Per-criterion 3-run unanimity (single pass):** `>= 95%` (`>= 162/170`).
+3. **Controlled mutations:** `21/21` (`100%`) positive target flips across all 7 positive mutations (`why_std`, `benchmarks` x2, `quant_reach`, `future_evo` x2, `scope_restraint`), `0` decoy flips, and `>= 96%` non-target specificity.

@@ -12,6 +12,6 @@ Paperweight asks which questions a WG21 proposal attempts to answer. A weak answ
 
 ## Active inquiry
 
-1. **Multi-sample voting (`Entry 029`) canceled and banned in [AGENTS.md](AGENTS.md).** Every inference step must run once.
-2. **Run Entry 030** ([experiments/030-extract-verify.md](experiments/030-extract-verify.md)): single-pass two-stage decomposition (`ExtractCandidates` over deterministic `<= 35 KB` section-aligned windows -> `VerifyCandidates` in isolated short context where Entry 020 achieved `100%` 3-run repeatability).
-3. **Audit any remaining split criterion**, drop or rewrite any criterion that cannot clear `>= 95%` single-pass unanimity, score all 37 R0 candidates, freeze, and run the untouched 12-paper `validation.csv` holdout once.
+1. **Entry 030/031 showed context-free sentence snipping degraded `checkable_artifact` (`100% -> 81.2%`) and retired `narrower_remedy` (`75%` across four formulations).**
+2. **Run Entry 032** ([experiments/032-rag-paperweight.md](experiments/032-rag-paperweight.md)): single-pass adaptive scorer (`<= 40 KB` direct full context; `> 40 KB` indexed via Runvil `rag` hybrid search + `std/read` line-range child investigation) with `scope_restraint` across 19 full documents (`57` runs, `170` proposal-criterion pairs).
+3. **If Entry 032 clears `>= 95%` single-pass unanimity:** score all 37 R0 candidates, inspect the mailing distribution, freeze `paperweight.md`, and run the untouched 12-paper `validation.csv` holdout once.
