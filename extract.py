@@ -6,7 +6,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 out = root / ".papers/extracts"
 out.mkdir(parents=True, exist_ok=True)
-for row in csv.DictReader((root / "candidates.csv").read_text().splitlines()):
+for row in (row for name in ("candidates.csv", "controls.csv")
+            for row in csv.DictReader((root / name).read_text().splitlines())):
     paper = row["paper"]
     data = (root / f".papers/raw/{paper}.md").read_bytes()
     selection = (root / f"ranges/{paper}.txt").read_text().split()

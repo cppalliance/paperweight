@@ -12,7 +12,7 @@ The investigator expects a sortable mailing and public checklist to encourage di
 
 ## Next experiment
 
-1. [Entries 007 and 008](LOG.md) distinguish an explicit consequence from an inferred benefit. Check eligibility before scoring. Keep P4240R0 as a scope control and find another 2026 proposal. Reserve fresh papers for validation.
+1. [Entries 007 to 009](LOG.md) distinguish an explicit consequence from an inferred benefit. P3999R0 replaced P4240R0, now a separate scope control. Reserve fresh papers for validation.
 2. Start with one question: Does the author explain what standardization adds over leaving the facility in the ecosystem? Agree with the investigator on examples, expected labels, trial count and acceptance threshold before running.
 3. Pair a human-checked original with separate edits: add a weak but explicit answer, add only a heading, add unrelated prose, then paraphrase the answer. Keep each edit traceable to its source. Attribute synthetic text to the experiment.
 4. Repeat identical inputs. Compare each point and supporting quote across runs. Check whether intended edits flip the point and controls preserve it. Stable totals can hide swapped points. If results disagree, inspect the passages before revising the question. Keep validation papers untouched until the rubric is frozen.

@@ -4,4 +4,4 @@ Read the assigned `.papers/raw` Markdown files throughout, including appendices.
 
 For each paper append whitespace-separated, ascending, disjoint inclusive line ranges (like `4-12 18-18`) to `ranges/PxxxxR0.txt` after the existing SHA-256. Use Python `utf-8-sig` and `splitlines()` for numbering. Use a bulk script for mechanical writes. Verify bounds. Leave commits, log and rendering to the coordinator.
 
-To reproduce, obtain exact revisions in `candidates.csv` via WG21 MCP `get_paper_download_url`, save unchanged as `.papers/raw/PxxxxR0.md`, then run `python extract.py`. The ranges record editorial choices, not verified evidence labels. The script checks the source hashes and renders `.papers/extracts/` with source locations.
+To reproduce, obtain exact revisions in `candidates.csv` and `controls.csv` via WG21 MCP `get_paper_download_url`, save unchanged as `.papers/raw/PxxxxR0.md`, then run `python extract.py`. The ranges record editorial choices, not verified evidence labels. The script checks the source hashes and renders `.papers/extracts/` with source locations.

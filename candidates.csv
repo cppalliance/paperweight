@@ -34,6 +34,6 @@ mailing,paper,area,feature
 2025-03,P3603R0,language,Consteval variables
 2025-03,P3628R0,language,Labeled break and continue
 2025-03,P3655R0,library,Null-terminated string view
-2026-12,P4240R0,library,Socket networking
+2026-12,P3999R0,language,Guaranteed tail calls
 2026-12,P4366R0,library,Serial gate concurrency
 2026-12,P4688R0,library,Pattern matching support

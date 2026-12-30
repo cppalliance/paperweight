@@ -73,3 +73,7 @@
 - **Sampling correction.** Entry 000's manifest labels P4240R0 as socket networking. Line 347 explicitly says “The authors do not propose standardizing networking.” Line 357 argues for a small async foundation supporting ecosystem libraries. Preserve the original manifest for reconstruction. Treat P4240R0 as a scope control outside the new-facility cohort. The 2026 sample needs a replacement.
 
 **Decision.** Separate eligibility from evidence. For eligible papers, look for a stated consequence of choosing one route over another, whichever route the author favors. Test whether asking for the consequence instead of specific vocabulary can distinguish P2300R0 from P3655R0. The targeted screen cannot establish frequency.
+
+## 2026-12-30 | 009 | Replace the networking comparison
+
+Moved P4240R0 to `controls.csv`. Commit `f175abe` preserves the original cohort. Selected P3999R0 from the same December mailing for its proposed guaranteed tail call semantics (254-272) and wording (650-831). Lines 941-973 discuss GCC prototype experience. The new extract retains 889 of 1,021 lines. Rebuild both manifests as described in [SCREENING.md](SCREENING.md). Earlier observations refer to the original sample.
