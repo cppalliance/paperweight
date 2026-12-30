@@ -164,3 +164,15 @@ Renamed `paperweight-ground-data.md` to [2026-12-30-paperweight-ground-data.md](
 - `rag` alone missed `future_evolution` on both `P0709R0` (`1/3`) and `P3045R0` (`0/3`, missing *"`'L'` is reserved for possible future localization use..."*).
 - `hybrid_dossier` R3 surfaced a real borderline `quantitative_reach` passage in `P3045R0` (*"more than 90% of all the stars on GitHub in the field of physical units libraries for C++"*) that both `direct` and `rag` missed `3/3`, while dropping `future_evolution` on that same run.
 - Recorded full Experiment 008 and 011 results in [FINDINGS.md](FINDINGS.md). Left [paperweight.md](paperweight.md) unchanged pending PI choice between pure `direct` (zero `rag`/`std` dependencies) and `hybrid_dossier` (requires `rag` pack).
+
+## 2026-12-30 | 013 | Pre-registration: direct vs hybrid_dossier on Joaquín's 10 legacy papers
+
+**Cohort ([joaquin-10-hashes.json](joaquin-10-hashes.json), `19 KB` to `431 KB`):** `P3045R9` (`431 KB`), `P3100R8` (`284 KB`), `P2719R7` (`100 KB`), `P1040R11` (`97 KB`), `P2728R14` (`85 KB`), `P0260R20` (`80 KB`), `P2806R5` (`65 KB`), `P3091R6` (`31 KB`), `P2287R6` (`23 KB`), and `P2826R4` (`19 KB`). Human ground-truth grades from `Joaquín`, `Ion`, and `Mungo` on the legacy 7-criterion `0/1/2` scale live in [2026-12-30-paperweight-ground-data.md](2026-12-30-paperweight-ground-data.md).
+
+**Design.** Using [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) unmodified (same criteria, same `runpod/deepseek-v4-flash`, untouched provider `temperature`, single pass per check), run `3` independent trials of `direct` (`30` doc runs) and `3` independent trials of `hybrid_dossier` (`30` doc runs; full paper + zero-model-call pre-retrieved `rag.query(..., top_k = 5)` leads).
+
+**Pre-registered metrics:**
+1. Triage unanimity across all 10 papers (note these are mature R4-R20 proposals, not R0s).
+2. Per-check 3-run unanimity (`100` paper-check pairs per arm), exact 10-bit vector identity, exact score identity, exact quote stability, and retry counts.
+3. Cross-arm diff inspection (checking every criterion where `direct` and `hybrid_dossier` disagree, especially on `431 KB` `P3045R9` and `284 KB` `P3100R8`, to see whether `hybrid_dossier` recovers genuine evidence or introduces noise).
+4. Pearson `r` and Spearman `rho` between each arm's V2 total (`0-10`, plus `library`/`toolchain` note) and the three-human mean total (`0-14`) from [2026-12-30-paperweight-ground-data.md](2026-12-30-paperweight-ground-data.md), reported strictly as an external sanity comparison (the rubrics differ, so correlation is diagnostic rather than an accuracy target). Also report the overlapping check pairs (`problem` vs `motivation`, `quantitative_reach` vs `audience`, `alternatives` vs `prior_art`, `why_standard` vs `vehicle`, `checkable_artifact`/`field_experience` vs `implementation`).

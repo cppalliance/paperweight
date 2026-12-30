@@ -1,0 +1,42 @@
+{
+  "P0260R20": {
+    "bytes": 82144,
+    "sha256": "6d2b784686251d5660a3f3309e484dfc76b2c9f2da631cc63ef9568b2b76502b"
+  },
+  "P1040R11": {
+    "bytes": 100339,
+    "sha256": "916b213c37fd738600d7db872ca8246757184c7c62de24d19f3b02674b8aedd9"
+  },
+  "P2287R6": {
+    "bytes": 23834,
+    "sha256": "2f09ab3c0b3f4cd0775a67ec087236917a015acb215ff795e0f6f87dafc389e0"
+  },
+  "P2719R7": {
+    "bytes": 102829,
+    "sha256": "4b9119a46c2bb83af15a3f43fa1f432aa376149e133541fd2666fd485c0e5b92"
+  },
+  "P2728R14": {
+    "bytes": 88051,
+    "sha256": "8ea6f1879148807152bacd74cce1ef8a4abb81a636e1e81e85047efb45b9ea73"
+  },
+  "P2806R5": {
+    "bytes": 67413,
+    "sha256": "bcd0fc27c39ed1e55a8174fc2a57dd7c73f1bf50084064f7c15924966bb7b7d6"
+  },
+  "P2826R4": {
+    "bytes": 20358,
+    "sha256": "877969a6e493dafd6b4c406cd64a6860b26342194f9c032364c61b4374b4df84"
+  },
+  "P3045R9": {
+    "bytes": 441599,
+    "sha256": "43d4a9eba58fb859a9b626a5e9f8fa5c2a087dfa6f252ad4e4fbc6a231d0f9b5"
+  },
+  "P3091R6": {
+    "bytes": 32577,
+    "sha256": "1c66b43d58888e1d60b0c85d3a3e2358f859da77157ab690a2de742565672db4"
+  },
+  "P3100R8": {
+    "bytes": 290906,
+    "sha256": "08aed9367d544fe028fa49f2119a8c64beea461446ea5cd71c892d4e54972e2e"
+  }
+}
