@@ -314,3 +314,24 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 - **Exp 022 circularity caveat:** `holdout-v2-reference-labels.json` was drafted by the parent model family; Helium `low` tied DeepSeek on `008_direct` (389/420 = 92.6%, FP=14 FN=17 vs FP=18 FN=13) and missed `085af410bef4` `benchmarks` (DS 3/3 vs Helium `low` 0/3).
 - **Exp 023 `openai-responses/gpt-6.3-astra` (Joaquín 10, Exp 018 wording):** 30/30 completed, 10/10 triage, **99/100 (99.0%)** rep, **9/10** exact vec/score, **50/67 (74.6%)** quote stab, **1/330 (0.3%)** retries, 202/300 (67.3%) pos, **1,911 total reasoning tokens (64/doc)**, 22,881 completion tokens, **36.6s median** (14.4s-122.8s), human `r = 0.675 / rho = 0.787`. Agreed 97/100 with DeepSeek 018, 95/100 with Helium `low`, 94/100 with Helium `high`, 90/100 with Helium `xhigh`.
 - **Conclusion (Steps 3 & 4):** DeepSeek V4 Flash is now dominated by both Helium `low` and Astra. Heavy reasoning tokens actively hurt consistency and quote stability on already-decomposed binary checks. Recommend validating `openai-responses/gpt-6.3-astra` on Exp 008, Exp 011, and a fresh untouched holdout (and optionally pairing Astra + Helium `low` only if a `contested` flag on ~5% disagreements is wanted). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md). Left [paperweight.md](paperweight.md) unchanged.
+
+## 2026-12-30 | 025 | Pre-registration: Astra full 30-paper parity (Exps 008 & 011 `direct`)
+
+**Why.** PI approved all three next steps: (1) validate `openai-responses/gpt-6.3-astra` on Exp 008 `direct` (`48` doc runs, [experiments/v2-batch.md](experiments/v2-batch.md)) and Exp 011 `direct` (`12` doc runs, [experiments/011-batch.md](experiments/011-batch.md)) for full 30-paper `direct` parity with DeepSeek and Helium `low`; (2) build and run a fresh untouched holdout (`holdout-v3.csv`) on Astra + Helium `low` with Exp 018 tightened wording; (3) sync [paperweight.md](paperweight.md) to pure `direct` + Exp 018 wording and update `AGENTS.md`.
+
+**Note on Exp 008 reference labels:** Unlike Helium, `openai-responses/gpt-6.3-astra` is a completely separate model family from the parent model that drafted [holdout-v2-reference-labels.json](holdout-v2-reference-labels.json), so Astra's reference agreement on Exp 008 is unconfounded.
+
+## 2026-12-30 | 026 | Pre-registration: fresh untouched holdout-v3 (Astra vs Helium `low`, Exp 018 wording)
+
+**Manifest ([holdout-v3.csv](holdout-v3.csv), hashes in [holdout-v3-hashes.json](holdout-v3-hashes.json)):** 12 fresh WG21 documents spanning `2023-07`, `2025-12`, and `2026-12` (`10,775` to `102,313` bytes), zero overlap with any of the 120 base paper numbers in V1, `holdout-v2.csv`, `extreme-v2-hashes.json`, or `joaquin-10-hashes.json`, zero PI-authored papers:
+- `library` metadata guesses (4): `P2930R0`, `P3933R0`, `P3833R0`, `P4453R0`
+- `toolchain` metadata guesses (4): `P2795R0`, `P2946R0`, `P4452R0`, `P4449R0`
+- `early_design` metadata guesses (2): `P4431R0`, `P2921R0`
+- `not_proposal` metadata guesses (2): `N5065`, `N5033`
+
+**Design.** Using [experiments/020-batch.md](experiments/020-batch.md) (exact Exp 018 tightened wording, zero edits), run 3 single-pass `direct` trials per model on `openai-responses/gpt-6.3-astra` (provider default, `experiments/018-batch.md` - no `effort` arg) and `gemini/gemini-helium` (`effort = "low"`, `experiments/020-batch.md`) = `36` doc runs per model (`72` total).
+
+**Predictions (out-of-sample):**
+- Astra holds >= 97/100 (or >= 97% of scored checks) repeatability, >= 65% exact quote stability, <= 1% retries, and far fewer reasoning tokens than Helium `low`.
+- Cross-model majority-vote agreement stays >= 92%.
+- Inspect every cross-model disagreement verbatim before locking final model/role choice.

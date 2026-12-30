@@ -1,0 +1,13 @@
+mailing,paper,expected_triage,size_bytes,title
+2023-07,P2930R0,library,43021,Formatter specializations for the standard library
+2025-12,P3933R0,library,36992,constexpr std::hive
+2025-12,P3833R0,library,21762,std::unique_multilock
+2026-12,P4453R0,library,11901,Memory allocation with senders/receivers; a response to IE-133
+2023-07,P2795R0,toolchain,33856,"Correct and incorrect code, and erroneous behaviour"
+2023-07,P2946R0,toolchain,27799,A flexible solution to the problems of noexcept
+2026-12,P4452R0,toolchain,16356,Correspondence between offsets and pointers to member
+2026-12,P4449R0,toolchain,10775,Refining the preprocessing directive recognition rules for module ;
+2026-12,P4431R0,early_design,12371,Relocation Going Forward
+2023-07,P2921R0,early_design,12236,Exploring std::expected based API alternatives for buffer_queue
+2026-12,N5065,not_proposal,17879,WG21 2026-11 Buzios Admin Telecon Minutes
+2025-12,N5033,not_proposal,102313,Editors' Report - Programming Languages - C++
