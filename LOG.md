@@ -105,3 +105,32 @@ This directly tests both always-`direct` vs always-`rag` and whether performance
 3. Track-scoped Spearman rank correlation across runs (`library` and `toolchain` separately).
 4. Agreement (`FP`/`FN`) against locked pre-run reference labels, broken out separately by `<= 65 KB` vs `> 65 KB`.
 5. No prompt edits mid-experiment; record all failures, retries, and timeouts intact.
+
+## 2026-12-30 | 009 | Archive legacy human ground data from Joaquín López Muñoz
+
+Renamed `paperweight-ground-data.md` to [2026-12-30-paperweight-ground-data.md](2026-12-30-paperweight-ground-data.md) and added YAML frontmatter documenting its source Google Sheet snapshot (`2026-12-30`), receipt from Joaquín López Muñoz, reviewers (`Joaquín`, `Ion`, `Mungo`), November 2026 legacy runs (section 5.3), and derived agreement summaries (sections 4 and 6).
+
+**Relevance to V2.** On the legacy 7-criterion `0/1/2` scale across 10 papers, human reviewers disagreed on `9/10` papers for `insufficiency` (`r = 0.48`), `8/10` for `audience` (`r = 0.50`), `7/10` for `coordination`, and `6/10` for `vehicle`, spanning `2.90` total points per paper on average (one reviewer vs the other two: `MAE 1.70`, `r = 0.84`). This independently supports V2's shift away from `0/1/2` whole-paper quality grading to atomic binary quote-verified disclosures. Note `P2719R7` is a later revision of V2 holdout paper `P2719R0`.
+
+## 2026-12-30 | 010 | Experiment 008 results: direct beats rag on every metric (`0-100 KB`)
+
+**Raw outputs archived in `experiments/results/v2_direct/` and `experiments/results/v2_rag/` (`96` single-pass doc runs, [analyze_v2.py](analyze_v2.py)).**
+
+| Metric | `direct` always | `rag` always |
+| --- | --- | --- |
+| Triage vs locked reference | **46/48 (95.8%)** | 44/48 (91.7%) |
+| Per-check 3-run unanimity | **133/140 (95.0%)** | 130/140 (92.9%) |
+| Exact 10-bit / score identity | **8/14 (57.1%)** | 6/14 (42.9%) |
+| Exact quote stability (pos) | **29/85 (34.1%)** | 25/83 (30.1%) |
+| Ref-label agreement (FP / FN) | **389/420 (92.6%)** (18 / 13) | 380/420 (90.5%) (22 / 18) |
+| Small `<= 65 KB` (8 docs) rep / ref | **75/80 (93.8%) / 221/240 (92.1%)** | 74/80 (92.5%) / 218/240 (90.8%) |
+| Large `> 65 KB` (6 docs) rep / ref | **58/60 (96.7%) / 168/180 (93.3%)** | 56/60 (93.3%) / 162/180 (90.0%) |
+| Spearman rank (`library`) | **0.89 - 0.97** | 0.73 - 0.95 |
+| Spearman rank (`toolchain`) | **0.89 - 0.97** | 0.87 - 1.00 |
+
+**Key findings:**
+1. **`direct` strictly outperformed `rag` across both size buckets up to `99.2 KB` (`P0707R0`), overturning V1's untested assumption about a `65 KB` cutoff.** The largest drops under `rag` were `checkable_artifact` reference agreement (`38/42 -> 31/42`) and `field_experience` repeatability (`13/14 -> 10/14`).
+2. **Four checks hit `14/14` (`100%`) repeatability AND `42/42` (`100%`) blind reference agreement in BOTH modes:** `problem`, `quantitative_reach`, `alternatives`, and `benchmarks`.
+3. **Whole-paper stability rose sharply over V1 holdout:** exact score/vector identity climbed from `3/9` (`33.3%`) in V1 to **`8/14` (`57.1%`)** in V2 `direct`, and per-check repeatability climbed from `84/90` (`93.3%`) to **`133/140` (`95.0%`)** even with 6 large papers included.
+4. **Scope limit:** Holdout max size was `99.2 KB`. Whether `rag` helps above `~120-175 KB` (e.g. `P2300R0`, `P2392R0`) remains untested in V2; keep `rag` as a fallback only at a higher threshold (or test `150 KB+` papers next).
+5. **No post-hoc tuning performed on `paperweight.md`**, keeping the holdout clean.
