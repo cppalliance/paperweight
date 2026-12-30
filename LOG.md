@@ -202,3 +202,15 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 - **Quote hygiene and retries:** `0` retries across all 42 worker loops; every `false` field returned `""` and every `true` field returned a verified 4-to-50-word verbatim contiguous substring of the passage.
 
 **Conclusion.** Typed `adhoc` stop tools with in-handler quote validation eliminate output-parsing defects while preserving full isolated repeatability on DeepSeek at native temperature. Next step: synthesize a candidate whole-paper checklist from [PRINCIPLES.md](PRINCIPLES.md), build full-paper controlled mutations and decoys, and test whole-paper repeatability and sensitivity.
+
+## 2026-12-30 | 022 | Full-corpus evidence audit and hybrid-proposal routing
+
+**Method.** Two independent explore reviewers audited all 39 extracts (`P0008R0` through `P4688R0`, covering 37 candidates and 2 scope controls) against ten candidate checks derived from [PRINCIPLES.md](PRINCIPLES.md) to uncover missed evidence modalities and dual language-plus-library scope.
+
+**Findings on evidence modalities:**
+- Deductive impossibility proofs (`P1144R0` 180-191 Halting/ODR; `P0029R0` 34-48 suffix codes; `P2011R0` 206-235 arity ambiguity; `P0660R0` 107-116 `noexcept` contracts) substantiate why alternatives or library-only remedies fail without requiring runtime numbers.
+- Deductive soundness and progress arguments (`P4366R0` 359-398 deadlock/progress preconditions; `P3999R0` 70-116, 172-255 post-call lifetime rules) trace interactions with existing C++ guarantees.
+- Empirical corpus searches for syntax breakage (`P2662R0` 126-145 GitHub/vcpkg scan; `P2392R0` 3122, 3714-3724 2.5M-file scan) and non-compiler tooling experiments (`P3412R0` 181-194, 412-430 `extract_fx` pre-preprocessor) are genuine quantitative and experimental evidence; criterion wording must explicitly admit corpus counts and tooling prototypes.
+- Committee straw-poll tallies (`P0660R0` 12-20; `P1121R0` 63-123; `P1144R0` 545-551; `P1371R0` 30-32; `P2900R0` 473-478) are procedural history rather than empirical reach or measurements and must be explicitly excluded as decoys.
+
+**Findings on hybrid scope:** Twelve of 37 R0 candidates (`P0009R0`, `P1112R0`, `P1144R0`, `P1371R0`, `P2392R0`, `P2465R0`, `P2668R0`, `P2900R0`, `P3074R0`, `P3394R0`, `P3412R0`, `P4688R0`) span both core-language/compiler rules and standard-library symbols. Routing by the physical deployment constraint in [PRINCIPLES.md](PRINCIPLES.md) - whether adopting the proposal requires compiler/front-end/intrinsic support (`TOOLCHAIN`) versus being implementable as a portable user-space library (`LIBRARY`) - resolves hybrids by a factual property of the mechanism rather than committee subgroup labels. Updated [PRINCIPLES.md](PRINCIPLES.md) to state this explicitly.

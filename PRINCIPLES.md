@@ -40,6 +40,8 @@ Where implementations exist, describe who tried them, what they built and what c
 
 **What would changing the language let programmers express or guarantee?** Show where existing language features, library techniques or tools fall short. If a workaround works, show the price of using it. Explain how the proposed rule affects existing code as well as the motivating example.
 
+Proposals that combine a standard-library interface with new core-language syntax, semantics or compiler intrinsics face the same deployment constraint as pure language proposals, because users cannot adopt them without a modified toolchain.
+
 Trying a compiler fork can mean changing the toolchain for an entire project. Publishing a fork gives people access to an experiment, but expecting production adoption on the same terms as a library would bias the inquiry against language proposals.
 
 We therefore look for other ways to observe the idea at work. A compiler experiment can expose interactions with overload resolution. A survey of existing code can show how often a workaround occurs. Experience with a vendor extension or another language can illuminate a design choice. Tell readers what the comparison establishes and where it stops.
