@@ -214,3 +214,17 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 - Committee straw-poll tallies (`P0660R0` 12-20; `P1121R0` 63-123; `P1144R0` 545-551; `P1371R0` 30-32; `P2900R0` 473-478) are procedural history rather than empirical reach or measurements and must be explicitly excluded as decoys.
 
 **Findings on hybrid scope:** Twelve of 37 R0 candidates (`P0009R0`, `P1112R0`, `P1144R0`, `P1371R0`, `P2392R0`, `P2465R0`, `P2668R0`, `P2900R0`, `P3074R0`, `P3394R0`, `P3412R0`, `P4688R0`) span both core-language/compiler rules and standard-library symbols. Routing by the physical deployment constraint in [PRINCIPLES.md](PRINCIPLES.md) - whether adopting the proposal requires compiler/front-end/intrinsic support (`TOOLCHAIN`) versus being implementable as a portable user-space library (`LIBRARY`) - resolves hybrids by a factual property of the mechanism rather than committee subgroup labels. Updated [PRINCIPLES.md](PRINCIPLES.md) to state this explicitly.
+
+## 2026-12-30 | 023 | Pre-registration: 16-paper whole-document repeatability and mutation trial
+
+**Design.** Built [experiments/023-whole-paper.md](experiments/023-whole-paper.md) and [experiments/023-batch.md](experiments/023-batch.md) to evaluate full WG21 Markdown documents (provider-default temperature untouched, `adhoc` stop tools with verbatim 4-to-65-word quote verification). Stage 1 (`Triage`) classifies the whole document into `not_proposal`, `library` or `toolchain`. Stage 2 fans out 10 isolated single-criterion workers (`7` common + `3` track-specific) sharing the identical document prefix.
+
+**Cohort ([whole-paper-fixtures.json](whole-paper-fixtures.json), built by [build_023.py](build_023.py)).** Sixteen blinded full papers across 4 shards:
+- **2 non-proposal controls:** `P4240R0` (disclaims proposing networking at line 347), `P3038R0` (disclaims being a standards proposal at line 14).
+- **9 unmodified R0 proposals (12 KB to 175 KB):** `P0661R0`, `P2662R0`, `P3655R0`, `P0645R0`, `P1144R0`, `P1371R0`, `P2900R0`, `P2300R0`, `P2392R0`.
+- **5 surgical full-paper mutations/decoys:** `P0661R0+why_std` (`+1` on `why_standard` only), `P0661R0+measurements` (`+1` on `measurements` only), `P0661R0+decoy` (`0` delta despite empty heading, SG14/Discord polls and misleading `References` citation), `P2662R0+future_evo` (`+1` on `future_evolution` only), `P2662R0+measurements` (`+1` on `measurements` only).
+
+**Pre-registered thresholds across 3 independent live runs (`R1`, `R2`, `R3`):**
+1. **Triage:** `48/48` classifications match `expected_status`.
+2. **Controlled mutations:** All 5 mutations flip their target bit (`+1`) on `3/3` runs and leave the remaining 9 non-target bits unchanged (`45/45` specificity pairs).
+3. **Whole-paper repeatability:** At least `95%` of the `140` proposal-criterion pairs (`14` proposals x `10` criteria) agree unanimously across all 3 runs (`3/3`), compared with legacy Paperweight's 1/10 exact score repeatability. Every single split criterion across the 3 runs will be audited and either tightened or dropped.
