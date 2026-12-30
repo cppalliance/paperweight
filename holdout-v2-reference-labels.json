@@ -1,0 +1,988 @@
+{
+  "status": "provisional_pending_pi_spotcheck",
+  "source": "Blind full-text reading by four separate reader subagents (parent model family, independent of Runvil runpod/deepseek-v4-flash) against locked RUBRIC.md.",
+  "papers": {
+    "P1031R0": {
+      "triage": "library",
+      "track": "library",
+      "triage_quote": "It is proposed that due to its size, complexity and relative independence from other parts of the C++ standard library, that the low level \u001cle i/o library be formulated in a Technical Speci\u001ccation under a new Persistent Data and Algorithms study group [P1026].",
+      "triage_borderline": false,
+      "triage_note": "Pure-library low-level file i/o proposal (Section 3 says potentially pure-library with optional core-language dependencies P0709 and P1029), backed by a C++14 reference design and proposed TS; lacks formal wording.",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "Every unnecessary memory copy in the whole system increases i/o cost by 14-38%. Next year NV-DIMMs will be standardised, at which point your non-volatile storage will do a 4Kb i/o in 8 microseconds. Every unnecessary memory copy is now adding 60% to i/o costs.",
+          "borderline": false,
+          "note": "Section 1.1 also details multiple memory copies via std::ofstream/fwrite(), Section 1.2 details memory-mapped file usability gaps, and Section 5.1 details TOCTOU filesystem race bugs."
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Contains latency, benchmark, storage regression, and hypothetical directory-scale (10M items) figures, plus rhetorical '99% of platforms' and 'more than one bug report', but no quantified reach count of projects, repos, call sites, orgs, downloads, or users."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "perhaps 10% of your i/o cost is due to your choosing `<iostream>`, and especially with larger block sizes it really begins to hurt, as you can see in Figure 1. In my opinion, that is unacceptable in the C++ standard going forward.",
+          "borderline": false,
+          "note": "Compares against <iostream>/std::ifstream (Figure 1, Section 1.1), Boost memory mapping (Section 1.2), P0443 Executors and Parallelism TS (Section 4.2.4), ASIO/IOCP (Section 5.2), WinRT-style async i/o and POSIX AIO (Section 5.3), and raw syscalls (Section 7.1)."
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "This is surprisingly hard to implement correctly. Imagine writing an implementation which scales up to 10M item directories and never misrepresents a change? The demands on handling race conditions correctly are very detailed and tricky to get right in a performant and portable way. I would like the change delta algorithms decided upon before tackling this one.",
+          "borderline": false,
+          "note": "Section 4.3 explicitly omits directory change monitoring (quoted), permissions (ton of extra work, defer), and extended attributes (unclear user demand). Section 2 also leaves convenience APIs to higher layers."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "It also loses any POSIX read-write atomicity and sequential consistency guarantees which may be implemented by the platform on the other types of handle.",
+          "borderline": false,
+          "note": "Also documents mapped_file_handle 32-bit limits and high open/close cost (Section 4.1.1), warm-cache race-free delete overhead (6.2% ZFS, 11.6% ext4, 0% Win10; ~10% rename, Section 5.1), shared_fs_mutex failure modes (Section 4.2.2), and global-registry contention in cached_parent_handle_adapter."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Discusses how future C++23 examples would drop .value() under P0709, notes P1029 benefits for P1027/P1028, defers directory algorithms waiting on P0443, and pushes permissions/xattrs/monitoring to later efforts, but does not state how today's design technically preserves compatibility with or forecloses a specific future C++ standard change."
+        },
+        "benchmarks": {
+          "present": true,
+          "quote": "FreeBSD ZFS Linux ext4 Win10 NTFS Delete File: 6.2% 11.6% 0%",
+          "borderline": false,
+          "note": "Also includes Figure 1 warm-cache 100Mb random-read table (std::ifstream VS2017 3301-71538 ns vs afio::file_handle 1915-4576 ns vs afio::mapped_file_handle 96-111 ns) and empirical device latency figures in Section 1.1."
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "If C++ is to achieve the direction laid out in [P0939] Direction for ISO C++, in my opinion it needs a data persistence implementation which enables zero memory copies throughout the whole system. One will soon no longer be able to get away with anything less.",
+          "borderline": false,
+          "note": "Also argues Boost's two memory-mapping mechanisms leave corner-case confusion (Section 1.2), raw syscalls lack portability and span/Ranges/Coroutines integration (Section 7.1), and safety defaults belong in international standards (Section 7.3)."
+        },
+        "checkable_artifact": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Uses AFIO_V2_NAMESPACE / afio:: throughout and refers to 'the reference library implementation', but never provides a repository URL, full public library name, or References entry for it. Boost.Outcome [1] is linked only as a reference for P0709."
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "I know this from the more than one bug report led against the reference library implementation over the years: there is a widespread belief that asynchronous i/o ought to support kernel threads.",
+          "borderline": true,
+          "note": "Reports bug reports filed over the years against 'the reference library implementation' (afio::) plus 'stat_t' name-conflict experience in practice; borderline because the paper never links or gives the full public name (Boost.AFIO/LLFIO) of that implementation."
+        }
+      }
+    },
+    "P0317R0": {
+      "triage": "library",
+      "track": "library",
+      "triage_quote": "This paper provides two proposals for solving the problem of efficiently caching state information obtained during directory iteration. Guidance is sought as to which proposal is preferred.",
+      "triage_borderline": false,
+      "triage_note": "Pure library proposal providing full wording for two alternative std::filesystem::directory_entry caching designs to fix LWG 2663 and 2677.",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "Windows always returns file status, file size, and last modification date. Accessing this additional state from the directory entry is much more efficient than re-accessing the file system to obtain it. Users know this and expect the standard library filesystem to deliver the same efficiency.",
+          "borderline": false,
+          "note": "Also explains why LWG removed mutable caching members from the initial TS (race-prone, exposed implementation details, not easily extendible to file size and last write time)."
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "No numeric counts of affected projects, repositories, files, call sites, organizations, downloads, or users."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "The original TS design conflated the observer functions that access cached state information with refreshing the cached state. Since refreshing the cached state is non-const, the cached member data had to be mutable and that was unacceptable. The new design for both proposals provides separate non-const `refresh` functions that are called by all other non-const functions that modify the stored path, ensuring cache integrity.",
+          "borderline": false,
+          "note": "Contrasts the external prior Filesystem TS (N4100) / Boost Filesystem V3 mutable-member design with both new proposals (distinct from the internal Proposal 1 vs Proposal 2 choice)."
+        },
+        "scope_restraint": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Avoids mutable members (rejected mechanism) and leaves caching optional (QoI), without naming a concrete related attribute, feature, or use case deliberately omitted or deferred with a reason."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "Proposal 2 does not expose what state may possibly be cached, and so requires no changes to the standard library as operating systems and file systems evolve. But this proposal is harder to reason about and depends on automatic conversions that may cause concern.",
+          "borderline": false,
+          "note": "Both Proposal 1 and Proposal 2 are this paper's proposed options: Proposal 1 requires future standard additions for new OS attributes, Proposal 2 is harder to reason about / lacks existing practice / uses automatic conversions, and examples note cached values may be stale."
+        },
+        "future_evolution": {
+          "present": true,
+          "quote": "Proposal 1 exposes what information may possibly be cached, and so would require additions to the standard library should future operating systems or file systems appear that supply additional state on directory iteration.",
+          "borderline": true,
+          "note": "Explicitly links the design choice (exposing vs hiding cacheable attributes) to whether future standard-library additions are needed for new OS attributes, though it does not name a specific planned WG21 paper or feature."
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Performance statements ('much more efficient', 'potentially expensive') are qualitative only with no empirical numeric measurements."
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "LWG issue [2677](http://cplusplus.github.io/LWG/lwg-active.html#2677), *`directory_entry::status` is not allowed to be cached as a quality-of-implementation issue*, requests the reinstatement of permission for implementations to cache directory entry information.",
+          "borderline": false,
+          "note": "Modifies existing std::filesystem::directory_entry wording so standard library implementations are permitted to expose OS directory-iteration attributes (Windows WIN32_FIND_DATA, POSIX d_type) portably."
+        },
+        "checkable_artifact": {
+          "present": true,
+          "quote": "The initial filesystem TS proposal and the Boost Filesystem implementation limited the additional state stored by class `directory_entry` to the regular status and symlink status, since these were the only additional elements common to several operating systems.",
+          "borderline": true,
+          "note": "Boost Filesystem Library V3 is named in the body and linked in References as a public precursor library for directory_entry caching, though it reflects the older status/symlink_status design and the paper's claim that Proposals 1 and 2 'have been implemented' gives no URL or repository."
+        },
+        "field_experience": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "States Proposals 1 and 2 'have been implemented' without observations, cites LWG 2663/2677 against the TS/draft rather than a named library's users, and cites LWG's committee objection to mutable members rather than a field bug report from Boost Filesystem."
+        }
+      }
+    },
+    "P2881R0": {
+      "triage": "toolchain",
+      "track": "toolchain",
+      "triage_quote": "We propose language support for internal iteration in a `for` loop by adding a generator-based `for` loop. Instead of using `begin()`/`end()`, it transforms the body of the `for` loop into a lambda and passes it to an overloaded `operator()`.",
+      "triage_borderline": false,
+      "triage_note": "Hybrid core-language plus library proposal defining std::control_flow/continue_t/break_t and a new range-based for lowering; R0 has concrete design rules alongside Section 5 open questions and no formal wording yet.",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "For complex ranges, iterators are a bit annoying to write: There is an awkward split between returning the value in `operator*` and computing the next one in `operator++`, and any state needs to be awkwardly stored in the iterator to turn a state machine.",
+          "borderline": false,
+          "note": "Section 2 also states in prose the performance overhead of C++20 coroutines/std::generator, inability to co_yield from nested helper functions, and single-type limitation of std::generator."
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Contains a 3x benchmark ratio (counted under benchmarks) and cites think-cell-library as one user, with no numeric reach count of projects, repos, files, call sites, organizations, downloads, or users."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "The coroutine transformation requires heap allocation, splitting one function into multiple, and exception machinery. This adds overhead compared to the iterator version or a hand-written version.",
+          "borderline": false,
+          "note": "Compares against C++20 coroutines / std::generator (Sections 2.1-2.3), manual iterators and aliasing reloads (Section 2.1), pattern matching (Section 2.2), and briefly notes expansion statements P1306R1 (Section 5.2). Internal 'operator for' spelling is excluded."
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "While that could work for the compiler-generated lambda, it would be problematic for the `operator()`, as we now sometimes need `co_await` on the sink. This problem relates to the general problem of coroutines with generic code, and is best solved by a general solution for conditional `co_await` in generic code.\n\nWe thus propose to make it ill-formed to use coroutine statements in the body of a generator-based `for` loop (at least for now).",
+          "borderline": false,
+          "note": "Section 5.5 explicitly defers co_await/co_yield/co_return inside generator-based for bodies with a concrete reason. Section 4.4 also defers std::ranges library support to a separate paper if there is interest."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "With the specification of `operator()` it is very difficult for the compiler to figure out what is the actual value type of the `operator()` – it has to look in the body to see what is passed to the callable. There is also no limitation to only one type; an implementation may invoke the sink with different types.",
+          "borderline": false,
+          "note": "Also documents non-resumable single-pass weakness vs input ranges (Section 3), boilerplate early-return checks inside generators (Section 4.3), exception swallowing if operator() catches exceptions (Section 5.4), and ill-formed coroutine statements in the loop body (Section 5.5)."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Mentions P2561R1 error propagation syntax (sink(value)??;) if adopted, defers std::ranges integration (Section 4.4) and conditional co_await (Section 5.5), and prefers not restricting operator() for multiple types (Section 5.2), without explaining a technical compatibility/foreclosure mechanism for a specific future standard change."
+        },
+        "benchmarks": {
+          "present": true,
+          "quote": "In the simple case of benchmarking `std::views::iota` against a coroutine-based version, the latter is 3x slower on GCC. Note that the coroutine uses `SimpleGenerator` not `std::generator`. `SimpleGenerator` already optimizes heap allocations by using a pre-allocated buffer and terminates on an unhandled exception. The benchmark is available on [quick-bench](https://quick-bench.com/q/n949kUSL8_Z7Ef0-gqhjWaxXWUY).",
+          "borderline": false,
+          "note": "Explicit numeric runtime measurement (3x slower on GCC) comparing std::views::iota against coroutine SimpleGenerator; linked quick-bench also covers the generator-range idiom."
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "Note that the compiler may do a more efficient job during codegen than what we can express in C++. In particular, `return *expr*` must directly construct the expression in the return slot to enable copy elision.",
+          "borderline": false,
+          "note": "Section 4.2 also lowers break/continue/return/goto out of the loop body and Section 2.1-2.2 explain why iterators (pointer aliasing) and coroutines (cannot co_yield from helper functions) fall short; note Section 4.1 remarks the language part is 'just' sugar to make the std::control_flow idiom nicer."
+        },
+        "checkable_artifact": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Links godbolt.org/z/1bGYjYq3s ('More example lowerings'), quick-bench.com benchmark, and github.com/think-cell/think-cell-library (precursor C++ library idiom), but cites no compiler fork, branch, patch, or tooling prototype implementing generator-based for."
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "If a generator range is only used with the range-based `for` loop, this is not necessary as the compiler generated sink will always have the right type, but in think-cell’s experience where generators can be used with arbitrary algorithms and their hand-written lambdas, it is very convenient if the work of adjusting the return type is moved from the caller to the generator implementation.",
+          "borderline": true,
+          "note": "Reports a concrete ergonomic design lesson (and Section 3 reports performance observations) from production think-cell-library usage; borderline for toolchain track because it reflects library-side generator-range experience rather than a compiler prototype of the for loop."
+        }
+      }
+    },
+    "N4781": {
+      "triage": "not_proposal",
+      "track": null,
+      "triage_quote": "John presents schedule for the meeting. Working groups will meet until Friday. Plenary is scheduled for Saturday at 8:30 am CEST.",
+      "triage_borderline": false,
+      "triage_note": "Administrative WG21 Rapperswil meeting minutes recording attendance, agenda approval, working group reports, and plenary motions.",
+      "checks": {}
+    },
+    "P1935R0": {
+      "triage": "early_design",
+      "track": "library",
+      "triage_quote": "This document starts the discussion about the Physical Units support for the C++ Standard Library.",
+      "triage_borderline": true,
+      "triage_note": "Describes concrete techniques implemented in mp-units and states an aim to standardize a physical units library, but has no wording or class synopsis, leaves section 4 Prior Work incomplete, poses 9 open design questions in section 12, and ends with 18 direction polls starting with whether WG21 wants a physical units library.",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "Right now, having no other reasonable and easy to access alternatives results in the proliferation of plain `double` type usage to express physical quantities.",
+          "borderline": false,
+          "note": "Also cites unit-confusion disasters (e.g., Mars Climate Orbiter) in section 1.1, lack of strong typedefs in section 1.2, magic numbers in section 1.3, Boost.Units errors in section 6.1, SFINAE boilerplate in section 6.3, intermediate conversions in section 7, and std::ratio range limits in section 8."
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Uses qualitative claims ('huge demand', 'numerous corporations', 'broad range of production projects') with no numeric count of affected projects, repositories, call sites, organizations, downloads, or users."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "Important point to note here is that adding direct systems support in the library type system might negatively affect user experience. Most of the verbose compilation errors presented in § 6.1 Type aliasing issues are caused by a dedicated systems support in Boost.Units.",
+          "borderline": false,
+          "note": "Also compares against Nic Holthaus's units library (section 4.4, 7.1), std::chrono::duration (section 12.5), and several other libraries in the section 4.9 comparison table."
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "As proven above, it is a complex and a pretty hard problem. The average user of the library will probably not be able to distinguish between different kinds of quantities. This is why it was decided that only relative quantity values will be modeled by the library.",
+          "borderline": false,
+          "note": "Deliberately omits absolute/affine quantities (and non-Kelvin built-in temperature units, section 12.3), systems as a separate type (section 10 bullet 5), and non-physical/CS domains initially (section 2.3), each with a stated reason."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "One of the solutions could be making a `std::chrono::duration` an alias or a child class of `std::units::quantity` class template (assuming that we will not use NTTP ratios as described in § 12.2 NTTP usage). This would be probably the best solution from the API point of view but unfortunately it will cause an ABI break.",
+          "borderline": true,
+          "note": "The ABI break applies conditionally to the author's preferred section 12.5 option 1 if C++23 permits ABI breaks (section 13 also notes duplicating std::ratio or breaking ABI). Other limits of this design include 1-to-1 downcasting (section 6.2), no length helper alias with quantity<Unit, Scalar> (section 12.7), and integral UDL compilation pitfalls (section 12.6)."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Section 2.3 says additional dimensions/units/constants can be considered in later C++ releases, section 10 defers systems until solid requirements appear, and Polls 6/17/18 mention waiting for language strong types or separate namespaces for future ISO/constant updates, but none gives a specific future standard change plus the technical reason today's design preserves compatibility or forecloses it."
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Claims generated binaries are 'the same fast (or sometimes even faster)' than fundamental types with no empirical timing/memory/size/compile-time measurement. Counting 'three conversions' in section 7 is a static operation count, not a benchmark."
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "Many corporations are not allowed to use 3rd party libraries in the production code. Also, an important point here is the cooperation of different products from multiple vendors that use physical quantities as vocabulary types in their interfaces.",
+          "borderline": false,
+          "note": "Also notes no existing 3rd-party library (including Boost.Units) has achieved universal adoption, analogous to std::chrono."
+        },
+        "checkable_artifact": {
+          "present": true,
+          "quote": "Mateusz Pusz. [mp-units](https://github.com/mpusz/units). URL: [https://github.com/mpusz/units](https://github.com/mpusz/units)",
+          "borderline": false,
+          "note": "Body section 14 cites [MP-UNITS] as the author's implementation testing the ideas in the paper, resolving to this GitHub URL in Informative References."
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "Users complain about the complexity of existing solutions. For example, Boost.Units users have to:\n\n- include a lot of specific header files,\n- define a lot of types by themselves (see § 7 Limiting intermediate quantity value conversions),\n- fight with compilation errors (see § 6 Improving user experience) and debugging,",
+          "borderline": true,
+          "note": "Cites user complaints about named shipping library Boost.Units (sections 5 and 10) plus unnamed user/SG6 feedback on mp-units (sections 12.7 and 12.8), but gives no specific production deployment or issue link; spot-check whether general complaints about Boost.Units meet the bar."
+        }
+      }
+    },
+    "P1402R0": {
+      "triage": "library",
+      "track": "library",
+      "triage_quote": "We propose standardizing a small variation of std::string_view, called std::cstring_view, that has a null-terminated class invariant.",
+      "triage_borderline": false,
+      "triage_note": "Concrete C++ standard library proposal with Design and Specification/wording sections for std::basic_cstring_view and std::basic_string conversion operator; requires no core-language or compiler changes.",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "Lack of null-termination is a common reason given for not adopting std::string_view in contexts where C libraries are frequently used.",
+          "borderline": false,
+          "note": "Explains in Motivation prose that C APIs expect null-terminated pointers while std::string_view lacks a null-terminated invariant."
+        },
+        "quantitative_reach": {
+          "present": true,
+          "quote": "There are 15 million github hits for “.c_str()” - mostly calls to std::string’s .c_str() method.",
+          "borderline": false,
+          "note": "Explicit numeric count of affected GitHub call sites."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "std::string is not a view. It is not non-owning. It is expensive to construct. Usually dynamic memory has to be allocated for it to own, and then the string data has to be copied into the memory. std::cstring_view is non-owning, like std::string_view, and therefore is cheap to construct.",
+          "borderline": false,
+          "note": "Q1-Q6 compare std::cstring_view against existing C/C++ alternatives (std::string, std::string_view, const std::string&, and const char*) with explicit tradeoffs. Does not cite third-party zstring_view libraries or prior WG21 papers."
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "Remove .remove_suffix modifier (violates invariant)",
+          "borderline": true,
+          "note": "Names a concrete string_view operation omitted for a stated reason (violates the null-terminated invariant). Borderline because omitting an invariant-breaking method is intrinsic to the type rather than deferring a related feature, and the class synopsis accidentally still declares remove_suffix."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "### Use Case No Size With Size (Proposed)\n\n<!-- tomd:uncertain:L56-L71 -->\n\n| Convert from std::string | O(1) | O(1) |\n| --- | --- | --- |\n| Convert from string literal | compile-time | compile-time |\n| Convert from const char\\* | O(1) | O(N) |",
+          "borderline": true,
+          "note": "The comparison table explicitly records costs of the proposed 'With Size (Proposed)' design (O(N) conversion from const char*, no reinterpret_cast from const char*, and 2-word object size), though there is no prose discussion of overload ambiguity or migration hazards."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Q6 only speculates that a compiler 'could potentially check it in a constraint checking mode'; no future C++ standard change or compatibility/foreclosure analysis appears."
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Only lists Big-O complexities (O(1)/O(N)), abstract object size (1 word vs 2 words), and the 15M GitHub reach count; no empirical measurements."
+        },
+        "why_standard": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Design step 10 adds an implicit conversion operator to std::basic_string (which requires standard-library changes) and Q6 mentions std::hash/container compatibility, but the paper never explicitly argues why leaving cstring_view outside std:: causes fragmentation, interoperability barriers, or fails as a third-party library."
+        },
+        "checkable_artifact": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "No repository, gist, Compiler Explorer link, or named precursor library."
+        },
+        "field_experience": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Motivation mentions '15 million github hits for .c_str()', states std::string gained null-termination 'due to demand for it (for C compatibility)', and asserts lack of null-termination is a 'common reason given for not adopting std::string_view'. Borderline because it names shipping stdlib types and user demand/resistance, but cites no cstring_view implementation, precursor library, deployment, or specific user report."
+        }
+      }
+    },
+    "P2071R0": {
+      "triage": "toolchain",
+      "track": "toolchain",
+      "triage_quote": "For now, this proposal adheres to Fernandes' original design and retains use of \\N as the introducer for named character escapes.",
+      "triage_borderline": false,
+      "triage_note": "Core-language lexical proposal adding \\N{xxx} named-escape-sequence grammar/semantics and __cpp_named_character_escapes with Core wording against N4835.",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "However, Unicode code points by themselves do not clearly communicate to readers of the code which character is to be encoded; hence the code comments included with the code examples in the introduction. Allowing programmers to directly use Unicode assigned character names avoids the need for side channel communications, like code comments, that might get out of sync over time.",
+          "borderline": false,
+          "note": "Also explains visually indistinct, invisible, combining, and RTL characters that remain confusing even in UTF-8 source files."
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Includes EWG-I/EWG committee polls and Unicode database sizes (~1.5 MiB / 2+ MiB / <300 KiB), but no numeric count of affected projects, repositories, call sites, organizations, downloads, or users."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "This proposal continues the effort R. Martinho Fernandes initiated that culminated in [P1097R2](https://wg21.link/p1097r2)<sup>[P1097R2]</sup>. This proposal does not deviate from the general design intent in Fernandes' work, but does deviate in the following specific details:\n\n- This proposal uses [UAX44-LM2](https://www.unicode.org/reports/tr44/tr44-24.html#UAX44-LM2) for matching names rather than just case-insensitive matching. This is primarily motivated by implementation concerns; ignoring spaces allows for a more efficient implementation.",
+          "borderline": false,
+          "note": "Compares directly against prior WG21 proposal P1097R2 with explicit rationale, and also analyzes an EWG-suggested string-interpolation/library alternative in Design alternatives."
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "Since new characters and names will continue to be added to the Unicode standard, caution is warranted to avoid the possibility of introducing conflicting names over time. The description of the [UAX44-LM2](https://www.unicode.org/reports/tr44/tr44-24.html#UAX44-LM2) name matching algorithm describes a historical case of how such a conflict once occurred. Any support for additional names should ensure that they occupy a non-overlapping namespace with the Unicode assigned names. Out of caution, this proposal disallows additional implementation-defined names.",
+          "borderline": false,
+          "note": "Deliberately disallows implementation-defined names (and emoji sequences not covered by Unicode stability policy) with explicit conflict-avoidance rationale. Separate 'Possible future extensions' list is bare."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "The combined size of the Unicode 12.0 text files containing the Unicode assigned names, aliases, and named character sequences is approximately 1.5 MiB. A naive implementation might contribute 2+ MiB of code/data to a compiler. Some EWG members indicated that amount of increase is a cause for concern.",
+          "borderline": false,
+          "note": "Also explicitly notes added implementation complexity and maintenance cost of the compressed lookup, ongoing cost of tracking new Unicode releases, technical breaking change for \\N, lack of a compiler implementation yet, and wording impact if P2029R0 lands."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Disallowing implementation-defined names avoids conflicts with future Unicode/ISO 10646 additions (tracked via C++'s floating reference), and 'Possible future extensions' lists 6 items (identifiers, comma-separated names, code point numbers, emoji, HTML5), but none names a specific future C++ standard change paired with how today's design preserves compatibility or forecloses it."
+        },
+        "benchmarks": {
+          "present": true,
+          "quote": "His [blog post](https://cor3ntin.github.io/posts/cp_to_name)<sup>[CJ_BLOG]</sup> on the experiment reported that he was able to implement a function ([cp_from_name](https://github.com/cor3ntin/ext-unicode-db/blob/name_to_cp/name_to_cp.hpp#L215-L260)) that accepts a Unicode 12.0 name or name alias and returns a code point value in under 300 KiB.",
+          "borderline": false,
+          "note": "Explicit numeric empirical code/data-size measurement (<300 KiB) from Corentin Jabot's standalone lookup-function experiment (not yet integrated into a full compiler)."
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "Such a feature could certainly be implemented, but would seem to necessarily be more verbose and would necessitate inclusion of appropriate headers; headers that would be quite large in the case of a named character database or that would make use of a compiler intrinsic; which would put the complexity back in the compiler (though in implementation-defined territory rather than in standard core language).",
+          "borderline": false,
+          "note": "Explains why a library-based string-interpolation approach still requires a core-language string-interpolation feature plus large headers or a compiler intrinsic."
+        },
+        "checkable_artifact": {
+          "present": true,
+          "quote": "His implementation is available in the cp_to_name branch of his ext-unicode-db GitHub repository at [https://github.com/cor3ntin/ext-unicode-db/tree/name_to_cp](https://github.com/cor3ntin/ext-unicode-db/tree/name_to_cp)<sup>[CJ_IMPL]</sup>.",
+          "borderline": true,
+          "note": "Links an inspectable C++ GitHub branch (ext-unicode-db name_to_cp, referenced via [CJ_IMPL]) implementing the core cp_from_name lookup table, but the paper explicitly states the proposal has not yet been implemented in an existing compiler."
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "Corentin Jabot has done some excellent work to demonstrate that an implementation should be possible that increases the code/data size of a compiler by less than 300 KiB. See the Implementation experience section for details. Corentin's approach is promising, but the additional complexity caries additional implementation cost and maintenance.",
+          "borderline": false,
+          "note": "Reports concrete findings and complexity tradeoff from testing Corentin's C++ prototype, plus empirical GCC/Clang/MSVC escape-sequence divergence findings in Backward compatibility (note: foreign-language comparison table disclaims author verification)."
+        }
+      }
+    },
+    "P0773R0": {
+      "triage": "early_design",
+      "track": "library",
+      "triage_quote": "This paper tries to start a discussion of formal semantics for \"fancy pointer\" types in C++, and what it means for a container or algorithm to be \"allocator-aware.\"",
+      "triage_borderline": true,
+      "triage_note": "Calls itself a 'position paper' starting a discussion and presents two possible future directions with no wording or synopsis; borderline with library because it specifies a preferred direction (fancy-pointer-support: A-1, B-6, D-1, E-2) and 8 concrete container rules.",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "I contend that the Standard's current wording related to fancy pointer types is so vague and unconstraining as to be effectively meaningless. For example, the table in [allocator.requirements] requires that the fancy pointer `p` passed to `deallocate` \"shall be a value returned by an earlier call to `allocate`...\", but the Standard lacks any formal notion of what it means to preserve the \"value\" of a fancy pointer.",
+          "borderline": false,
+          "note": "Also notes implicit unstated requirements in allocate_shared and vendor basic_string implementations, and inability to programmatically check representation-awareness."
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Only lists address ranges, bit widths, version numbers, bug/LWG IDs, and a 4-library compatibility appendix; no numeric count of affected projects, repositories, call sites, organizations, downloads, or users."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "3. Offset fancy pointer types become more fully supported. Many additional standard types gain *representation-awareness*; for example, `std::shared_ptr` gains a template parameter controlling the type of its internal pointers. This solution requires vendors to do a lot of new work, and breaks ABI compatibility. This solution does not address the fundamental problem that there is no programmatic way to determine or ensure the *representation-awareness* of a given type.",
+          "borderline": true,
+          "note": "Evaluates competing architectural designs (expanding representation-awareness to std::shared_ptr, divorcing storage pointer P from allocator A, removing offset_ptr support) with explicit tradeoffs across Scenarios A/B/D/E, and contrasts std::shared_ptr/pmr::polymorphic_allocator with boost::interprocess counterparts; does not compare prior WG21 papers like N2486 in prose."
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "In my opinion, solutions (1), (3), and (4) are tenable. Solution (2) has too many practical disadvantages: breaks working code, hurts performance, requires work from vendors. I claim that solution (4) is the best: **Fat pointers should remain unsupported. Fancy pointer types should no longer be required to model `RandomAccessIterator`.**",
+          "borderline": false,
+          "note": "Deliberately leaves plausible Scenario D (fat pointers) unsupported with explicit reasons (breaks working code, debug performance cost, vendor effort, little benefit unless containers have bugs). Scenario C (far pointers) is separately proven impossible."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "6. Near fancy pointer types are allowed for sentinel-node containers, but if the container itself, or any subobject thereof, cannot be addressed with (a rebinding of) its own `pointer` type, then the behavior is undefined. This solution does not require any new work from vendors, but it does introduce a new source of undefined behavior.",
+          "borderline": false,
+          "note": "B-6 is part of the paper's preferred fancy-pointer-support direction. Also discloses A-1 segfault hazard when guessing representation-awareness, E-2 vendor work and ABI breaks in libstdc++ and libc++ non-containers (promise, shared_ptr, packaged_task), and vendor edits to drop RandomAccessIterator reliance."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Mentions exploring separating storage type from allocation mechanism and compile-time representation-awareness detection under the alternative status-quo direction, and notes today's ABI obstacle to separating P from A, but does not tie the proposed fancy-pointer-support design to compatibility with or foreclosure of a specific future C++ standard change."
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Calculates a theoretical '4 bytes per node' savings on a hypothetical 32-bit microcontroller list node (Scenario B) and makes qualitative performance claims about fat pointers, with no empirical measurement."
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "The `basic_string` implementations of libc++ and MSVC implicitly require that their allocator's `pointer` type be trivially default constructible and trivially destructible [(libc++ bug 20508)](https://bugs.llvm.org/show_bug.cgi?id=20508). The Standard should either explicitly specify these requirements in [string.require], or else the implementations of `basic_string` should be fixed to avoid implicitly depending on trivial constructibility and destructibility of the `pointer` type.",
+          "borderline": true,
+          "note": "Shows concrete vendor divergence/extra requirements that only the C++ Standard can resolve (also see [allocator.requirements] and the 4-stdlib appendix matrix); borderline only because it fixes existing std:: contracts rather than justifying moving a new library into std::."
+        },
+        "checkable_artifact": {
+          "present": true,
+          "quote": "[A full implementation is available on my GitHub under the name `scratch::pmr::segmented_resource`.](https://github.com/Quuxplusone/from-scratch/blob/master/include/scratch/bits/containers/segmented-allocator.h)",
+          "borderline": false,
+          "note": "Directly links the author's inspectable GitHub C++ implementation of the segmented pointer/resource prototype (Scenario E), and also references boost::interprocess::offset_ptr."
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "In fact, under Boost 1.64, `static_cast<offset_ptr<T>>((T*){})` is accepted but `static_cast<int*>(offset_ptr<T>{})` is ill-formed. I believe this is a defect in the current implementation of `boost::interprocess::offset_ptr`.",
+          "borderline": true,
+          "note": "Reports a concrete defect in Boost 1.64 offset_ptr, libc++ bug 20508, libc++ promise slicing code, and a 4-library offset_ptr compatibility appendix, though no production deployment story of near/segmented pointers."
+        }
+      }
+    },
+    "P3153R0": {
+      "triage": "library",
+      "track": "library",
+      "triage_quote": "In this paper, we propose a new, allocator-aware std::basic_variant usable as a container element type of allocator aware containers, and in any other context where allocator propagation and allocator preservation is expected.",
+      "triage_borderline": false,
+      "triage_note": "",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "The current definition of std::variant does not follow the rules for an AA type, even when holding an AA alternative. This limitation makes std::variant unsuitable for storage in an AA container when memory allocation customization is needed.",
+          "borderline": false,
+          "note": ""
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "Unfortunately, it would be complicated to add an allocator to the current std::variant without causing API and ABI compatibility issues and/or imposing long compile times on code that does not benefit from the change. For this reason, we are proposing a new class template, basic_variant, which works like variant, but adds allocator support.",
+          "borderline": true,
+          "note": "Contrasts modifying existing std::variant (API/ABI and compile-time costs) and separately contrasts tuple-like vs vector-like scoped allocator propagation, though no third-party AA variant library or competing WG21 proposal is named."
+        },
+        "scope_restraint": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Omits several allocator optimizations as QoI without stating reasons, and notes it does not consider non-allocator-extended copy construction when copy-assignment propagation matches at runtime because that case cannot be checked at compile time (an internal optimization impossibility rather than a deferred capability)."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "If allocator is not always equal, we need to check the traits to get the right allocator and that initialisation can not be trivial.",
+          "borderline": false,
+          "note": "Also notes no conditional triviality of default constructor, possibly throwing allocator-extended copy/move construction, and undefined behavior in swap unless allocators compare equal when POCS is false."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "why_standard": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Borrows P3002R1 principles arguing standard library parts should work together and allocator complexity is best left to stdlib experts, and shows std::variant failing uses-allocator construction with pmr::vector, but does not state a fragmentation or barrier problem from leaving basic_variant outside std::."
+        },
+        "checkable_artifact": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "field_experience": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        }
+      }
+    },
+    "P3139R0": {
+      "triage": "library",
+      "track": "library",
+      "triage_quote": "We propose `unique_ptr` overloads for `std::const_pointer_cast` and `std::dynamic_pointer_cast`. For each kind of cast, we allow users to choose between either using the defaulted deleter or preserving the original deleter type for each kind of cast.",
+      "triage_borderline": false,
+      "triage_note": "",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "The need for pointer casts between `unique_ptr`s was spotted in code reviews from independent parties. Without coincidence, the conclusions were to use `.release()`, a resource-unsafe API, as a one-off solution. Such a practice encourages the use of unsafe constructs and potentially breaks future code as a result.",
+          "borderline": false,
+          "note": ""
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "The [cpplang](https://cppalliance.org/slack/) Slack workspace rediscovers `dynamic_pointer_cast(std::unique_ptr<T>&&)` on a yearly basis, albeit `boost::dynamic_pointer_cast(std::unique_ptr<T>&&)` existed before the group's birth. Some of the work supports preserving the incoming deleter type. It's time to consider adopting the working parts from Boost and explore the recurring extension.",
+          "borderline": true,
+          "note": "Names Boost.SmartPtr and differentiates defaulted-deleter-only vs deleter-preserving APIs, with the safety rationale for dropping static_pointer_cast and reinterpret_pointer_cast split out into Design rather than adjacent to the Boost citation."
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "According to our preliminary survey using GitHub code search, `static_cast`s between `unique_ptr`s using the `.release()` trick almost always perform downcast in the hope of gaining performance over `dynamic_cast` by sacrificing safety, and `reinterpret_cast`s between `unique_ptr`s only retrieve byte sequences. The authors consider both use cases require expertise and cannot be a part of the intuitive APIs, which are supposed to be safe by default.",
+          "borderline": false,
+          "note": ""
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "For example, in the API to downcast `unique_ptr<T>` to `unique_ptr<U>`, we require `U` to have a virtual destructor. This is not required in the deleter-preserving API since the behavior of the deleter is unknown. But when the deleter is known to be `default_delete<U>`, we can prevent undefined behavior ahead of time.",
+          "borderline": true,
+          "note": "Framed as a safety guardrail contrast rather than a drawbacks section, but states both a rejected-input requirement on the defaulting overload and the inability to enforce virtual destructors on the deleter-preserving overload; the implementation snippet also hits static_assert for non-default-constructible move-only deleters without prose discussion."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "why_standard": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Argues standard C++ should discourage .release(), invokes existing std::dynamic_pointer_cast / std::const_pointer_cast vocabulary names, and notes cpplang Slack rediscovers it yearly despite Boost, without stating a dependency barrier or cross-library incompatibility from leaving it outside std::."
+        },
+        "checkable_artifact": {
+          "present": true,
+          "quote": "Here is a full implementation: [n3Kh376hs](https://godbolt.org/z/n3Kh376hs)Compiler Explorer",
+          "borderline": false,
+          "note": ""
+        },
+        "field_experience": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Mentions Boost.SmartPtr shipping all four casts since 2016, independent code reviews using .release(), cpplang Slack rediscoveries, and a qualitative GitHub code search survey, but reports no deployment, user request, operational issue, or design lesson from real use of a named C++ library implementation."
+        }
+      }
+    },
+    "P3294R0": {
+      "triage": "toolchain",
+      "track": "toolchain",
+      "triage_quote": "This paper is proposing augmenting [[P2996R3](https://wg21.link/p2996r3)] to add code injection in the form of token sequences.",
+      "triage_borderline": false,
+      "triage_note": "",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "Forwarding an argument in C++, in the vast majority of uses, looks like `std::forward<T>(t)`, where `T` is actually the type `decltype(t)`. This is annoying to have to write, the operation is simply forwarding an argument but we need to provide two names anyway, and also has the downside of having to instantiate a function template (although compilers are moving towards making that a builtin).",
+          "borderline": false,
+          "note": "Skips repeating general code-injection motivation in Section 1, but states concrete current-C++ problems in Sections 2.1.2 (conditional member types), 2.4.4 (postfix increment boilerplate), 4 (unscoped C macros and modules), 4.1 (std::forward), and 4.3 (string interpolation)."
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "Contains only an informal rhetorical estimate ('90%, if not the 99% case') for string-interpolation coverage, not a numeric count of affected projects, files, call sites, or users."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "The fragment model initially introduced in [[P1717R0](https://wg21.link/p1717r0)] is great for allowing writing code-to-be-injected to actually look like regular C++ code, which has the benefit of being both familiar and being already recognizable to tools like syntax highlighters. But the early checking adds complexity to the model and the implementation which makes it harder to use and limits its usefulness. Hence, we propose raw token sequences that are unparsed until the point of injection.",
+          "borderline": false,
+          "note": ""
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "While declaring `T` as part of the fragment is certainly convenient, we’re shooting for a smaller feature.",
+          "borderline": true,
+          "note": "Deliberately omits special-case syntax for naming the enclosing target type inside an injected block to keep the feature smaller (pulling it via type_of(std::meta::current()) instead), though the reason is terse and sits inside a comparison against fragments."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "Note that this still suffers from at least one C macro problem: naming. If instead of `assert_eq!(42, factorial(3))` we wrote `assert_eq!(42, sa * 2)`, then this would not compile - because name lookup in the `do`-`while` loop would end up finding the local variable `sa` declared by the macro. So care would have to be taken in all of these cases (otherwise we would have to come up with a way to introduce unique names).",
+          "borderline": false,
+          "note": ""
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Discusses general future language evolution in the CodeReckons disposition (avoiding adding a mirror reflection API for every new language facility) and notes strings support all future evolution, without naming a specific future C++ standard change."
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "C macros don’t follow any scoping rules, and can change any code, anywhere. This is why they do not leak into or out of C++ modules.",
+          "borderline": false,
+          "note": ""
+        },
+        "checkable_artifact": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Links CodeReckons compiler snippets and Godbolt fragment snippets for competing models discussed in Section 2, but links no compiler fork, branch, or Godbolt prototype implementing this paper's @tokens proposal."
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "The CodeReckons API has the significant and not-to-be-minimized property that it, unlike the Spec API, works. It is also arguably easy to *read* the code in question to figure out what is going on. In our experiments with simply giving people code snippets to people with no context and asking them what the snippet does, people were able to figure it out.",
+          "borderline": true,
+          "note": "Reports informal snippet-reading experiments and writability observations on the competing CodeReckons C++ prototype (plus an operator-lookup bug discovered in the fragments C++ prototype), rather than experience with a prototype of @tokens itself."
+        }
+      }
+    },
+    "N5010": {
+      "triage": "not_proposal",
+      "track": null,
+      "triage_quote": "WG21 agenda: 16-21 June 2025, Sofia Bulgaria",
+      "triage_borderline": false,
+      "triage_note": "",
+      "checks": {}
+    },
+    "P0707R0": {
+      "triage": "toolchain",
+      "track": "toolchain",
+      "triage_quote": "In this paper, `$class` metaclasses enable defining categories of `class`es that have common defaults and generated functions, and formally expand C++’s type abstraction vocabulary beyond `class`/`struct`/`union`/`enum`.",
+      "triage_borderline": false,
+      "triage_note": "",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "But no heuristic is correct for all types, so this led to bugs when a special function was generated or omitted inappropriately (the heuristic failed), which led to the need for ways to “opt back out” and turn off a generated function when not desired (`=delete`) or to “opt back in” and use the default function semantics when the heuristic did not generate them (manual declaration followed by `=default`).",
+          "borderline": false,
+          "note": ""
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "(1) Nonportable extensions in the C++ source code; this is what Qt and C++/CX do, using macros and compiler extensions respectively. (2) A side language and source file, which requires a more complex build model with a second compiler and requires users to maintain parallel source files consistently (by writing in the extended language as the primarily language and generating C++ code, or by hand synchronization); this is what classic COM and C++/WinRT do.",
+          "borderline": false,
+          "note": ""
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "It is tempting to provide that as a function on `basic_enum` that is always available, which would be easy to provide. But we need to be careful not to violate C++’s zero-overhead principle; we must not impose overhead (here in the object/executable image) by default on programs that don’t use it.",
+          "borderline": true,
+          "note": "Deliberately omits always-available string-name generation on basic_enum citing zero-overhead, though to_string is still shown as an opt-in template rather than wholly deferred from standardization."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "Nearly all of P0515 can be implemented as a library in this way, except only the automatic generation of comparison functions for fundamental types and for existing class types defined without metaclasses.",
+          "borderline": true,
+          "note": "States a capability limitation of metaclasses (cannot generate comparisons for fundamental types or existing non-metaclass classes); compile-time performance is only flagged as '(to be proven)'."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Mentions updating §3.4 and §3.5 to use P0515 three-way comparison if adopted, without stating a technical compatibility mechanism that preserves or forecloses it."
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "Compared to this approach, the C++17 design is harder to implement because it relies on TMP and SFINAE; it is harder to use because it requires flag-enum type authors to opt into a common trait to enable bitmask operations; and it is more brittle because the flag-enum type authors must still set the bitmask values manually instead of having them be generated.",
+          "borderline": false,
+          "note": ""
+        },
+        "checkable_artifact": {
+          "present": true,
+          "quote": "A Clang-based prototype is available at *github.com/asutton/clang* (source) and *cppx.godbolt.org* (live compiler).",
+          "borderline": false,
+          "note": ""
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "C++/WinRT exists because its designer disliked C++/CX’s reliance on language extensions and set out to show it could be done as just a C++ library; he created an approach that works for consuming WinRT types, but still has to resort to extensions to be able to express (author) the types, only the extensions are in a separate .IDL file instead of inline in the C++ source.",
+          "borderline": true,
+          "note": "Reports design lessons from shipping C++/CX and its replacement C++/WinRT (plus Qt moc and C++/CLI elsewhere), not findings from testing the metaclasses Clang prototype itself."
+        }
+      }
+    },
+    "P2719R0": {
+      "triage": "toolchain",
+      "track": "toolchain",
+      "triage_quote": "This paper proposes an extension to the way *new-expressions* and *delete-expressions* select their allocation and deallocation function to provide the power of the in-class operator variant, which retains the knowledge of the type being allocated/deallocated, without requiring the intrusive definition of an in-class function.",
+      "triage_borderline": false,
+      "triage_note": "",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "In the wild, we often see code bases overriding the global (and untyped) `operator new` via the usual link-time mechanism and running into issues because they really only intended for their custom `operator new` to be used within their own code, not by all the code in their process.",
+          "borderline": false,
+          "note": ""
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "The overriding also happens at compile-time instead of link-time, which is both supported by all known implementations (unlike link-time) and better understood by users than e.g. weak definitions.",
+          "borderline": true,
+          "note": "Compares against existing C++ mechanisms (link-time global ::operator new and weak definitions, plus in-class T::operator new in §2) rather than a competing WG21 proposal; §5.2-§5.4 are internal tweaks."
+        },
+        "scope_restraint": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "§5.1 defers adding standard-library type-aware operator new variants 'at this time' without giving a substantive reason beyond only tweaking compiler search rules."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "However, one side effect of this strictness is that the compiler will error if a user defines some variants of `T::operator new` but forgets to define some other variants.",
+          "borderline": true,
+          "note": "§5.5 notes that relaxing T::operator new lookup drops an existing error when a user omits a variant (though the author calls it contrived and suggests warnings). §5.3's breakage discussion applies only to the rejected template-argument design."
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "We also run into issues where multiple libraries attempt to replace the global `operator new` and end up with a complex ODR violation bug.",
+          "borderline": false,
+          "note": ""
+        },
+        "checkable_artifact": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": "The Godbolt link in §5.5 (https://godbolt.org/z/vEsc81h59) demonstrates current C++ error behavior, not a prototype of this proposal."
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "By collocating all objects of the same type into the same region of memory, it becomes much harder for an attacker to exploit a type confusion vulnerability. Since its introduction in the kernel, this technique alone has been by far the most effective at mitigating type confusion vulnerabilities.",
+          "borderline": true,
+          "note": "Cites production effectiveness of Apple's XNU kernel type-bucket allocator (an analogous C/C++ deployment) from §2.1, not experience testing P2719R0's ADL lookup mechanism itself."
+        }
+      }
+    },
+    "P3715R0": {
+      "triage": "early_design",
+      "track": "toolchain",
+      "triage_quote": "At this version of the paper, a full proposal for fixing the semantics is not yet provided. Instead, there is an exploration of the solution space for various aspects of floating-point semantics, and the author’s personal preference for the which solutions work best in various scenarios.",
+      "triage_borderline": false,
+      "triage_note": "",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "One of the main concerns for some users is the need to reproduce results that are identical across a diverse array of platforms. This is particularly salient in the video game industry, where slight variances can cause multiplayer games to desync (fail in such a way as to cause players to be kicked out of the game).",
+          "borderline": false,
+          "note": ""
+        },
+        "quantitative_reach": {
+          "present": true,
+          "quote": "The [gcc bug](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=323) pointing out the issue for x87 is the second-most duplicated bug in its bug tracker (eclipsed only by the bug used for reports based on alias violations in user code). If 25 years and 100 duplicates is not enough to motivate a compiler to make their code conforming, then there is little hope of the compiler ever doing so.",
+          "borderline": true,
+          "note": "Cites '100 duplicates' (over 25 years) on GCC bug 323 as a proxy for affected users and projects rather than a direct count of projects, repos, call sites, or users."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "TS 18661-5 adds a similar `try`/`catch`-like mechanism for doing alternation floating-point exception handling, but expressed via a cumbersome pragma syntax that has no known implementations and received little support from the broader WG14 committee when portions of the floating-point TSes were integrated in C23.",
+          "borderline": false,
+          "note": ""
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "However, given that it is not really possible to synchronize the compile-time and runtime environments, and given that admitting advanced environment features are more difficult for the compiler to emulate correctly at compile-time, it seems most prudent to simply not allow general access to the environment at compile-time.",
+          "borderline": false,
+          "note": ""
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "The main disadvantage, though, is that users would have to opt into the new code form, and it also requires more user overloads to make a \"floating-point-like\" type. Additionally, assuming such a facility is limited to floating-point types, it makes it harder to write basic numerical utilities that are agnostic over their underlying types being integers or floating-point types (or other kinds of algebraic categories).",
+          "borderline": false,
+          "note": ""
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Warns generally that piecemeal designs can foreclose solutions and fixed flag lists age poorly as LLVM/Clang add or remove flags, without naming a specific future C++ standard change and compatibility mechanism."
+        },
+        "benchmarks": {
+          "present": true,
+          "quote": "For an individual instruction, the execution penalty for a denormal input can be 100 times slower. Averaged over an entire benchmark (which obviously executes more than just floating-point instructions involving only denormals), this tends to be single-digit percentage loss or less, unless the compiler believes it is necessary to flush denormals to be able to access a vectorized SIMD unit.",
+          "borderline": true,
+          "note": "Uncited rule-of-thumb hardware penalty ('100 times slower', 'single-digit percentage loss or less') with no named benchmark, platform, or measurement setup."
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "Pragmas do have significant drawbacks though. They do not work well with generic code, since there is currently no way for code to declare that it needs to inherit the pragma state of its caller",
+          "borderline": false,
+          "note": ""
+        },
+        "checkable_artifact": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "A main complication of denormal flushing is that some implementations choose to link in a library that sets the denormal flushing bit in the environment on startup when linking with fast-math flags. Owing to user complaints, this has shifted recently to linking in this library only when compiling an executable and not a shared library.",
+          "borderline": false,
+          "note": ""
+        }
+      }
+    },
+    "P2687R0": {
+      "triage": "early_design",
+      "track": "toolchain",
+      "triage_quote": "Because of time pressure, these proposals are not completely fleshed out, but what’s presented should give a good idea of the general direction and many details.",
+      "triage_borderline": true,
+      "triage_note": "Sketches concrete annotations ([[check(...)]], [[provide(...)]], [[enable(...)]], [[not_invalidating]]) requiring compiler/tooling support, but explicitly calls itself 'focused on ideas' and 'not completely fleshed out' with no wording and empty appendix stubs.",
+      "checks": {
+        "problem": {
+          "present": true,
+          "quote": "It is easy to break the C++ type system: misuse of unions, dangling pointers, range errors, misuse of casts, etc. Obviously, such breakage is usually not deliberate and can to some extent be avoided (witness the world’s massive largely successful use of C++ in applications and infrastructure). However, the possibility of such breakage leads to extra work for developers and occasionally to bad errors and security violations.",
+          "borderline": false,
+          "note": ""
+        },
+        "quantitative_reach": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "Uses unquantified verbal estimates ('many billions of lines', 'several millions of C++ programmers', 'billions of users') with no explicit numeric figure."
+        },
+        "alternatives": {
+          "present": true,
+          "quote": "Among the reasons not to rely on classical garbage collection is that GC doesn’t handle non-memory resources, is non-local, doesn’t minimize resource retention (objects may live “forever”), and requires significant run-time support.",
+          "borderline": false,
+          "note": ""
+        },
+        "scope_restraint": {
+          "present": true,
+          "quote": "The danger is that such suppression will be used especially for complex code that is most error prone. This suppression mechanism may best be left out of an initial implementation even though unverified code occurs naturally in current code and developers are used to rely on it.",
+          "borderline": true,
+          "note": "Says [[suppress(type_safety)]] 'may best be left out of an initial implementation' due to abuse risk, though §7.3 and §7.4.2 still sketch it; §1.1 also limits focus to type and resource errors without stating why others are omitted."
+        },
+        "adoption_cost": {
+          "present": true,
+          "quote": "Please note that we do not offer a painless transition. Significant progress and meaningful guarantees are possible only through a simplification of application code. Critical code will have to be simplified (e.g., changing pointer use to span use) or rearchitected.",
+          "borderline": false,
+          "note": ""
+        },
+        "future_evolution": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "benchmarks": {
+          "present": false,
+          "quote": "",
+          "borderline": false,
+          "note": ""
+        },
+        "why_standard": {
+          "present": true,
+          "quote": "The CG is based on the observation that restrictions on language use, libraries, and static analysis each can increase the degree of safety, but each on its own imposes restrictions, compile-time costs, run-time costs, or convoluted code that makes them unacceptable to many.",
+          "borderline": false,
+          "note": ""
+        },
+        "checkable_artifact": {
+          "present": false,
+          "quote": "",
+          "borderline": true,
+          "note": "§3 names Visual Studio's analyzer, ReSharper, and Clang-Tidy as partial implementations of the underlying Core Guidelines rules, but links no fork, branch, or tool implementing P2687R0's proposed annotations, and §7 states Controls has not been implemented."
+        },
+        "field_experience": {
+          "present": true,
+          "quote": "The support proposed here is based on five years’ experience with the C++ Core Guidelines and observations from languages and libraries deemed safe. In particular, all such languages and libraries that allow direct access to memory have a notion of trusted code or a foreign-language call interface to allow potentially “unsafe” operations to be done in C, C++, or assembler.",
+          "borderline": false,
+          "note": ""
+        }
+      }
+    }
+  }
+}

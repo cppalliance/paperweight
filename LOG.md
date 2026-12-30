@@ -68,3 +68,14 @@
 
 - **Stratification:** 3 `library` `<= 65 KB` (`P0317R0`, `P1402R0`, `P3139R0`), 3 `library` `> 65 KB` (`P1031R0`, `P1935R0`, `P3153R0`), 3 `toolchain` `<= 65 KB` (`P2071R0`, `P2881R0`, `P2719R0`), 3 `toolchain` `> 65 KB` (`P0707R0`, `P3294R0`, `P3715R0`), 2 `early_design` (`P0773R0`, `P2687R0`), and 2 `not_proposal` (`N4781`, `N5010`).
 - **Pending gate:** PI sign-off on [holdout-v2.csv](holdout-v2.csv) before downloading text, recording pre-run human labels, or running any V2 model evaluation.
+
+## 2026-12-30 | 006 | Freeze V2 holdout downloads and draft blind reference labels
+
+**Manifest approved and downloaded.** Downloaded all 16 Markdown files to gitignored `.papers/holdout-v2/`, verified exact byte-count parity with [holdout-v2.csv](holdout-v2.csv), and recorded SHA-256 hashes in [holdout-v2-hashes.json](holdout-v2-hashes.json). Pushed `master` (`d7370d4`) and tag `v1` (`23fad97`) to `origin`.
+
+**Provisional blind reference labels ([holdout-v2-reference-labels.json](holdout-v2-reference-labels.json)).** Four independent blind reader subagents (parent model family, separate from Runvil `runpod/deepseek-v4-flash`) read all 16 full raw files without seeing `holdout-v2.csv` or `2026-12-30-v1/`. All **103** quoted passages verified verbatim (4 to 85 words, 0 failures) against the raw Markdown files.
+
+- **Triage differences vs metadata guesses:** `P1935R0` (`library` -> `early_design`, `"This document starts the discussion..."`) and `P3715R0` (`toolchain` -> `early_design`, `"a full proposal for fixing the semantics is not yet provided"`). Both metadata guesses stay intact in [holdout-v2.csv](holdout-v2.csv).
+- **Borderline flags for PI spot-check:** 3 triage flags (`P0773R0`, `P1935R0`, `P2687R0`) and 47 check flags across 140 checks.
+- **Conversion artifact observed:** `P1031R0` contains PDF ligature control character `\u001c` inside `file` and `Specification`.
+- **Status:** Provisional pending PI spot-check. Zero DeepSeek V2 model calls have run.
