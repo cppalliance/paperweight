@@ -425,3 +425,15 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 - Total: `15` claims x `2` arms x `2` models = `60` single-pass verification jobs.
 
 **What we measure:** Flag accuracy on the known traps/qualifiers (`c01`, `c02`, `c10`, `c12`), any real remote contradictions found on `P3045R9`/`P3100R8`, false-alarm rate on clean controls, prompt/reasoning tokens, and wall latency.
+
+## 2026-12-30 | 034 | Experiment 033 results: post-report verification works, and `direct_verify` beats `rag_verify` (10x faster, caught `P3100R8`)
+
+**Raw outputs archived in `experiments/results/033_rag_verify/` ([analyze_033.py](analyze_033.py), 60/60 completed, 0/60 retries, all journals verified exact served model).**
+
+- `astra_rag`: 45,912 prompt / 87 reasoning tokens, 26.9s med / 101.1s max, `{holds: 7, qualified: 2, contradicted: 0, misapplied: 6}`.
+- `astra_direct`: 546,450 prompt / 125 reasoning tokens, **2.7s med / 4.7s max**, `{holds: 6, qualified: 2, contradicted: 0, misapplied: 7}`.
+- `helium_rag`: 50,282 prompt / 6,383 reasoning tokens, 27.7s med / 102.2s max, `{holds: 10, qualified: 1, contradicted: 0, misapplied: 4}`.
+- `helium_direct`: 596,662 prompt / 7,689 reasoning tokens, **3.1s med / 5.9s max**, `{holds: 8, qualified: 2, contradicted: 0, misapplied: 5}`.
+- **Value of post-report verification:** All 4 arms flagged `c01_p2826_scope_qual` (`if consteval`/`if constexpr` exception), `c10_p3433_alt_del` (internal `<del>` diff), and `c12_p3367_prob_bare` (bare goal under `### Intention for wording changes`). Astra caught `c02_p3091_adopt_trap` (rejected R0 design) and `c04_p3045_quant` (>90% GitHub stars); Helium caught `c15_p3421_adopt` as motivation rather than cost. Zero outright `contradicted` (0/60).
+- **`direct_verify` vs `rag_verify`:** `rag_verify` cut prompt tokens **11.9x**, yet lost on speed (10x slower due to per-call CPU embedding of large papers) AND missed `c09_p3100_artifact` (`P3850` missing public URL in 284 KB `P3100R8`), which **both** `astra_direct` (`misapplied`) and `helium_direct` (`qualified`) caught.
+- **Note:** Verifier subjectivity appeared on `c13`/`c14` (Astra rejected Clang implementation-effort notes), so any post-report verifier should **annotate** flags with verbatim evidence quotes rather than silently delete `[x]` claims. Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md). Left [paperweight.md](paperweight.md) unchanged.

@@ -363,6 +363,29 @@ Pre-registered in [LOG.md](LOG.md) Entry 031 (`2e238ee`); raw results archived i
   - Astra caught **3 real `adoption_cost` / `future_evolution` disclosures** Helium `low` missed 3/3 (`P3349R0` iterator side effects, `P3413R0` `P2988R7` `value_or` evolution, `P3421R0` runtime `constexpr std::vector` destructor execution), while slipping 1 bare goal quote on `P3367R0` `problem` and 2 weak `alternatives` quotes (`P3425R0` hand-flattened `then()`, `P3433R0` HTML `<del>` markup).
 - **Implication:** On mature/larger proposals Astra alone hit 99.3% repeatability and 26/28 exact scores; on short `2024-10` R0s, Astra stayed far more repeatable (89/90 vs 85/90) at 47x fewer reasoning tokens, while **`dual_clerk: true` (`[~]` contested flags)** is worth turning on when you specifically want to catch `toolchain` prototype lessons Astra skipped.
 
+## Experiment 033 - Post-report contradiction/context verification: `rag_verify` vs `direct_verify`
+
+Pre-registered in [LOG.md](LOG.md) Entry 033 (`91098fc`); raw results archived in `experiments/results/033_rag_verify/` ([analyze_033.py](analyze_033.py)).
+
+- **Design:** 15 real verbatim `[x]` claims from prior runs across 8 papers (6.5 KB to 431 KB `P3045R9`). `rag_verify` supplied enclosing heading + ±800-char local window plus up to 6 non-overlapping remote hybrid RAG chunks queried with claim + contradiction terms; `direct_verify` supplied the full cleaned paper. Same quote-first `submit_verdict` tool (`holds` | `qualified` | `contradicted` | `misapplied`), 1 pass per claim x 2 arms x 2 models (60/60 completed, **0/60 retries**).
+
+| Arm (15 claims) | Retries | Prompt tokens | Reasoning tokens | Med / max wall time | Holds / Qual / Contra / Misapp |
+| --- | --- | --- | --- | --- | --- |
+| `astra_rag` | **0/15** | **45,912** (11.9x fewer) | **87** | 26.9s / 101.1s | 7 / 2 / 0 / 6 |
+| **`astra_direct`** | **0/15** | 546,450 | 125 | **2.7s / 4.7s** | 6 / 2 / 0 / 7 |
+| `helium_rag` | **0/15** | **50,282** (11.9x fewer) | 6,383 | 27.7s / 102.2s | 10 / 1 / 0 / 4 |
+| **`helium_direct`** | **0/15** | 596,662 | 7,689 | **3.1s / 5.9s** | 8 / 2 / 0 / 5 |
+
+### Key findings from Experiment 033
+
+- **Post-report verification DOES catch real errors the first pass let through:**
+  - All 4 arms flagged `c01_p2826_scope_qual` (`qualified`, exact `if consteval`/`if constexpr` exception), `c10_p3433_alt_del` (`misapplied`, internal `product-type` `<del>` markup), and `c12_p3367_prob_bare` (`misapplied`, bare goal under `### Intention for wording changes`).
+  - Astra (both arms) caught `c02_p3091_adopt_trap` (rejected R0 design advantages) and `c04_p3045_quant` (>90% GitHub stars != user reach); Helium `low` passed both as `holds`.
+  - Helium `low` (both arms) caught `c15_p3421_adopt` as motivation-for-`consteval` rather than a cost of `consteval` (Astra flagged `qualified` on the `s0`/`s1`/`s2` example).
+  - Zero outright `contradicted` verdicts (0/60) appeared in these 15 real claims; real defects were `qualified` and `misapplied`.
+- **`direct_verify` beat `rag_verify` on both accuracy and speed:** Only `direct_verify` caught `c09_p3100_artifact` (`P3850` has no public URL in 284 KB `P3100R8`, flagged by *both* Astra `misapplied` and Helium `low` `qualified`, missed by `rag_verify` on both) and finished **10x faster** (2.7s median / 4.7s max vs 26.9s / 101.1s, because local CPU embedding of 431 KB took ~100s per call). `rag_verify`'s sole win was **11.9x fewer prompt tokens** (45.9K vs 546.5K).
+- **Watch verifier subjectivity:** On `c13_p3367_field` and `c14_p2998_field`, Astra `direct_verify` rejected Helium's Clang implementation-effort notes as `"not testing prototype on code"`. Post-report verification should therefore **annotate** (`qualified` / `misapplied` with evidence quote) rather than silently delete `[x]` claims.
+
 ## Next decision
 
 Choose between: (1) testing the **Helium+RAG quote-verifier hypothesis** (DeepSeek proposes `true` quotes, Helium+RAG verifies only those positive hits to test whether pairing DS recall with Helium precision resolves the 7 diffs without V1 Entry 028's one-sided FP shift), (2) confirming the Experiment 018 wording on a **fresh untouched holdout** across both models (plus deciding whether a prior revision of the same paper counts for `alternatives`), or (3) syncing [paperweight.md](paperweight.md) and choosing the shipping architecture.

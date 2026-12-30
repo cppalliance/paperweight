@@ -1,0 +1,1 @@
+{"cid":"quantitative_reach","evidence_quote":"more than 90% of all the stars on GitHub in the field of physical units libraries for C++","mode":"direct_verify","reason":"The percentage measures the authors’ libraries’ share of GitHub stars, not how many users or projects encounter the problem or use those libraries.","retries":0,"verdict":"misapplied"}

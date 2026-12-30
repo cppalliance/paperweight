@@ -1,0 +1,1 @@
+{"cid":"adoption_cost","evidence_quote":"proposed_str s0; // ill formed!\n>     const proposed_str s1; // fine\n>     constexpr proposed_str s2; // fine","mode":"direct_verify","reason":"The example rejects the unqualified local but accepts both const and constexpr locals, narrowing the claimed need to refactor an empty constexpr object.","retries":0,"verdict":"qualified"}

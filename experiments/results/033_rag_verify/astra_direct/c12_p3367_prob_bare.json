@@ -1,0 +1,1 @@
+{"cid":"problem","evidence_quote":"### Intention for wording changes\n\nRemove all obstacles blocking coroutines from being constant evaluatable. Make sure all coroutines are destroyed at end of constant evaluation.","mode":"direct_verify","reason":"The sentence states a goal for the wording changes and only implies the current C++ limitation.","retries":0,"verdict":"misapplied"}
