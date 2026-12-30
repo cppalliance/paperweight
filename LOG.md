@@ -90,3 +90,18 @@
 - [analyze_v2.py](analyze_v2.py): Reports triage vs both original CSV guesses and locked reference labels, per-check repeatability, whole-paper exact-score and 10-bit vector identity, exact quote stability, track-scoped Spearman rank correlation, and reference-label agreement (`FP`/`FN`).
 
 **Validation:** `runvil_check` passed cleanly on both `paperweight.md` and `experiments/v2-batch.md` (0 warnings). Awaiting PI greenlight to execute the pre-registered `direct` vs `rag` ablation (`3` single-pass runs per mode on the 16 holdout docs).
+
+## 2026-12-30 | 008 | Pre-registration: direct-always vs rag-always ablation on V2 holdout
+
+**Hypothesis and question.** Holding [experiments/v2-ablation.md](experiments/v2-ablation.md) wording, rules, model (`runpod/deepseek-v4-flash`), and provider-default `temperature` completely constant, compare two unconditional modes across all 16 blinded holdout documents (`7.8 KB` to `99.2 KB`):
+- **`direct` (`experiments/results/v2_direct/`):** full paper text passed directly to Triage and every criterion worker, regardless of document size.
+- **`rag` (`experiments/results/v2_rag/`):** hybrid RAG (`chunk_chars = 1400`, `overlap = 200`) + outline + opening `12 KB` + up to 3 `search_paper`/`read_lines` calls passed to every criterion worker, regardless of document size.
+
+This directly tests both always-`direct` vs always-`rag` and whether performance diverges at the `65 KB` boundary (`10` small docs `<= 65 KB`, `6` large docs `> 65 KB`).
+
+**Pre-registered metrics and decision rule across 3 independent single-pass runs per mode (`96` doc runs total):**
+1. Triage accuracy against both original CSV guesses (`holdout-v2.csv`) and locked reference labels (`holdout-v2-reference-labels.json`), plus 3-run triage unanimity.
+2. Per-check 3-run unanimity, whole-paper exact-score identity, exact 10-bit vector identity, and exact quote stability (3/3 positive checks).
+3. Track-scoped Spearman rank correlation across runs (`library` and `toolchain` separately).
+4. Agreement (`FP`/`FN`) against locked pre-run reference labels, broken out separately by `<= 65 KB` vs `> 65 KB`.
+5. No prompt edits mid-experiment; record all failures, retries, and timeouts intact.
