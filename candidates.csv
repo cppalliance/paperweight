@@ -1,0 +1,39 @@
+mailing,paper,area,feature
+2015-09,P0008R0,library,Executors
+2015-09,P0009R0,library,Multidimensional array views
+2015-09,P0029R0,library,Composable hashing
+2016-02,P0201R0,library,Cloning smart pointer
+2016-02,P0214R0,library,SIMD vector types
+2016-02,P0216R0,library,Time zones
+2017-06,P0645R0,library,Text formatting
+2017-06,P0660R0,library,Interruptible joining threads
+2017-06,P0661R0,library,Slot map container
+2018-10,P1112R0,language,Class layout control
+2018-10,P1121R0,library,Hazard pointers
+2018-10,P1144R0,language,Object relocation
+2019-01,P1371R0,language,Pattern matching
+2019-06,P1629R0,library,Text encoding
+2019-06,P1635R0,library,Linear algebra
+2019-06,P1750R0,library,Process management
+2020-01,P1958R0,library,Concurrent buffer queue
+2020-01,P1985R0,language,Universal template parameters
+2020-01,P2011R0,language,Pipeline rewrite operator
+2021-06,P2300R0,library,Asynchronous execution
+2021-06,P2392R0,language,Pattern matching
+2021-10,P2465R0,library,Standard library modules
+2022-10,P2662R0,language,Pack indexing
+2022-10,P2668R0,language,Role-based parameter passing
+2022-10,P2685R0,language,Scoped allocator support
+2023-10,P2900R0,language,Contracts for C++
+2023-12,P3038R0,language,Safety profiles
+2023-12,P3072R0,library,Thread attributes
+2023-12,P3074R0,language,Constexpr union lifetime
+2024-10,P3394R0,language,Reflection annotations
+2024-10,P3411R0,library,Type-erased range view
+2024-10,P3412R0,language,String interpolation
+2025-03,P3603R0,language,Consteval variables
+2025-03,P3628R0,language,Labeled break and continue
+2025-03,P3655R0,library,Null-terminated string view
+2026-12,P4240R0,library,Socket networking
+2026-12,P4366R0,library,Serial gate concurrency
+2026-12,P4688R0,library,Pattern matching support
