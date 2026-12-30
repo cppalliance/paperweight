@@ -153,3 +153,13 @@ Threshold: three independent isolated readers per case (9 calls total) must matc
 > Bit 1: Does the author identify a narrower or simpler remedy than what the author proposes?
 > Bit 2: Does the author state a shortcoming of that narrower remedy (something the narrower remedy fails to do, or a cost/limitation it has)?
 > Credit weak assertions; never infer unstated claims.
+
+## 2026-12-30 | 017 | Two-bit minimality test passed 9/9
+
+**Result.** Nine independent isolated Gemini Carbon readers (three per case, C added as `"We need to preserve insertion order and look up records by key without scanning. We propose a list with an index."`) returned:
+
+- A1 `10`, A2 `10`, A3 `10` (predicted `10`)
+- B1 `11`, B2 `11`, B3 `11` (predicted `11`)
+- C1 `00`, C2 `00`, C3 `00` (predicted `00`)
+
+Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or incurs a stated cost" into one shortcoming question removed the task-versus-constraint boundary dispute from Entry 016 while preserving sensitivity between A (`10`), B (`11`) and C (`00`).
