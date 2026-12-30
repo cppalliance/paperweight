@@ -182,3 +182,13 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 **Investigator constraint.** DeepSeek deployments are designed for their native `temperature = 1.0` and must not have `temperature` overridden. Leaving sampling at provider defaults makes repeatability an even stricter test of question clarity: only criteria with near-certain answers stay stable across runs without artificial greedy decoding.
 
 **Adjustment before live inference.** Removed `models.min_context` and all `temperature` overrides from [experiments/018-isolated-passages.md](experiments/018-isolated-passages.md). All 14 passages, 23 predicted bits and thresholds from Entry 018 remain unchanged.
+
+## 2026-12-30 | 020 | Entry 018 results and transition to adhoc stop tools
+
+**Entry 018 observation.** All three live runs on `runpod/deepseek-v4-flash` (provider-default sampling, `temperature` untouched) completed and are archived in `experiments/results/018/r1.json` through `r3.json`:
+
+- **Repeatability:** `23/23` bits identical across `R1`, `R2` and `R3` (`0` flips across 69 bit evaluations).
+- **Accuracy:** `23/23` bits matched `answer_key.json`, with `0` rejected positive quotes.
+- **Defect exposed in text parsing:** When `MIN1_QUOTE:` or `EVO1_QUOTE:` was left blank on a `0` bit, Lua's `%s*` pattern crossed the newline and captured `"MIN2_BIT: 0"` / `"EVO2_BIT: 0"` into the empty quote slot.
+
+**Method change and pre-registration (`Entry 020`).** Per investigator rule, models must never format structured text; instead they call a `tools.adhoc(..., stop = true)` handler that validates typed arguments and verbatim quote substrings inside `models.loop()`, returning structured JSON from Lua ([experiments/020-adhoc-passages.md](experiments/020-adhoc-passages.md)). Threshold across three live runs (`experiments/results/020/r1.json`..`r3.json`): `23/23` run-to-run bit agreement, `>= 22/23` ground-truth accuracy, exact `""` quotes on every `0` bit, and every `1` quote verified inside the stop handler.

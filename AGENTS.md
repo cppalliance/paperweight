@@ -10,6 +10,11 @@ Append dated entries to LOG.md. Link the evidence, distinguish observations from
 
 Propose one concise rule at a time. Add it below as a candidate and show the investigator its exact wording. Mark it accepted only after approval.
 
+## Accepted rules
+
+- Leave model `temperature` untouched at provider defaults.
+- Never ask a model to return structured data as text; have it call an `adhoc` stop tool and let Lua validate and return the structured data.
+
 ## Candidate rule
 
 Commit each conclusion with the evidence needed to reproduce it.
