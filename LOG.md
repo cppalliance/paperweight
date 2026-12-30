@@ -409,3 +409,19 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 - **Predictions:** Astra met all three targets (98.9% rep, 74.4% quote stab, 0.0% retries). Out-of-sample cross-model predictions missed: `alternatives` agreed **7/9 (77.8%)** (vs >= 9/10; diffs were Astra's borderline `P3425R0` hand-flattened `then()` and `P3433R0` `<del>` diff markup) and overall cross-model agreement was **79/90 (87.8%)** (vs >= 93%; 1/10 6/6 exact paper: `P3407R0`).
 - **Key discovery validating `dual_clerk`:** On short `2024-10` R0s, Helium `low` caught 3 real compiler-prototype `field_experience` lessons (`P2998R0`, `P3367R0`, `P3421R0`) and 2 `scope_restraint` items (`P2998R0`, `P3324R0`) that Astra missed 3/3; Astra caught 3 real `adoption_cost`/`future_evolution` disclosures (`P3349R0`, `P3413R0`, `P3421R0`) that Helium `low` missed 3/3. No rubric edits made.
 - **Production wiring note:** `wg21-website` pins `vendor/paperflow/crates/paperweight` (Rust CLI) rather than reading this repo's `paperweight.md` directly. Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).
+
+## 2026-12-30 | 033 | Pre-registration: post-report RAG contradiction/qualifier verifier vs full-paper `direct` verifier
+
+**Step 1 (pushed):** Fast-forwarded `origin/master` to `0583b11`.
+
+**Hypothesis (PI):** Even when a quote validates verbatim, another part of the paper may contradict, retract, qualify, or reveal it was misapplied. Testing **verification** (not discovery) isolates whether non-overlapping hybrid RAG retrieval catches cross-section contradictions/qualifiers better or cheaper than handing the verifier the full paper.
+
+**Dataset ([experiments/033-claims.json](experiments/033-claims.json), 15 real verbatim claims from prior Paperweight runs, 6.5 KB to 431 KB `P3045R9`):**
+- Built-in controls/traps: `c01_p2826_scope_qual` (immediate `if consteval`/`if constexpr` qualifier), `c02_p3091_adopt_trap` (wrong section: R0 rejected design advantages), `c10_p3433_alt_del` (HTML `<del>` diff markup), `c12_p3367_prob_bare` (bare goal statement), `c09_p3100_artifact` (`P3850` GCC/Clang caveat in 284 KB paper), plus 431 KB `P3045R9` claims and clean controls (`P3833R0`, `P3421R0`, `P2998R0`, `P3367R0`).
+
+**Two arms ([experiments/033-rag-verify.md](experiments/033-rag-verify.md)), dual-model (`openai-responses/gpt-6.3-astra` default + `gemini/gemini-helium` `effort = "low"`):**
+- `rag_verify`: enclosing heading + `±800`-char deterministic local window PLUS up to `6` non-overlapping remote hybrid RAG chunks queried with claim + contradiction terms.
+- `direct_verify`: full cleaned paper alone, identical `submit_verdict` tool (`holds` | `qualified` | `contradicted` | `misapplied`, quote-first validated via `check_quote()`).
+- Total: `15` claims x `2` arms x `2` models = `60` single-pass verification jobs.
+
+**What we measure:** Flag accuracy on the known traps/qualifiers (`c01`, `c02`, `c10`, `c12`), any real remote contradictions found on `P3045R9`/`P3100R8`, false-alarm rate on clean controls, prompt/reasoning tokens, and wall latency.

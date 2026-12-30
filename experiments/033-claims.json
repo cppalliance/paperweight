@@ -1,0 +1,152 @@
+[
+  {
+    "tag": "c01_p2826_scope_qual",
+    "id": "P2826R4",
+    "cid": "scope_restraint",
+    "label": "Deliberate exclusions",
+    "rule": "Does the paper explicitly identify a concrete related feature, capability, operation, or use case that THIS proposal DELIBERATELY OMITS, EXCLUDES, OR DEFERS from standardization right now, AND state a reason why it is left out (such as avoiding complexity, lacking usage experience, avoiding premature lock-in, avoiding overhead, or keeping the initial proposal minimal)? The single `quote` itself must state both what related capability is excluded/not proposed and why. Exclude: (1) rejecting an alternative syntax or design for a capability the paper DOES propose (that belongs to `alternatives`), (2) temporary bugs in a prototype that the authors plan to fix, (3) merely stating that the paper leaves existing standard library clauses unmandated or skips writing motivation/history, and (4) bare 'Future work' bullet lists that give no reason for excluding those items today.",
+    "claimed_quote": "Direct recursion is generally not supported, as eager AST substitution must terminate. A recursive definition would typically lead to an infinite substitution loop during compilation.",
+    "note": "Known qualifier right after quote (if consteval/constexpr)",
+    "bytes": 20358
+  },
+  {
+    "tag": "c02_p3091_adopt_trap",
+    "id": "P3091R6",
+    "cid": "adoption_cost",
+    "label": "Cost of this proposal",
+    "rule": "Does the paper explicitly acknowledge a genuine engineering cost, hazard, footgun, overhead, overload ambiguity, breaking case, rejected-input limitation, unimplemented prototype case, or measured implementation effort paid to adopt or use THIS PAPER'S OWN proposed design (including counterintuitive parse rules preserved for backward compatibility and omitted overload support on the proposed API)? Exclude: (1) criticisms, hazards, or tradeoffs of a REJECTED alternative design only, (2) positive claims that the design minimizes allocations or avoids virtual calls, and (3) unquantified claims that the proposal is 'zero-overhead', 'simple', or 'a pure extension'.",
+    "claimed_quote": "**Advantages of the R0 Design Over the Current Design**\n\n- R0 provides more concise and readable calls to `get` (and `get_ref` ) in many cases.\n- The desired return-value-if-present-else-return-alternative functionality is all specified in one place in the R0 design, exactly where a beginner would look for it.",
+    "note": "Known trap: quotes R0 rejected design advantages",
+    "bytes": 32577
+  },
+  {
+    "tag": "c03_p3091_fe_clean",
+    "id": "P3091R6",
+    "cid": "future_evolution",
+    "label": "Future standard evolution",
+    "rule": "Does the paper explicitly describe how adopting THIS PAPER'S proposed design affects a FUTURE change or compatibility constraint - EITHER (a) explaining the syntactic, semantic, ABI, overload, or rewrite/desugaring reason why adopting today's design forecloses, constrains, or keeps adding/relaxing a future C++ standard change compatible, OR (b) explicitly reserving a syntax slot, token, specifier, or character for a named future standard capability, OR (c) warning that an implementation/ABI choice made by this proposal cannot be changed later without breaking ABI? Exclude: (1) leveraging EXISTING C++ features available today (such as `std::optional` or user customization points), (2) choosing among pending unchosen design options for THIS proposal or stating an alternative design ('we could instead introduce...'), (3) explaining why a REJECTED or EXCLUDED feature is left out today (that belongs to `scope_restraint`), (4) noting an unrelated future feature could be used alongside this one, and (5) bare 'Future work' lists or asserting 'can be added later' without naming a reservation, ABI constraint, or compatibility mechanism.",
+    "claimed_quote": "By returning `optional` , the current design can leverage all of the functionality of `optional` , including `value_or` and monadic operations. Any future improvements to `optional` could be accessed by users of `map::lookup` without modifying `map` . In particular, all of the features in [[P1255]](http://wg21.link/P1255) could be applied to the return value of `map::lookup` , including a `std::reference_or` function.",
+    "note": "Clean/borderline P1255 optional forward compat",
+    "bytes": 32577
+  },
+  {
+    "tag": "c04_p3045_quant",
+    "id": "P3045R9",
+    "cid": "quantitative_reach",
+    "label": "Quantified reach",
+    "rule": "Does the paper provide an explicit NUMERIC figure (digits or numeric counts/percentages, not words like 'many', 'popular', or 'billions') quantifying how many projects, repositories, files, call sites, bug duplicates, organizations, downloads, or users encounter the problem or use an equivalent facility in the wild? The single `quote` itself must contain that numeric reach figure. Exclude: (1) counts of competing libraries or proposals ('three popular libraries', 'five prior papers'), (2) runtime/compile-time/memory/size benchmark numbers, (3) syntax-breakage scans reporting zero collisions or rare edge-case token hits ('3 hits in 2.5 million files' checking parser breakage), and (4) WG21 straw-poll tallies, social-media/Discord polls, or numbers inside bibliography titles.",
+    "claimed_quote": "Libraries developed by them [have more than 90% of all the stars on GitHub in the field of physical units libraries for C++](https://github.com/topics/dimensional-analysis?l=c%2B%2B). The [[mp-units]](https://mpusz.github.io/mp-units) library, which is the base of this proposal, has the most number of stars in this list, making it the most popular project in the C++ industry.",
+    "note": "431KB: >90% GitHub stars",
+    "bytes": 441599
+  },
+  {
+    "tag": "c05_p3045_fe",
+    "id": "P3045R9",
+    "cid": "future_evolution",
+    "label": "Future standard evolution",
+    "rule": "Does the paper explicitly describe how adopting THIS PAPER'S proposed design affects a FUTURE change or compatibility constraint - EITHER (a) explaining the syntactic, semantic, ABI, overload, or rewrite/desugaring reason why adopting today's design forecloses, constrains, or keeps adding/relaxing a future C++ standard change compatible, OR (b) explicitly reserving a syntax slot, token, specifier, or character for a named future standard capability, OR (c) warning that an implementation/ABI choice made by this proposal cannot be changed later without breaking ABI? Exclude: (1) leveraging EXISTING C++ features available today (such as `std::optional` or user customization points), (2) choosing among pending unchosen design options for THIS proposal or stating an alternative design ('we could instead introduce...'), (3) explaining why a REJECTED or EXCLUDED feature is left out today (that belongs to `scope_restraint`), (4) noting an unrelated future feature could be used alongside this one, and (5) bare 'Future work' lists or asserting 'can be added later' without naming a reservation, ABI constraint, or compatibility mechanism.",
+    "claimed_quote": "\u2018L\u2019 is reserved for possible future localization use in case C++ standard library gets access to the ICU-like database.",
+    "note": "431KB: 'L' reserved for localization",
+    "bytes": 441599
+  },
+  {
+    "tag": "c07_p3045_artifact",
+    "id": "P3045R9",
+    "cid": "checkable_artifact",
+    "label": "Checkable implementation",
+    "rule": "Does the paper identify an existing C++ implementation or prototype of the proposed facility (or a direct C++ precursor library it adapts) with a concrete reference a reader can inspect (a repository/gist/Compiler Explorer URL, or a specifically named public C++ library)? In-paper `References` entries DO qualify ONLY when the body text cites that entry as the proposal's implementation or prototype (quote the `References` line holding the URL or the body reference naming it). Saying an implementation is planned or WIP without an inspectable link or named public C++ library, or mentioning an unnamed 'reference library implementation' with no URL or public name, is `false`. Do NOT fetch external links.",
+    "claimed_quote": "The [[mp-units]](https://mpusz.github.io/mp-units) library, which is the base of this proposal, has the most number of stars in this list, making it the most popular project in the C++ industry.",
+    "note": "431KB: check mp-units link",
+    "bytes": 441599
+  },
+  {
+    "tag": "c08_p3100_fe",
+    "id": "P3100R8",
+    "cid": "future_evolution",
+    "label": "Future standard evolution",
+    "rule": "Does the paper explicitly describe how adopting THIS PAPER'S proposed design affects a FUTURE change or compatibility constraint - EITHER (a) explaining the syntactic, semantic, ABI, overload, or rewrite/desugaring reason why adopting today's design forecloses, constrains, or keeps adding/relaxing a future C++ standard change compatible, OR (b) explicitly reserving a syntax slot, token, specifier, or character for a named future standard capability, OR (c) warning that an implementation/ABI choice made by this proposal cannot be changed later without breaking ABI? Exclude: (1) leveraging EXISTING C++ features available today (such as `std::optional` or user customization points), (2) choosing among pending unchosen design options for THIS proposal or stating an alternative design ('we could instead introduce...'), (3) explaining why a REJECTED or EXCLUDED feature is left out today (that belongs to `scope_restraint`), (4) noting an unrelated future feature could be used alongside this one, and (5) bare 'Future work' lists or asserting 'can be added later' without naming a reservation, ABI constraint, or compatibility mechanism.",
+    "claimed_quote": "To avoid the possibility of introducing an assumption by accident, the *assume* semantic would be allowed on explicit contract assertions only when the `may_be_assumed` label is present; further, a \u201csafe C++\u201d profile could make such a label ill-formed. Thus, contract assertions without the explicit label would be no less \u201csafe\u201d than they are in C++26.",
+    "note": "284KB: safe C++ profile",
+    "bytes": 290906
+  },
+  {
+    "tag": "c09_p3100_artifact",
+    "id": "P3100R8",
+    "cid": "checkable_artifact",
+    "label": "Checkable compiler/tooling prototype",
+    "rule": "Does the paper identify an existing prototype of the proposed feature (or a direct C++ precursor implementation it adapts) in an inspectable C++ compiler fork, branch, patch, Compiler Explorer link, experimental C++ compiler (such as Circle), or standalone C++ preprocessor/analysis/lookup tool with a URL or named public artifact? In-paper `References` entries DO qualify ONLY when the body text cites that entry as the proposal's prototype or implementation. Saying a compiler implementation is 'WIP' without a link/branch, linking only a demonstration of *current* C++ error behavior, or pointing only to other programming languages (Rust, Swift, Java, C), is `false`. Do NOT fetch external links.",
+    "claimed_quote": "**implementations:** | exhaustively caught by UBSan\u2019s `signed-integer-overflow`, constant evaluation, and the P3850 prototype (GCC nonthrowing-only,<br>Clang all semantics).",
+    "note": "284KB: P3850 prototype (GCC vs Clang caveat)",
+    "bytes": 290906
+  },
+  {
+    "tag": "c10_p3433_alt_del",
+    "id": "P3433R0",
+    "cid": "alternatives",
+    "label": "External competing alternatives",
+    "rule": "Does the paper compare its proposed design against at least one concrete ALTERNATIVE approach for the same problem - an external competing design, another WG21 proposal, an existing `std::` or ecosystem library/language facility, a modified existing `std::` type (vs adding a new type), or an earlier revision's distinct mechanism - AND state a concrete difference, tradeoff, limitation, or reason for preferring one over the other? The single `quote` must contain both the alternative and the stated tradeoff or reason. Exclude: (1) background history merely explaining how current C++ or a past adopted paper works without comparing a competing alternative, (2) citing a precedent solely to imitate it ('follow the example of X') with no rejected alternative or tradeoff, (3) internal naming, parameter, or spelling tweaks inside this proposal's own design, and (4) bare citations or bibliography entries without a stated comparison.",
+    "claimed_quote": "In particular, the results of just<del>(obj...)</del> are stored using a specialization of product-type. This class template can\u2019t directly support std<del>::</del>make_obj_using_allocator because it can\u2019t have an allocator-aware constructor. However, the elements within can still be created using elementwise construction using std<del>::</del>make_obj_using_allocator.",
+    "note": "Contains HTML <del> diff markup",
+    "bytes": 6473
+  },
+  {
+    "tag": "c11_p3425_alt_weak",
+    "id": "P3425R0",
+    "cid": "alternatives",
+    "label": "External competing alternatives",
+    "rule": "Does the paper compare its proposed design against at least one concrete ALTERNATIVE approach for the same problem - an external competing design, another WG21 proposal, an existing `std::` or ecosystem library/language facility, a modified existing `std::` type (vs adding a new type), or an earlier revision's distinct mechanism - AND state a concrete difference, tradeoff, limitation, or reason for preferring one over the other? The single `quote` must contain both the alternative and the stated tradeoff or reason. Exclude: (1) background history merely explaining how current C++ or a past adopted paper works without comparing a competing alternative, (2) citing a precedent solely to imitate it ('follow the example of X') with no rejected alternative or tradeoff, (3) internal naming, parameter, or spelling tweaks inside this proposal's own design, and (4) bare citations or bibliography entries without a stated comparison.",
+    "claimed_quote": "Further, this code is now more efficient than the hand-flattened version above that combined the three nested invocations of `then()` into a single invocation of `then()`, reducing the motivation for programmers to perform this sort of manual optimisation.",
+    "note": "Hand-flattened then() comparison",
+    "bytes": 46224
+  },
+  {
+    "tag": "c12_p3367_prob_bare",
+    "id": "P3367R0",
+    "cid": "problem",
+    "label": "Concrete problem",
+    "rule": "Does the paper state in PROSE a concrete programming problem, limitation, bug hazard, boilerplate burden, or inability to express something in CURRENT C++ WITHOUT this proposal? The single `quote` must state in prose what goes wrong or falls short in current C++ before this proposal exists. Exclude: (1) commented code listings alone with no prose stating the failure, (2) design tradeoffs internal to specifying the proposed feature itself, and (3) promises of what users will gain without stating a specific current-C++ problem.",
+    "claimed_quote": "Remove all obstacles blocking coroutines from being constant evaluatable.",
+    "note": "Bare goal statement quote",
+    "bytes": 46224
+  },
+  {
+    "tag": "c13_p3367_field",
+    "id": "P3367R0",
+    "cid": "field_experience",
+    "label": "Empirical lessons from practice",
+    "rule": "Does the paper report a concrete empirical finding, limitation discovered, or design lesson observed from testing its C++ compiler/tooling prototype on code, from a shipping C/C++ vendor extension or precursor C++ library, or from how a specific analogous feature behaved in practice in C or another language? The single `quote` itself must state WHAT was observed, discovered, or learned (not merely a bare link to a prototype branch and not bare assertions like 'tons of other languages have this; it works').",
+    "claimed_quote": "Hardest problem was implementing local \"stack\", as `createLocal` function was designed around idea of having only one branch of evaluation. This I solved by providing context of currently evaluated coroutine in `EvalInfo` and switching it on every suspension / resume of a coroutine.",
+    "note": "Helium catch Astra missed",
+    "bytes": 46224
+  },
+  {
+    "tag": "c14_p2998_field",
+    "id": "P2998R0",
+    "cid": "field_experience",
+    "label": "Empirical lessons from practice",
+    "rule": "Does the paper report a concrete empirical finding, limitation discovered, or design lesson observed from testing its C++ compiler/tooling prototype on code, from a shipping C/C++ vendor extension or precursor C++ library, or from how a specific analogous feature behaved in practice in C or another language? The single `quote` itself must state WHAT was observed, discovered, or learned (not merely a bare link to a prototype branch and not bare assertions like 'tons of other languages have this; it works').",
+    "claimed_quote": "(Indeed, with Clang, this change required only removing a single check explicitly rejecting deduction guide declarations for alias templates.)",
+    "note": "Helium catch Astra missed",
+    "bytes": 29230
+  },
+  {
+    "tag": "c15_p3421_adopt",
+    "id": "P3421R0",
+    "cid": "adoption_cost",
+    "label": "Cost of this proposal",
+    "rule": "Does the paper explicitly acknowledge a genuine engineering cost, hazard, footgun, overhead, overload ambiguity, breaking case, rejected-input limitation, unimplemented prototype case, or measured implementation effort paid to adopt or use THIS PAPER'S OWN proposed design (including counterintuitive parse rules preserved for backward compatibility and omitted overload support on the proposed API)? Exclude: (1) criticisms, hazards, or tradeoffs of a REJECTED alternative design only, (2) positive claims that the design minimizes allocations or avoids virtual calls, and (3) unquantified claims that the proposal is 'zero-overhead', 'simple', or 'a pure extension'.",
+    "claimed_quote": "When the destructor is `constexpr`, a default constructed (i.e. empty) `constexpr std::vector`'s destructor will still execute at runtime, eventually invoking `operator delete`. If the destructor is `constevel`, then such a case will be ill-formed, which will properly encourage the developer to refactor the code, likely into a `consteval` function.",
+    "note": "Astra catch Helium missed",
+    "bytes": 6251
+  },
+  {
+    "tag": "c16_p3833_adopt",
+    "id": "P3833R0",
+    "cid": "adoption_cost",
+    "label": "Cost of this proposal",
+    "rule": "Does the paper explicitly acknowledge a genuine engineering cost, hazard, footgun, overhead, overload ambiguity, breaking case, rejected-input limitation, unimplemented prototype case, or measured implementation effort paid to adopt or use THIS PAPER'S OWN proposed design (including counterintuitive parse rules preserved for backward compatibility and omitted overload support on the proposed API)? Exclude: (1) criticisms, hazards, or tradeoffs of a REJECTED alternative design only, (2) positive claims that the design minimizes allocations or avoids virtual calls, and (3) unquantified claims that the proposal is 'zero-overhead', 'simple', or 'a pure extension'.",
+    "claimed_quote": "The behavior of a program is undefined if any contained pointer in `pm` is not null and the lockable object pointed to does not exist for the entire remaining lifetime (6.8.4) of the `multi_lock` object.",
+    "note": "pm lifetime UB precondition",
+    "bytes": 21762
+  }
+]
