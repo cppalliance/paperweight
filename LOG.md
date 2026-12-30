@@ -351,3 +351,5 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 1. **Triage:** `57/57` (`100%`).
 2. **Per-criterion 3-run unanimity (single pass):** `>= 95%` (`>= 162/170`).
 3. **Controlled mutations:** `21/21` (`100%`) positive target flips across all 7 positive mutations (`why_std`, `benchmarks` x2, `quant_reach`, `future_evo` x2, `scope_restraint`), `0` decoy flips, and `>= 96%` non-target specificity.
+
+*(Infrastructure fix before completed runs: initial `R1` attempt hit `max_tool_iterations: 7` when negative-criterion workers paged sequentially through large papers via `read_lines`; raised `max_tool_iterations` to `16`, raised initial RAG `top_k` to `8`, and capped exploratory `search_paper`/`read_lines` calls at `3` per worker before requiring `submit_point`.)*

@@ -3,7 +3,7 @@ name: exp032_rag_paperweight
 description: Single-pass Paperweight scorer with adaptive RAG + std/read child investigation for large papers
 runvil: 0
 uses: [rag, std]
-max_tool_iterations: 7
+max_tool_iterations: 16
 args:
   type: object
   properties:
@@ -437,16 +437,18 @@ var.label = item.label
 var.rule = item.rule
 var.outline = store.read("outline.md")
 
-local hits = rag.query("papers", item.rag_query, { id = doc_id, top_k = 6 })
+local hits = rag.query("papers", item.rag_query, { id = doc_id, top_k = 8 })
 var.initial_hits = H.format_rag_hits(clean, hits)
 
 local retries = 0
 local searches = 0
 local reads = 0
+local explore_used = 0
+local MAX_EXPLORE = 3
 
 local search_tool = tools.adhoc({
   name = "search_paper",
-  description = "Run a hybrid BM25 + semantic query against this paper and return top passages with line numbers",
+  description = "Run a hybrid BM25 + semantic query against this paper (at most 3 total search/read calls allowed before submit_point)",
   parameters = {
     type = "object",
     properties = {
@@ -456,32 +458,40 @@ local search_tool = tools.adhoc({
     additionalProperties = false,
   },
 }, function(a)
+  if explore_used >= MAX_EXPLORE then
+    return "Exploration budget (3 calls) reached. Call submit_point now; if no passage satisfies every required element and exclusion, submit quote=\"\" and present=false."
+  end
+  explore_used = explore_used + 1
   searches = searches + 1
   local more = rag.query("papers", a.query, { id = doc_id, top_k = 5 })
-  return H.format_rag_hits(clean, more)
+  return H.format_rag_hits(clean, more) .. string.format("\n\n(Exploration calls used: %d/%d)", explore_used, MAX_EXPLORE)
 end)
 
 local read_tool = tools.adhoc({
   name = "read_lines",
-  description = "Read a contiguous range of lines (1-based) from this paper via std/read to inspect full section context",
+  description = "Read a contiguous range of lines (1-based, up to 200 lines) via std/read (at most 3 total search/read calls allowed before submit_point)",
   parameters = {
     type = "object",
     properties = {
       start_line = { type = "integer", description = "1-based starting line number" },
-      line_count = { type = "integer", description = "Number of lines to read (10 to 120)" },
+      line_count = { type = "integer", description = "Number of lines to read (10 to 200)" },
     },
     required = { "start_line", "line_count" },
     additionalProperties = false,
   },
 }, function(a)
+  if explore_used >= MAX_EXPLORE then
+    return "Exploration budget (3 calls) reached. Call submit_point now; if no passage satisfies every required element and exclusion, submit quote=\"\" and present=false."
+  end
+  explore_used = explore_used + 1
   reads = reads + 1
   local start = math.max(1, a.start_line or 1)
-  local count = math.min(120, math.max(10, a.line_count or 60))
+  local count = math.min(200, math.max(10, a.line_count or 100))
   local ok, page = pcall(tools.call, "std/read", { path = vfs_path, offset = start, limit = count })
   if not ok then
     return "read error: " .. tostring(page)
   end
-  return page
+  return page .. string.format("\n\n(Exploration calls used: %d/%d)", explore_used, MAX_EXPLORE)
 end)
 
 local submit = tools.adhoc({
