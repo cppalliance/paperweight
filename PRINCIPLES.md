@@ -14,6 +14,14 @@ These are our expectations for a first proposal. They guide what we investigate.
 
 **What informed the design?** Describe the alternatives considered, what the author learned from trying or studying them, and what the proposed choice costs users or implementers. Identify assumptions that still need testing. At first submission, an account of an unsuccessful attempt can be as informative as a demonstration that works.
 
+### What does adopting this foreclose in the future?
+
+Standardization spends some of the design freedom available to future committees. Explain what the feature costs to adopt, what it costs to retain, and what it makes harder to do tomorrow.
+
+Identify what implementers must build and maintain, what programmers must learn, and which existing features must accommodate the change. Who pays those costs, even if they never use the facility? What other work might have to wait?
+
+Name a future change and trace how today's decision affects it. Would adding an overload change the meaning of existing calls? Would a guarantee about representation rule out a different implementation? If the design keeps an option open, explain how. A list of possible extensions tells readers what might come next. The question here is how adopting this design changes their choices.
+
 ## 2. Library proposals
 
 **Why would users benefit from a standard facility over an independently distributed library?** An author can often publish a library and let users adopt it without changing compilers. We want to know how far that route gets them.

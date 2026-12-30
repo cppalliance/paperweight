@@ -81,3 +81,16 @@ Moved P4240R0 to `controls.csv`. Commit `f175abe` preserves the original cohort.
 ## 2026-12-30 | 010 | Eligibility review
 
 Reviewed the stated purpose of all 38 candidates. P3038R0 explicitly stops short of a standards proposal (14, 26). Moved it to controls. P2685R0 seeks feedback before a full proposal (23-25). P1635R0 explores a proof of concept alongside an existing effort (17, 270, 282). Keep both as borderline candidates for studying eligibility, separate from clear positives. A first-submission gate should distinguish the action requested from the maturity of the design. The resulting 37 candidates still cover each year with three or four papers.
+
+## 2026-12-30 | 011 | What does adopting this foreclose in the future?
+
+**Position.** Added the investigator's question to the common principles. Look for an attempted account of how a decision today changes a later choice. Readers decide how serious the constraint is.
+
+**Exploration.** Searched original Markdown for future extensions, preclusion, breakage and reserved names. Contrasting examples:
+
+- P3999R0 (349) argues a later pointer type would preserve compatibility because conversion would use today's representation. An explanation that a path stays open counts.
+- P2392R0 (1093) explains a possible rewrite and says the same-type restriction could be relaxed. This is a thinner claim about a specific decision.
+- P2300R0 (1113) traces a possible conflict between thread and fiber `sync_wait` names to a customization scheme under consideration. Record which alternative bears the cost before attributing it to the proposal.
+- P2465R0 (160-164) asks implementers to preserve future module decomposition. It names a risk but leaves the mechanism to implementers. P2662R0 (112-124) lists possible extensions. Neither passage alone explains how compatibility would be maintained.
+
+**Next test.** Separate naming a future choice from explaining how a present decision affects it. Test the boundary with a minimal edit before choosing a point. These are passage observations, not paper scores.
