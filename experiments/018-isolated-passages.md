@@ -1,10 +1,7 @@
 ---
 name: exp018_isolated_passages
-description: Grade isolated pilot passages at temperature 0 with verbatim quote verification
+description: Grade isolated pilot passages with provider-default sampling and verbatim quote verification
 runvil: 0
-models:
-  default:
-    min_context: 16384
 args:
   type: object
   properties:
@@ -23,7 +20,7 @@ args:
 ## Run
 
 ```lua
-models.use("default", { temperature = 0 })
+models.use("default")
 
 local function normalize(s)
   local out = (s or ""):lower():gsub("%s+", " ")
@@ -73,7 +70,7 @@ return json.encode(rows)
 ### Grade
 
 ```lua
-models.use("default", { temperature = 0 })
+models.use("default")
 var.passage = item.passage
 if item.family == "standardization" then
   jump("Standardization")

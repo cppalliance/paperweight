@@ -174,3 +174,11 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 - **Thresholds across 3 independent live runs (`R1`, `R2`, `R3`):**
   1. **Repeatability:** `23/23` bit vectors identical across all three runs (`0` run-to-run bit flips).
   2. **Accuracy:** at least `22/23` bits match expected ground truth, with `0` rejected quotes. Any discrepancy triggers passage-level error analysis before advancing to whole papers.
+
+## 2026-12-30 | 019 | Leave model temperature untouched and drop static min_context
+
+** Infrastructure finding.** Trial `R1` of Entry 018 aborted before inference (`requirements_unmet`) because the bound `default` deployment (`runpod/deepseek-v4-flash`) reports no static context size at precheck when `min_context` is declared in frontmatter.
+
+**Investigator constraint.** DeepSeek deployments are designed for their native `temperature = 1.0` and must not have `temperature` overridden. Leaving sampling at provider defaults makes repeatability an even stricter test of question clarity: only criteria with near-certain answers stay stable across runs without artificial greedy decoding.
+
+**Adjustment before live inference.** Removed `models.min_context` and all `temperature` overrides from [experiments/018-isolated-passages.md](experiments/018-isolated-passages.md). All 14 passages, 23 predicted bits and thresholds from Entry 018 remain unchanged.

@@ -12,5 +12,5 @@ Paperweight asks which questions a WG21 proposal attempts to answer. A weak answ
 
 ## Active inquiry
 
-1. **Run Entry 018** (`experiments/018-isolated-passages.md`) three times on Runvil's live `default` model (`runpod/deepseek-v4-flash`, `temperature = 0`) across 14 isolated passages (23 bits) with verbatim quote verification.
+1. **Run Entry 018/019** (`experiments/018-isolated-passages.md`) three times on Runvil's live `default` model (`runpod/deepseek-v4-flash`, provider-default sampling with `temperature` untouched) across 14 isolated passages (23 bits) with verbatim quote verification. Never override `temperature`.
 2. **Next: whole-paper architecture and controlled paper mutations.** Test single-pass full-paper reading (leveraging >128k context so sections keep problem context) versus section fanout, using real R0 papers plus surgical full-paper evidence injections and adversarial decoys.
