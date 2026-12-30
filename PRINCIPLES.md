@@ -1,0 +1,35 @@
+# What we look for in a proposal
+
+We start with a bias: the author asking C++ to make a lasting commitment should explain what users gain from that commitment. A paper can make a strong case that a facility is useful and leave a reader wondering why it belongs in the standard.
+
+These are our expectations for a first proposal. They guide what we investigate. They are not a scoring key. Paperweight records which questions the author attempts to answer and shows the passages it found. Readers decide whether those answers hold up.
+
+## 1. What every proposal should explain
+
+**Who has the problem, and what happens today?** Show a task someone needs to perform. Walk through the current approach and point to the place where it breaks down. A concrete example lets readers see the problem even if they disagree with the solution.
+
+**What changes if WG21 acts?** Show the same task with the proposal. Compare that outcome with what users could reasonably expect if WG21 did nothing. Libraries, tools and programming practices can keep improving while the standard stands still.
+
+**What informed the design?** Describe the alternatives considered, what the author learned from trying or studying them, and what the proposed choice costs users or implementers. Identify assumptions that still need testing. At first submission, an account of an unsuccessful attempt can be as informative as a demonstration that works.
+
+## 2. Library proposals
+
+**Why would users benefit from a standard facility over an independently distributed library?** An author can often publish a library and let users adopt it without changing compilers. We want to know how far that route gets them.
+
+For example, two libraries might each provide a perfectly usable type for the same concept. Show where a caller must convert between them, what gets lost, and how a shared type would change that interaction. If the obstacle is distribution, describe who cannot use the library and why standard distribution would help.
+
+Where implementations exist, describe who tried them, what they built and what changed as a result. Adoption can establish demand. The separate question is what those users still need from WG21.
+
+## 3. Language proposals
+
+**What would changing the language let programmers express or guarantee?** Show where existing language features, library techniques or tools fall short. If a workaround works, show the price of using it. Explain how the proposed rule affects existing code as well as the motivating example.
+
+Trying a compiler fork can mean changing the toolchain for an entire project. Publishing a fork gives people access to an experiment, but expecting production adoption on the same terms as a library would bias the inquiry against language proposals.
+
+We therefore look for other ways to observe the idea at work. A compiler experiment can expose interactions with overload resolution. A survey of existing code can show how often a workaround occurs. Experience with a vendor extension or another language can illuminate a design choice. Tell readers what the comparison establishes and where it stops.
+
+## How we revise this position
+
+When a paper offers evidence our questions miss, we will record the passage and paper revision in [the research log](LOG.md), describe what it might establish, and look for other examples and counterexamples. We will document why we changed our expectations or kept them.
+
+Whether evidence matters and whether a model can reliably recognize it are separate questions. If we cannot score something consistently, that tells us about the instrument. It does not settle the value of the evidence.

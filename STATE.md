@@ -1,5 +1,7 @@
 # Paperweight: current thinking
 
+Read [PRINCIPLES.md](PRINCIPLES.md) for our starting expectations. Log evidence that falls outside them and investigate it before revising the criteria.
+
 Paperweight asks which questions a WG21 proposal attempts to answer. A weak answer counts. Readers judge truth, adequacy and whether to standardize. The public result should fit at a glance: one point per question, with the passage behind each point available for inspection.
 
 The investigator expects a sortable mailing and public checklist to encourage disclosure. That incentive effect is a hypothesis separate from whether the scorer works.
