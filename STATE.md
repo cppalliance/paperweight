@@ -1,22 +1,23 @@
-# Paperweight: current thinking
+# Paperweight V2: current thinking
 
-Read [FINDINGS.md](FINDINGS.md) for results and limitations, [PRINCIPLES.md](PRINCIPLES.md) for expectations and [LOG.md](LOG.md) for the experimental record.
+V1 is archived untouched in [2026-12-30-v1/](2026-12-30-v1/README.md) (git tag `v1` at `23fad97`). Read [2026-12-30-v1/FINDINGS.md](2026-12-30-v1/FINDINGS.md) for what V1 proved and where it fell short.
 
-Paperweight measures which questions the author attempts to answer. Seven common points and three track-specific points each require a supporting quotation. Readers judge persuasion and merit.
+## Carried-forward constraints
 
-## Frozen architecture ([paperweight.md](paperweight.md))
+- Untouched provider `temperature` (DeepSeek native default).
+- Typed `adhoc` stop tools with `quote` before `present` and Lua verbatim substring verification.
+- Single-pass execution; no multi-sample voting.
+- Avoid subjective "which design is smaller" checks (failed four V1 rewrites) and context-free two-sentence snipping (hurt `checkable_artifact`).
+- Measure whole-paper exact-score agreement, ranking stability, and agreement against pre-run human passage labels - not just per-check unanimity.
 
-- Keep provider defaults, one decision per check and typed `adhoc` tools. Lua checks normalized quotation matches. Repeated trials measure variance; they never vote.
-- Above 65,000 cleaned bytes, each worker gets the opening, outline, eight hybrid search hits and three further search or read calls. Shorter documents go directly to each worker.
-- The scorer checks whether authors explain a deliberate omission. This is distinct from explaining why a smaller change would fail. The latter proved unstable.
+## Current gate (no model runs yet)
 
-## Verified benchmarks
+Review and lock [PRINCIPLES.md](PRINCIPLES.md) and the five open decisions in [RUBRIC.md](RUBRIC.md) with the principal investigator:
 
-- Calibration: 169 of 170 checks repeated, including 80 on synthetic variants. All 21 targeted changes and 219 unchanged comparisons matched predictions.
-- Holdout: 84 of 90 checks repeated but only 3 of 9 scored papers kept the same total. Eligibility matched the original labels on 33 of 36 calls. We disputed one label after seeing the result. Every holdout document used direct reading.
-- [Scores](scores.csv) describe one run on a selected sample. A one-point difference may disappear on rerun.
+1. `alternatives` discrimination (35 of 35 in V1).
+2. `why_standard` parity across library (5 of 18) vs toolchain (17 of 17).
+3. `scope_restraint` vs minimality (rename honestly, test a new proxy, or drop).
+4. Triage label for early-design exploratory papers (`not_proposal` vs `early_design`).
+5. Fresh untouched holdout including papers over 65,000 bytes, human passage labels before scoring, and one-variable-at-a-time ablations.
 
-## Next steps
-
-1. Use the six holdout disagreements for regression work. Reserve a fresh sample including large papers and collect independent passage labels before the next blind evaluation.
-2. When approved by the investigator, vendor [paperweight.md](paperweight.md) into `wg21-paperflow/crates/paperweight/paperweight.md` (ensuring `rag` and `std` packs are registered in `app.rs`'s `PackRegistry`).
+Also review the two unvetted V1 passages flagged in [PRINCIPLES.md](PRINCIPLES.md) (direct vs indirect beneficiaries, and minimality framing).
