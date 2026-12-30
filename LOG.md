@@ -23,3 +23,14 @@
 **Method.** Downloaded 38 R0 Markdown files via WG21 MCP and checked byte counts. Nine fresh reviewers selected broad passages from section maps and samples. Four further reviewers checked exclusions on 37 papers and narrowed P2392 separately. The first pass missed material including optimization evidence in early papers. Only final selections are archived. See [protocol and reconstruction](SCREENING.md).
 
 **Observation.** `python extract.py` retained 21,659 of 28,693 lines. P2392 still retains about 89%; its conversion flagged tables. Preserving context achieved only modest compression. Retained length measures editorial selection, not evidence density. Treat the sample as exploratory and check originals before declaring evidence absent.
+
+## 2026-12-30 | 004 | What counts as experience?
+
+**Exploratory question.** What would we lose by asking only whether a paper mentions an implementation? We inspected all three 2015 candidates for examples, then searched the full corpus for numerical speed comparisons. These are positive examples, not exhaustive labels. Rebuild with [the screening instructions](SCREENING.md). Line numbers refer to the original Markdown.
+
+- P0008R0, 89-93: The authors link a reference implementation and describe it as work in progress. A link alone cannot tell readers what was tried.
+- P0009R0, 26: Kokkos implements the underlying idea. The authors separately report prototyping changes to its interface in PolyView. Experience with a predecessor and experience with the proposed changes coexist in one paragraph.
+- P0029R0, 113: The authors report that users stick with default hash behavior, even specializing `std::hash` at risk of violating the ODR. They use that observation to argue for integration. This is evidence about the existing problem. At 131 they also describe the storage layout of a concrete prototype. Its roughly 128 bytes of buffer and mixing state describe a representation, not a measured speedup.
+- P3411R0, 465-469 and 523-525: The authors report `any_view` iteration 40% to 70% slower in one comparison and 50% to 80% faster against copying into a vector. The baseline changed. Both results matter to interpreting the argument.
+
+**Decision.** Preserve what the authors say they observed, what they tried, and what they compared as separate annotations. A measurement can favor either side. Keep its baseline alongside the result. Test these distinctions on other papers before assigning points. The sample establishes that all three selected 2015 papers offer leads, not that 2015 was unusually strong.
