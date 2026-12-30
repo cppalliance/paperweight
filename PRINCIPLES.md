@@ -16,9 +16,9 @@ These are our expectations for a first proposal. They guide what we investigate.
 
 ### Why this remedy, and why this much?
 
-*(Needs PI decision on V1 substitution - see [RUBRIC.md](RUBRIC.md).)* Identify the alternatives considered, including doing nothing and adopting a narrower remedy. Describe how each was evaluated, against which requirements, and what the evaluation revealed. At first submission, an unsuccessful attempt can be as informative as a working demonstration.
+Identify the alternatives considered, including doing nothing and external competing designs. Describe how each was evaluated, against which requirements, and what the evaluation revealed. At first submission, an unsuccessful attempt can be as informative as a working demonstration.
 
-Connect those requirements to the motivating use cases. What would a smaller remedy fail to accomplish? Show which part of the proposal meets that need, what can stay in the ecosystem, and what can wait. Identify assumptions that still need testing.
+Connect those requirements to the motivating use cases. Show what the proposal deliberately omits or defers to future work and why. Note that V2 scores **deliberate exclusions** (`scope_restraint`) rather than attempting to judge whether the remaining design is the narrowest possible remedy, because V1 showed subjective minimality judgments are unreliable (75% to 87.5% across four formulations). Identify assumptions that still need testing.
 
 ### What does adopting this foreclose in the future?
 

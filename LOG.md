@@ -23,3 +23,13 @@
 - Do not treat the 65,000-byte RAG cutoff as optimal until ablated as a single variable.
 
 **Current gate.** Drafted V2 [AGENTS.md](AGENTS.md), [PRINCIPLES.md](PRINCIPLES.md), [RUBRIC.md](RUBRIC.md), and [STATE.md](STATE.md). No V2 model runs may execute until the PI resolves the five open decisions in [RUBRIC.md](RUBRIC.md) and signs off on [PRINCIPLES.md](PRINCIPLES.md).
+
+## 2026-12-30 | 001 | Lock four core V2 rubric decisions
+
+**PI decisions recorded in [RUBRIC.md](RUBRIC.md) and [PRINCIPLES.md](PRINCIPLES.md):**
+1. **`alternatives`:** Narrowed to external competing designs, prior WG21 proposals, or existing ecosystem approaches with an explicit tradeoff (dropping internal design/naming tweaks that saturated V1 at 35 of 35).
+2. **`why_standard` parity:** Report `library` and `toolchain` proposals on separate track-scoped leaderboards; never merge both tracks into one ranking.
+3. **`scope_restraint` vs minimality:** Kept `scope_restraint` and renamed it honestly as deliberate exclusions, dropping any claim that Paperweight scores minimality.
+4. **Triage:** Added `early_design` as a fourth label for exploratory or feedback papers without proposed wording (such as P1635R0, P2685R0, and P2481R0), distinct from administrative `not_proposal` documents.
+
+**Still awaiting PI sign-off before any V2 model run:** Four proposed edge-case defaults in [RUBRIC.md](RUBRIC.md) (`problem`, `adoption_cost`, `checkable_artifact`, `field_experience`), the beneficiary-reach wording in [PRINCIPLES.md](PRINCIPLES.md), the candidate rule in [AGENTS.md](AGENTS.md), and the fresh stratified V2 holdout manifest (including papers over 65,000 bytes) with pre-run human labels.

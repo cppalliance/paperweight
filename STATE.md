@@ -7,17 +7,18 @@ V1 is archived untouched in [2026-12-30-v1/](2026-12-30-v1/README.md) (git tag `
 - Untouched provider `temperature` (DeepSeek native default).
 - Typed `adhoc` stop tools with `quote` before `present` and Lua verbatim substring verification.
 - Single-pass execution; no multi-sample voting.
-- Avoid subjective "which design is smaller" checks (failed four V1 rewrites) and context-free two-sentence snipping (hurt `checkable_artifact`).
-- Measure whole-paper exact-score agreement, ranking stability, and agreement against pre-run human passage labels - not just per-check unanimity.
+- Avoid subjective "which design is smaller" checks and context-free two-sentence snipping.
+- Measure whole-paper exact-score agreement, track-scoped ranking stability, and agreement against pre-run human passage labels.
 
-## Current gate (no model runs yet)
+## Locked V2 decisions ([RUBRIC.md](RUBRIC.md), Entry 001)
 
-Review and lock [PRINCIPLES.md](PRINCIPLES.md) and the five open decisions in [RUBRIC.md](RUBRIC.md) with the principal investigator:
+- `alternatives`: external competing designs, prior WG21 proposals, or ecosystem approaches only.
+- `why_standard` parity: report `library` and `toolchain` on separate leaderboards.
+- `scope_restraint`: renamed honestly as deliberate exclusions; no minimality claim.
+- Triage: four labels (`not_proposal`, `early_design`, `library`, `toolchain`).
 
-1. `alternatives` discrimination (35 of 35 in V1).
-2. `why_standard` parity across library (5 of 18) vs toolchain (17 of 17).
-3. `scope_restraint` vs minimality (rename honestly, test a new proxy, or drop).
-4. Triage label for early-design exploratory papers (`not_proposal` vs `early_design`).
-5. Fresh untouched holdout including papers over 65,000 bytes, human passage labels before scoring, and one-variable-at-a-time ablations.
+## Remaining gate (no model runs yet)
 
-Also review the two unvetted V1 passages flagged in [PRINCIPLES.md](PRINCIPLES.md) (direct vs indirect beneficiaries, and minimality framing).
+1. Confirm or override the four edge-case defaults in [RUBRIC.md](RUBRIC.md) (`problem`, `adoption_cost`, `checkable_artifact`, `field_experience`).
+2. Confirm the direct-vs-indirect beneficiary wording in [PRINCIPLES.md](PRINCIPLES.md) and the candidate rule in [AGENTS.md](AGENTS.md).
+3. Select and freeze a fresh stratified V2 holdout manifest (including `> 65 KB` papers in both tracks) and record human passage labels before any V2 model run.
