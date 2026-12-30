@@ -5,24 +5,25 @@ import json
 import urllib.request
 from pathlib import Path
 
+import sys
+
 root = Path(__file__).resolve().parent
 val_dir = root / ".papers/validation"
 val_dir.mkdir(parents=True, exist_ok=True)
 
-url_file = Path(r"C:\Users\Vinnie\.cursor\projects\c-Users-Vinnie-wg21\agent-tools\f4ce1c06-1bbf-4cdb-b72c-12e5cfaa3640.txt")
-first_line = url_file.read_text(encoding="utf-8").splitlines()[0]
-payload = json.loads(first_line)
-assert not payload.get("errors"), f"MCP errors: {payload.get('errors')}"
+if len(sys.argv) > 1:
+    payload = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()[0])
+    assert not payload.get("errors"), f"MCP errors: {payload.get('errors')}"
+    for pid, exp_bytes, url in payload["rows"]:
+        dest = val_dir / f"{pid}.md"
+        if not dest.exists() or dest.stat().st_size != exp_bytes:
+            urllib.request.urlretrieve(url, dest)
+        assert dest.stat().st_size == exp_bytes
 
-val_hashes = {}
-for pid, exp_bytes, url in payload["rows"]:
-    dest = val_dir / f"{pid}.md"
-    if not dest.exists() or dest.stat().st_size != exp_bytes:
-        urllib.request.urlretrieve(url, dest)
-    data = dest.read_bytes()
-    assert len(data) == exp_bytes, f"size mismatch on {pid}: {len(data)} != {exp_bytes}"
-    val_hashes[pid] = hashlib.sha256(data).hexdigest()
-    print(f"Downloaded {pid}: {len(data) // 1024} KB, sha256={val_hashes[pid][:12]}...")
+val_hashes = {
+    p.stem: hashlib.sha256(p.read_bytes()).hexdigest()
+    for p in sorted(val_dir.glob("*.md"))
+}
 
 # 1. Build blinded out-of-sample validation shards (3 shards of 4 docs)
 val_out = root / ".papers/eval_holdout"
