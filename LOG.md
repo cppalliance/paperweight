@@ -245,3 +245,17 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 2. **`narrower_remedy` overlap (`3` splits + triple-dipping on `P2662R0` line 28):** Listing "a library-only approach instead of a language change" inside `narrower_remedy` duplicated `why_standard` on language papers and intermittently matched third-party libraries (`FastFormat`). Fix: restrict `narrower_remedy` to a smaller/narrower standardization scope than this paper proposes (excluding current-C++ workarounds and existing third-party libraries).
 3. **`future_evolution` scope leak (`3` splits):** Workers intermittently quoted user-defined type customization (`P0645R0`), current `std` algorithm specializations (`P0661R0`) or vendor QoI (`P2900R0`). Fix: require the quote itself to name a future C++ standard change/extension and state the syntactic, ABI, overload or representation reason why today's design forecloses it or keeps it backward-compatible.
 4. **Quote-sufficiency rule across all criteria:** Require every `true` answer's single verbatim `quote` to contain all required elements of the criterion on its face (rejecting `"there is not yet a standardized name"`, `"many C++ developers use custom types... we propose standardizing"`, bare repo links under `field_experience`, `"draws heavily from our field experience"`, and internal feature design issues under `problem`).
+
+## 2026-12-30 | 025 | Pre-registration: quote-first v2 whole-paper benchmark (`18` papers)
+
+**Hypotheses tested in [experiments/025-whole-paper-v2.md](experiments/025-whole-paper-v2.md):**
+1. **Quote-first causal decoding (`quote` before `present` / `status` in tool schemas):** Generating the verbatim passage *before* sampling the boolean prevents non-reasoning models at native `temperature = 1.0` from committing to `present = true` on a hunch and backfilling tangential quotes.
+2. **Orthogonalized, quote-sufficient criteria:** Replaced the leaky two-branch `reach` with strictly numeric `quantitative_reach` (excluding counts of competing libraries and benchmarks), restricted `benchmarks` to runtime/memory/size/compile figures, scoped `narrower_remedy` strictly to smaller changes *to the C++ standard*, scoped `future_evolution` strictly to future C++ standard revisions with a stated compatibility mechanism in the quote, and enforced standalone quote sufficiency on `problem`, `why_standard` and `field_experience`.
+
+**Cohort ([whole-paper-fixtures-v2.json](whole-paper-fixtures-v2.json), `18` full documents across 4 byte-balanced shards):**
+- Same `2` controls + `9` R0 proposals, plus **`7` controlled mutations/decoys** (`P0661R0+why_std`, `P0661R0+benchmarks`, `P0661R0+quant_reach`, `P0661R0+future_evo`, `P0661R0+decoy`, `P2662R0+future_evo`, `P2662R0+benchmarks`).
+
+**Pre-registered thresholds across 3 independent live runs (`R1`, `R2`, `R3`):**
+1. **Triage:** `54/54` (`100%`) match `expected_status`.
+2. **Per-criterion 3-run unanimity:** `>= 95%` (`>= 152/160` across `16` proposals x `10` criteria, up from `90.7%` in Entry 023).
+3. **Controlled mutations:** `7/7` target bits flip as predicted (`+1` on the `6` positive injections, `0` on `decoy`) with `>= 95%` non-target specificity pairs unchanged across runs.

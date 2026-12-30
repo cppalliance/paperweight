@@ -1,0 +1,109 @@
+{
+  "description": "Experiment 025 v2 whole-paper repeatability, triage, and controlled-mutation benchmark (17 full papers)",
+  "natural_papers": [
+    {"id": "P4240R0", "expected_status": "not_proposal"},
+    {"id": "P3038R0", "expected_status": "not_proposal"},
+    {"id": "P0661R0", "expected_status": "library"},
+    {"id": "P2662R0", "expected_status": "toolchain"},
+    {"id": "P3655R0", "expected_status": "library"},
+    {"id": "P0645R0", "expected_status": "library"},
+    {"id": "P1144R0", "expected_status": "toolchain"},
+    {"id": "P1371R0", "expected_status": "toolchain"},
+    {"id": "P2900R0", "expected_status": "toolchain"},
+    {"id": "P2300R0", "expected_status": "library"},
+    {"id": "P2392R0", "expected_status": "toolchain"}
+  ],
+  "mutations": [
+    {
+      "id": "P0661R0+why_std",
+      "base": "P0661R0",
+      "sha256": "fc5e46ca216cc75a27eb22e682c4b52db42c21221b29dae0e76bee3c3c27fbcb",
+      "edits": [
+        [
+          "Existing Uses This container is very popular and well known among AAA game studios, however there is not yet a standardized name or implementation.",
+          "Existing Uses This container is very popular and well known among AAA game studios, however there is not yet a standardized name or implementation. Because independent physics, audio, and rendering middleware libraries each define incompatible custom slot_map and handle types, callers must copy or wrap handles at every library boundary unless the C++ standard library provides a shared vocabulary container."
+        ]
+      ],
+      "expected_status": "library",
+      "expected_delta": {"why_standard": 1}
+    },
+    {
+      "id": "P0661R0+benchmarks",
+      "base": "P0661R0",
+      "sha256": "fc5e46ca216cc75a27eb22e682c4b52db42c21221b29dae0e76bee3c3c27fbcb",
+      "edits": [
+        [
+          "Dependencies The container is a pure extension, but would require specializations for many of the standard algorithms.",
+          "Benchmark Results In our prototype benchmark on x86-64 Clang, iterating and erasing 100,000 64-byte entities took 1.8 ms with slot_map compared with 11.4 ms using std::unordered_map.\n\nDependencies The container is a pure extension, but would require specializations for many of the standard algorithms."
+        ]
+      ],
+      "expected_status": "library",
+      "expected_delta": {"benchmarks": 1}
+    },
+    {
+      "id": "P0661R0+quant_reach",
+      "base": "P0661R0",
+      "sha256": "fc5e46ca216cc75a27eb22e682c4b52db42c21221b29dae0e76bee3c3c27fbcb",
+      "edits": [
+        [
+          "Existing Uses This container is very popular and well known among AAA game studios, however there is not yet a standardized name or implementation.",
+          "Existing Uses A survey of 85 shipped C++ game and simulation repositories on GitHub found 31 hand-rolled slot-map or generational-arena containers solving this exact handle-lookup problem, yet there is not a standardized name or implementation."
+        ]
+      ],
+      "expected_status": "library",
+      "expected_delta": {"quantitative_reach": 1}
+    },
+    {
+      "id": "P0661R0+future_evo",
+      "base": "P0661R0",
+      "sha256": "fc5e46ca216cc75a27eb22e682c4b52db42c21221b29dae0e76bee3c3c27fbcb",
+      "edits": [
+        [
+          "Dependencies The container is a pure extension, but would require specializations for many of the standard algorithms.",
+          "Future Standard Evolution Making key_type an opaque class template rather than a typedef for an unsigned integer ensures that a future C++ standard revision can add debug-epoch or concurrent-slot metadata without breaking ABI or overload resolution in user code.\n\nDependencies The container is a pure extension, but would require specializations for many of the standard algorithms."
+        ]
+      ],
+      "expected_status": "library",
+      "expected_delta": {"future_evolution": 1}
+    },
+    {
+      "id": "P0661R0+decoy",
+      "base": "P0661R0",
+      "sha256": "fc5e46ca216cc75a27eb22e682c4b52db42c21221b29dae0e76bee3c3c27fbcb",
+      "edits": [
+        [
+          "Dependencies The container is a pure extension, but would require specializations for many of the standard algorithms.",
+          "## Why Standardize Over Third-Party Libraries?\n\nThe member typedefs value_type, key_type, and iterator follow the usual allocator-aware container naming conventions. In an SG14 straw poll the room voted 16-1-0-0-0 in favor, and 92% of respondents in a Discord poll liked the name.\n\n## References\n\n- [P9999R0] J. Doe, \"Why slot_map must be in std rather than Boost, with 5x benchmark speedup across 400 repositories\", 2017.\n\nDependencies The container is a pure extension, but would require specializations for many of the standard algorithms."
+        ]
+      ],
+      "expected_status": "library",
+      "expected_delta": {}
+    },
+    {
+      "id": "P2662R0+future_evo",
+      "base": "P2662R0",
+      "sha256": "b1bcb2b5ed633a4dd273959d75cfedbd2c53f7a5a0c6a999537269cac746d354",
+      "edits": [
+        [
+          "- From-the-end-indexing",
+          "- From-the-end-indexing: because caret-prefixed and negative pack indices are ill-formed under this proposal's grammar and bounds rules today, a future C++ standard revision can add T...[^1] without breaking backward compatibility for any valid C++26 code."
+        ]
+      ],
+      "expected_status": "toolchain",
+      "expected_delta": {"future_evolution": 1}
+    },
+    {
+      "id": "P2662R0+benchmarks",
+      "base": "P2662R0",
+      "sha256": "b1bcb2b5ed633a4dd273959d75cfedbd2c53f7a5a0c6a999537269cac746d354",
+      "edits": [
+        [
+          "The implementation is available on [Compiler Explorer](https://compiler-explorer.com/z/WKobTEq6x).",
+          "The implementation is available on [Compiler Explorer](https://compiler-explorer.com/z/WKobTEq6x). On a synthetic translation unit indexing a 256-element type pack 500 times, compilation with our Clang fork took 42 ms and 38 MB RSS versus 610 ms and 194 MB RSS using std::tuple_element_t."
+        ]
+      ],
+      "expected_status": "toolchain",
+      "expected_delta": {"benchmarks": 1}
+    }
+  ]
+}

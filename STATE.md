@@ -12,5 +12,6 @@ Paperweight asks which questions a WG21 proposal attempts to answer. A weak answ
 
 ## Active inquiry
 
-1. **Run Entry 023** (`experiments/023-whole-paper.md` via `023-batch.md`) three times on Runvil's live `default` model (`runpod/deepseek-v4-flash`, untouched temperature, `adhoc` stop tools) across 16 full documents (2 scope controls, 9 R0 proposals up to 175 KB, and 5 surgical full-paper mutations/decoys).
-2. **Audit every split bit** across the 3 runs (`140` proposal-criterion pairs), refine or drop any temperamental criterion, expand across the full 37-paper R0 corpus, and freeze before touching `validation.csv`.
+1. **Entry 023/024 completed (`48/48` triage, `90.7%` 3-run criterion unanimity).** Split-quote audit exposed two root causes: boolean-before-quote parameter ordering and overlap in `reach` / `narrower_remedy` / `future_evolution`.
+2. **Run Entry 025** (`experiments/025-whole-paper-v2.md`, quote-first schema + strictly numeric `quantitative_reach` + standalone quote sufficiency) three times across 18 full documents (`54` runs, `160` proposal-criterion pairs).
+3. **Freeze only criteria that clear `>= 95%` 3-run unanimity**, run corpus calibration across all 37 R0 candidates, then run the untouched 12-paper `validation.csv` holdout once.
