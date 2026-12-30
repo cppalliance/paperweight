@@ -228,3 +228,20 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 1. **Triage:** `48/48` classifications match `expected_status`.
 2. **Controlled mutations:** All 5 mutations flip their target bit (`+1`) on `3/3` runs and leave the remaining 9 non-target bits unchanged (`45/45` specificity pairs).
 3. **Whole-paper repeatability:** At least `95%` of the `140` proposal-criterion pairs (`14` proposals x `10` criteria) agree unanimously across all 3 runs (`3/3`), compared with legacy Paperweight's 1/10 exact score repeatability. Every single split criterion across the 3 runs will be audited and either tightened or dropped.
+
+## 2026-12-30 | 024 | Entry 023 results (`90.7%` unanimity) and failure audit
+
+**Raw results archived in `experiments/results/023/r1_s1.json` through `r3_s4.json` ([analyze_023.py](analyze_023.py)).**
+
+- **Triage passed `48/48` (`100%`):** Both scope controls (`P4240R0`, `P3038R0`) returned `not_proposal` on `3/3` runs; all library and toolchain/hybrid proposals matched `expected_status` on `3/3` runs.
+- **Criterion repeatability missed the `95%` threshold (`127/140 = 90.7%` unanimous; `6/14` proposals bit-identical on all 10 criteria across all 3 runs):**
+  - `14/14` unanimous (`100%`): `alternatives`, `adoption_cost`, `measurements`, `checkable_artifact`.
+  - `13/14` unanimous (`92.9%`): `problem` (`P2900R0` `100`), `why_standard` (`P0661R0+measurements` `001`), `field_experience` (`P2300R0` `011`).
+  - Noisy criteria (`10` of `13` splits): `reach` (`4` splits), `future_evolution` (`3` splits, plus `P2662R0` base firing `111` on lines 56-80 while `P2662R0+measurements` fired `000`), `narrower_remedy` (`3` splits).
+- **Controlled mutations:** Target sensitivity succeeded (`+why_std` `3/3`, both `+measurements` `6/6`, decoy `why_standard=0` and `measurements=0` `6/6`), but background splits in `reach` and `future_evolution` spoiled clean specificity deltas, and `P2662R0` base already fired on `future_evolution` via lines 56-80 (`from-the-end indexing`).
+
+**Root causes identified directly from the split quotes:**
+1. **`reach` disjunction leak (`4` splits):** Allowing "two named codebases/organizations" caused workers to intermittently quote lists of competing third-party libraries or blog posts (`FastFormat` + `Folly` in `P0645R0`; `Mach7` + `SimpleMatch` in `P1371R0`; blog links in `P0661R0`). Fix: make `reach` strictly quantitative (`quantitative_reach` requiring an explicit numeric count/percentage of affected codebases, occurrences, projects, downloads or users, excluding counts of competing libraries/proposals).
+2. **`narrower_remedy` overlap (`3` splits + triple-dipping on `P2662R0` line 28):** Listing "a library-only approach instead of a language change" inside `narrower_remedy` duplicated `why_standard` on language papers and intermittently matched third-party libraries (`FastFormat`). Fix: restrict `narrower_remedy` to a smaller/narrower standardization scope than this paper proposes (excluding current-C++ workarounds and existing third-party libraries).
+3. **`future_evolution` scope leak (`3` splits):** Workers intermittently quoted user-defined type customization (`P0645R0`), current `std` algorithm specializations (`P0661R0`) or vendor QoI (`P2900R0`). Fix: require the quote itself to name a future C++ standard change/extension and state the syntactic, ABI, overload or representation reason why today's design forecloses it or keeps it backward-compatible.
+4. **Quote-sufficiency rule across all criteria:** Require every `true` answer's single verbatim `quote` to contain all required elements of the criterion on its face (rejecting `"there is not yet a standardized name"`, `"many C++ developers use custom types... we propose standardizing"`, bare repo links under `field_experience`, `"draws heavily from our field experience"`, and internal feature design issues under `problem`).
