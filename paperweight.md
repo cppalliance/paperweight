@@ -7,6 +7,7 @@ args:
   properties:
     paper: { type: string, description: Full WG21 paper markdown }
     dual_clerk: { type: boolean, default: false, description: "Set true with roles.fast bound to a second model family to run both clerks and flag disagreements as contested (never vote)" }
+    secondary_effort: { type: string, enum: [minimal, low, medium, high, xhigh, max], description: "Optional reasoning effort override for the secondary clerk (omit to keep provider default, e.g. medium on Claude Opus 5.6; pass low for Gemini Helium)" }
     verify_claims: { type: boolean, default: false, description: "Set true to run a post-report direct full-paper pass annotating cited claims with verbatim qualified, contradicted, or misapplied quotes (never deletes claims)" }
   required: [paper]
 ---
@@ -87,7 +88,7 @@ if args.dual_clerk == true then
   local fast_role = models.get("fast")
   if fast_role.model_id ~= primary.model_id then
     use_dual = true
-    secondary = H.prefer_effort(fast_role, "low")
+    secondary = args.secondary_effort and H.prefer_effort(fast_role, args.secondary_effort) or fast_role
   end
 end
 

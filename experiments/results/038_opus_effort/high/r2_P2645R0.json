@@ -1,0 +1,1 @@
+[{"bits":"","id":"P2645R0","max_score":10,"mode":"direct","points":[],"raw_present_count":0,"score":null,"status":"not_proposal","total_retries":0,"track":"none","triage_quote":"This paper highlights some of these issues and argues that standardizing `path_view` in its current form would not only perpetuate past design flaws but also make future fixes nearly impossible."}]

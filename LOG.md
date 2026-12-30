@@ -464,3 +464,15 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 **Part A (effort curve, `holdout-v4.csv`, [experiments/036-batch.md](experiments/036-batch.md)):** Reuse Exp 036 `low` (`30` runs: `10/10` triage, `86/90` rep, `5/9` exact, `25/39` quote stab, `0/297` retries, `121/270` pos, `82/90` vs Astra) and run `medium` (`30` runs) + `high` (`30` runs) on `anthropic/claude-opus-5-6`. Tests whether Opus also overthinks at higher effort (like Helium) or improves repeatability/coverage.
 
 **Part B (full parity sweep at winning Opus effort, using `036-md.md` / `prompt.section()`):** Run `anthropic/claude-opus-5-6` on `holdout-v2` `direct` (`48` doc runs), `011` `direct` (`12` doc runs), `joaquin-10` `direct` (`30` doc runs), and `holdout-v3` `direct` (`36` doc runs) = `126` doc runs for full 52-paper comparison against Astra, Helium `low`, and DeepSeek. (Note: `008`/`011` use `036-md.md`'s synced wording rather than older Exp 008 wording, which we will note explicitly when comparing against Exp 008 baselines.)
+
+## 2026-12-30 | 039 | Experiment 038 results: Opus 5.6 peaks at `medium` (default); 52-doc benchmark crowns Astra + Opus 5.6
+
+**Raw outputs archived in `experiments/results/038_opus_effort/` and `experiments/results/038_opus_med_parity/` ([analyze_038.py](analyze_038.py), 186/186 completed, zero failures; `v3_r3_P2921R0` journal path matched its output path and was overwritten after completion).**
+
+- **Part A (Opus 5.6 effort curve, `holdout-v4`):** `medium` (native default) beat both `low` and `high`: **`10/10` triage, `88/90 (97.8%)` rep, `7/9` exact vec/score, `28/39 (71.8%)` quote stab, `0/297` retries** vs `low` (`86/90`, `5/9`, `64.1%`) and `high` (`84/90`, `4/9`, `62.2%`). All three agreed `82/90` with Astra and got `P2645R0` `not_proposal` 3/3.
+- **Part B (pooled 52 docs / 47 unanimously scored, 156 runs/model):**
+  - `openai-responses/gpt-6.3-astra`: 51/52 triage, **462/470 (98.3%)** rep, **40/47 (85.1%)** exact vec/score, 201/272 (73.9%) quote stab, 5/1,563 (0.3%) retries, `joaquin-10` `r = 0.675 / rho = 0.787`.
+  - `anthropic/claude-opus-5-6` (`medium`): **52/52 (100%)** triage, 455/470 (96.8%) rep, 33/47 (70.2%) exact vec/score, **202/270 (74.8%)** quote stab, **4/1,563 (0.3%)** retries, `joaquin-10` **`r = 0.730` / `rho = 0.767`**, `008_direct` **396/420 (94.3%)** vs ref labels (0/468 retries; note `036-md.md` synced wording).
+  - `gemini/gemini-helium` (`low`): 50/52 triage, 452/470 (96.2%) rep, 32/47 exact vec (33/47 score), 152/256 (59.4%) quote stab, 14/1,563 (0.9%) retries, `joaquin-10` `r = 0.586 / rho = 0.566`.
+- **Cross-model agreement (470 pairs):** Astra vs Opus `med` **443/470 (94.3%)**, Opus `med` vs Helium `low` 441/470 (93.8%), Astra vs Helium `low` 436/470 (92.8%).
+- **Prompt + rules updated:** [paperweight.md](paperweight.md) now leaves `secondary` at its native provider default unless `secondary_effort` is passed explicitly (fixing the `low` override that hurt Opus 5.6). [AGENTS.md](AGENTS.md) sets the default pair to `openai-responses/gpt-6.3-astra` and `anthropic/claude-opus-5-6` (`medium`). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).

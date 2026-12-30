@@ -408,6 +408,48 @@ Pre-registered in [LOG.md](LOG.md) Entry 036 (`3e86504`); raw results archived i
 - **GPT-5.5 (`low`) is dominated:** Lowest quote stability (40.9%), only model with retries (8/297 = 2.7%), tied-lowest repeatability (85/90), and slipped a promise-only `problem` quote on `P3413R0`.
 - **Astra remains the most repeatable primary clerk** (89/90 = 98.9%, 8/9 exact scorecards, 0/297 retries). Pairing **Astra (`default`) + Claude Opus 5.6 (`low`)** in `dual_clerk: true` mode (zero code edits needed) beats Astra + Helium `low` on triage, repeatability (95.6% vs 94.4%), `<del>` rejection, and `P3425R0`/`P3421R0` coverage.
 
+## Experiment 038 - Opus 5.6 effort curve (`low`/`medium`/`high`) and full 52-doc parity sweep
+
+Pre-registered in [LOG.md](LOG.md) Entry 038 (`8843550`); raw results archived in `experiments/results/038_opus_effort/` and `experiments/results/038_opus_med_parity/` ([analyze_038.py](analyze_038.py), 186 new completed doc runs, zero failures; all SQLite journals verified `anthropic/claude-opus-5-6` and `completed`, except `v3_r3_P2921R0` where the journal path matched the JSON output path and was overwritten after completion).
+
+### Part A - Opus 5.6 effort curve (`holdout-v4`, 9 unanimously scored)
+
+| Effort | Triage u (10) | Rep | Exact vec / score | Quote stab | Retries | Pos rate | Agree vs Astra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `low` (Exp 036) | **10/10** | 86/90 (95.6%) | 5/9 / 5/9 | 25/39 (64.1%) | **0/297 (0.0%)** | 121/270 (44.8%) | **82/90 (91.1%)** |
+| **`medium` (default)** | **10/10** | **88/90 (97.8%)** | **7/9 / 7/9** | **28/39 (71.8%)** | **0/297 (0.0%)** | 119/270 (44.1%) | **82/90 (91.1%)** |
+| `high` | **10/10** | 84/90 (93.3%) | 4/9 / 4/9 | 23/37 (62.2%) | **0/297 (0.0%)** | 121/270 (44.8%) | **82/90 (91.1%)** |
+
+Opus 5.6 peaked sharply at its native default **`medium`** (88/90 vs 86/90 `low` and 84/90 `high`), dropping again at `high`. Because [paperweight.md](paperweight.md) previously forced `effort = "low"` on the secondary clerk, it now leaves `secondary` at provider default unless `secondary_effort` is passed explicitly (for example `"low"` for `gemini/gemini-helium`).
+
+### Part B - Full 52-doc `direct` benchmark (47 unanimously scored, 156 runs/model, 5.5 KB to 431 KB)
+
+| Cohort | Model | Triage u | Rep | Exact vec / score | Quote stab | Retries / acc | Pos rate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `008_direct` (16) | **Astra** | **16/16** | **139/140 (99.3%)** | **13/14 / 13/14** | 61/86 (70.9%) | 3/468 (0.6%) | 260/420 (61.9%) |
+| `008_direct` (16) | Opus `med` | **16/16** | 136/140 (97.1%) | 10/14 / 10/14 | **61/85 (71.8%)** | **0/468 (0.0%)** | 261/420 (62.1%) |
+| `008_direct` (16) | Helium `low` | **16/16** | 136/140 (97.1%) | 11/14 / 11/14 | 48/84 (57.1%) | 2/468 (0.4%) | 258/420 (61.4%) |
+| `011_direct` (4) | **Astra** | **4/4** | **40/40 (100.0%)** | **4/4 / 4/4** | 20/31 (64.5%) | **1/132 (0.8%)** | 93/120 (77.5%) |
+| `011_direct` (4) | Opus `med` | **4/4** | 38/40 (95.0%) | 2/4 / 2/4 | **23/31 (74.2%)** | **1/132 (0.8%)** | 95/120 (79.2%) |
+| `011_direct` (4) | Helium `low` | **4/4** | 37/40 (92.5%) | 2/4 / 2/4 | 17/31 (54.8%) | 2/132 (1.5%) | 99/120 (82.5%) |
+| `joaquin-10` (10) | **Astra** | **10/10** | **99/100 (99.0%)** | **9/10 / 9/10** | **50/67 (74.6%)** | **1/330 (0.3%)** | 202/300 (67.3%) |
+| `joaquin-10` (10) | Opus `med` | **10/10** | 95/100 (95.0%) | 6/10 / 6/10 | 49/67 (73.1%) | 3/330 (0.9%) | 209/300 (69.7%) |
+| `joaquin-10` (10) | Helium `low` | 9/10 | 97/100 (97.0%) | 7/10 / 7/10 | 36/62 (58.1%) | 4/330 (1.2%) | 190/300 (63.3%) |
+| `holdout-v3` (12) | Astra | **12/12** | 95/100 (95.0%) | 6/10 / 6/10 | 41/49 (83.7%) | **0/336 (0.0%)** | 153/300 (51.0%) |
+| `holdout-v3` (12) | **Opus `med`** | **12/12** | **98/100 (98.0%)** | **8/10 / 8/10** | **41/48 (85.4%)** | **0/336 (0.0%)** | 148/300 (49.3%) |
+| `holdout-v3` (12) | Helium `low` | **12/12** | 97/100 (97.0%) | 7/10 / 7/10 | 23/43 (53.5%) | 6/336 (1.8%) | 134/300 (44.7%) |
+| `holdout-v4` (10) | **Astra** | 9/10 | **89/90 (98.9%)** | **8/9 / 8/9** | **29/39 (74.4%)** | **0/297 (0.0%)** | 118/270 (43.7%) |
+| `holdout-v4` (10) | Opus `med` | **10/10** | 88/90 (97.8%) | 7/9 / 7/9 | 28/39 (71.8%) | **0/297 (0.0%)** | 119/270 (44.1%) |
+| `holdout-v4` (10) | Helium `low` | 9/10 | 85/90 (94.4%) | 5/9 / 6/9 | 28/36 (77.8%) | **0/297 (0.0%)** | 115/270 (42.6%) |
+| **POOLED (52 / 47)** | **Astra** | 51/52 | **462/470 (98.3%)** | **40/47 / 40/47** | 201/272 (73.9%) | 5/1,563 (0.3%) | 826/1,410 (58.6%) |
+| **POOLED (52 / 47)** | **Opus `med`** | **52/52** | 455/470 (96.8%) | 33/47 / 33/47 | **202/270 (74.8%)** | **4/1,563 (0.3%)** | 832/1,410 (59.0%) |
+| **POOLED (52 / 47)** | Helium `low` | 50/52 | 452/470 (96.2%) | 32/47 / 33/47 | 152/256 (59.4%) | 14/1,563 (0.9%) | 796/1,410 (56.5%) |
+
+- **Unconfounded `008_direct` ref-label agreement:** Opus `med` **396/420 (94.3%, FP=12 FN=12)**, **48/48** triage, **0/468** retries (essentially tied with Astra's 397/420 = 94.5%; note Opus `med` used `036-md.md`'s synced wording while Astra used earlier `v2-ablation.md`).
+- **Joaquín 10 human correlation (diagnostic):** Opus `med` **`r = 0.730` / `rho = 0.767`** (highest Pearson `r`), Astra `r = 0.675` / **`rho = 0.787`** (highest Spearman `rho`), Helium `low` `r = 0.586` / `rho = 0.566`.
+- **Pooled cross-model agreement (470 pairs):** **Astra vs Opus `med` 443/470 (94.3%)**, Opus `med` vs Helium `low` 441/470 (93.8%), Astra vs Helium `low` 436/470 (92.8%).
+- **Bottom line:** Across 52 documents, **`openai-responses/gpt-6.3-astra` (default)** + **`anthropic/claude-opus-5-6` (`medium` default)** is the clear champion `dual_clerk` pair (Astra leads repeatability 98.3% and exact scorecards 40/47; Opus `med` leads triage 52/52, quote stability 74.8%, retries 4/1,563, and Pearson `r = 0.730`).
+
 ## Next decision
 
 Choose between: (1) testing the **Helium+RAG quote-verifier hypothesis** (DeepSeek proposes `true` quotes, Helium+RAG verifies only those positive hits to test whether pairing DS recall with Helium precision resolves the 7 diffs without V1 Entry 028's one-sided FP shift), (2) confirming the Experiment 018 wording on a **fresh untouched holdout** across both models (plus deciding whether a prior revision of the same paper counts for `alternatives`), or (3) syncing [paperweight.md](paperweight.md) and choosing the shipping architecture.
