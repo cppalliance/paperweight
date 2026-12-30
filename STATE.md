@@ -2,24 +2,14 @@
 
 V1 is archived untouched in [2026-12-30-v1/](2026-12-30-v1/README.md) (git tag `v1` at `23fad97`). Read [2026-12-30-v1/FINDINGS.md](2026-12-30-v1/FINDINGS.md) for what V1 proved and where it fell short.
 
-## Carried-forward constraints
+## Status (Entry 004)
 
-- Untouched provider `temperature` (DeepSeek native default).
-- Typed `adhoc` stop tools with `quote` before `present` and Lua verbatim substring verification.
-- Single-pass execution; no multi-sample voting.
-- Avoid subjective "which design is smaller" checks and context-free two-sentence snipping.
-- Measure whole-paper exact-score agreement, track-scoped ranking stability, and agreement against pre-run human passage labels.
-- Pause before any model run until the PI signs off on `PRINCIPLES.md`, `RUBRIC.md`, and the holdout manifest.
+`AGENTS.md`, `PRINCIPLES.md`, and `RUBRIC.md` are **LOCKED** by the principal investigator. Zero V2 model runs have executed.
 
-## Locked V2 decisions ([RUBRIC.md](RUBRIC.md), Entries 001-003)
-
-- `alternatives`: external competing designs, prior WG21 proposals, or ecosystem approaches only.
-- `why_standard` parity: separate `library` and `toolchain` leaderboards.
-- `scope_restraint`: renamed honestly as deliberate exclusions; no minimality claim.
-- Triage: `not_proposal`, `early_design` (evaluated off-leaderboard as next-revision guidance), `library`, `toolchain`.
-- Edge cases locked: prose required for `problem`; proposed-design hazards only for `adoption_cost`; follow in-paper `References` cited as implementation for `checkable_artifact`; named-library user requests accepted and bare mechanism claims rejected for `field_experience`.
+- **Accepted constraints:** untouched provider `temperature`; typed `adhoc` stop tools (`quote` before `present`, Lua verbatim substring checks); single-pass only (no multi-sample voting); pause before any model run until PI signs off on `PRINCIPLES.md`, `RUBRIC.md`, or the holdout manifest.
+- **Locked rubric highlights:** external-only `alternatives`; separate `library` and `toolchain` leaderboards; `scope_restraint` renamed honestly as deliberate exclusions (no minimality claim); four triage labels including `early_design` rendered checklist-only with zero score/prose; prose required for `problem`; proposed-design hazards only for `adoption_cost`; in-paper `References` followed when cited as implementation; named-library user requests accepted and pure mechanism claims rejected for `field_experience`.
 
 ## Remaining gate (no model runs yet)
 
-1. Confirm `early_design` output format (checklist-only vs short generated prose) and confirm in-paper `References` only (no external paper fetching).
-2. Select and freeze a fresh stratified V2 holdout manifest (including `> 65 KB` papers in both tracks) and record human passage labels before any V2 model run.
+1. Select and freeze a fresh stratified V2 holdout manifest (`holdout-v2.csv`) with `<= 65 KB` and `> 65 KB` papers in both `library` and `toolchain` tracks, plus `early_design` and `not_proposal` controls, excluding all 51 V1 IDs.
+2. Record pre-run human passage labels on original holdout papers before any V2 model run.

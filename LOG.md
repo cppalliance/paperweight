@@ -53,3 +53,11 @@
 5. **`early_design` handling:** Evaluate `early_design` papers instead of dropping them, keeping them off scored proposal leaderboards and reporting what to include in the next revision.
 
 **Assistant pushback logged:** Recommending checklist-only reporting (`Paperweight: early design - checklist for R1`, zero generated advice prose) to preserve V1's anti-slop constraint, and keeping external companion/hyperlinked papers out of scope (following in-paper `References` only) unless the PI chooses to expand fetching.
+
+## 2026-12-30 | 004 | Lock RUBRIC.md completely
+
+**PI confirmations:**
+- `early_design` rendering: **checklist-only** with no numeric score and no generated prose (`[x]` already present with quote, `[ ]` missing for R1).
+- Reference scope: **in-paper `References` only** when cited from the body as the implementation or prototype; external linked papers and companion drafts are not fetched.
+
+`AGENTS.md`, `PRINCIPLES.md`, and `RUBRIC.md` are now locked. Next gate: select a fresh stratified V2 holdout manifest blindly from metadata and byte sizes (ensuring `> 65 KB` papers appear in both `library` and `toolchain` tracks) for PI sign-off and pre-run human labeling.

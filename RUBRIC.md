@@ -1,6 +1,6 @@
 # Paperweight V2 Rubric
 
-Status: **rules locked except two output-scope confirmations (`early_design` rendering and external-link boundary)**. No V2 model evaluation may run until the fresh stratified V2 holdout manifest is built, pre-run human labels are recorded, and those two confirmations are settled.
+Status: **LOCKED by PI (Entries 001-004)**. Holdout manifest still pending PI sign-off before any V2 model run.
 
 Every point is binary, single-pass, and backed by one verbatim contiguous quote verified in Lua via a quote-first `adhoc` stop tool (`quote` before `present`). Readers judge adequacy and merit.
 
@@ -8,7 +8,7 @@ Every point is binary, single-pass, and backed by one verbatim contiguous quote 
 
 - **Four triage labels:**
   - `not_proposal` - administrative documents, minutes, agendas, editor's reports, status surveys, and papers that explicitly disclaim proposing standardization (for example P4240R0, P3038R0).
-  - `early_design` - exploratory or problem papers seeking feedback without proposed wording or a concrete solution (for example P1635R0, P2685R0, P2481R0). **Evaluated** instead of skipped, kept off the scored proposal leaderboards, and rendered as guidance for what to include in the next revision *(output shape awaiting confirmation: checklist-only vs short generated advice)*.
+  - `early_design` - exploratory or problem papers seeking feedback without proposed wording or a concrete solution (for example P1635R0, P2685R0, P2481R0). **Evaluated** instead of skipped, kept off the scored proposal leaderboards, and rendered as a checklist-only report with no numeric score and no generated prose (`[x]` already present with quote, `[ ]` missing for R1).
   - `library` - proposals implementable in standard C++ without new core-language syntax, semantics, or compiler intrinsics.
   - `toolchain` - proposals requiring core-language syntax, semantics, preprocessor, or compiler-intrinsic changes (including hybrid language-plus-library proposals).
 - **Separate leaderboards:** `library` and `toolchain` proposals are reported on separate track-scoped lists and never merged into one combined ranking.
@@ -28,7 +28,7 @@ Every point is binary, single-pass, and backed by one verbatim contiguous quote 
 ### Library track (`library`)
 
 - `why_standard` (Why `std::` over ecosystem - **locked**): Concrete problem caused by leaving the facility outside `std::` or a capability only `std::` provides (cross-library vocabulary interoperability, fragmentation across incompatible third-party types, required use in other `std::` signatures, platform/OS/compiler hooks unavailable portably, or a stated dependency barrier). Bare "no standard name yet" statements are `false`.
-- `checkable_artifact` (Checkable implementation - **locked**): Inspectable C++ library, repository, gist, Compiler Explorer URL, or specifically named public C++ precursor library. **Follows in-paper `References` entries** when the body text cites that entry as the proposal's implementation or prototype (for example P1950R0's `[Impl]` entry). *(Confirm whether external linked papers stay out of scope.)*
+- `checkable_artifact` (Checkable implementation - **locked**): Inspectable C++ library, repository, gist, Compiler Explorer URL, or specifically named public C++ precursor library. **Follows in-paper `References` entries** when the body text cites that entry as the proposal's implementation or prototype (for example P1950R0's `[Impl]` entry). External linked papers and companion drafts are NOT fetched.
 - `field_experience` (Reported usage experience - **locked**): Concrete deployment, user behavior, user requests, operational problem, or design lesson observed from real use of a specific named C++ implementation or precursor library. Performance claims describing how a container works without naming a deployment or user observation (like P0274R0's inline-buffer `malloc` claim) do NOT qualify; explicit user requests observed against a named shipping library (like P1222R0's `boost::container::flat_set`) DO qualify, and the displayed quote lets readers judge how thin the evidence is.
 
 ### Language and toolchain track (`toolchain`)
