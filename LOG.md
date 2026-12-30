@@ -17,3 +17,9 @@
 ## 2026-12-30 | 002 | Reach of the benefit
 
 **Design decision.** The investigator identified a gap: evidence of a large gain for one organization says little about who else benefits. We added reach, magnitude and the effect of wider adoption to [the principles](PRINCIPLES.md). Counting only direct users could understate the reach of infrastructure such as allocators. Readers decide whether the reach warrants standardization.
+
+## 2026-12-30 | 003 | Exploratory screen
+
+**Method.** Downloaded 38 R0 Markdown files via WG21 MCP and checked byte counts. Nine fresh reviewers selected broad passages from section maps and samples. Four further reviewers checked exclusions on 37 papers and narrowed P2392 separately. The first pass missed material including optimization evidence in early papers. Only final selections are archived. See [protocol and reconstruction](SCREENING.md).
+
+**Observation.** `python extract.py` retained 21,659 of 28,693 lines. P2392 still retains about 89%; its conversion flagged tables. Preserving context achieved only modest compression. Retained length measures editorial selection, not evidence density. Treat the sample as exploratory and check originals before declaring evidence absent.

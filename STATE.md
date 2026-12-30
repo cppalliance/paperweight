@@ -8,11 +8,11 @@ The investigator expects a sortable mailing and public checklist to encourage di
 
 ## Where we are
 
-[Entry 000](LOG.md) records the 38 candidates. We have mailing metadata. Paper text, human labels and repeated trials come next. Prior reports of unstable scores motivate the study. We have yet to establish which techniques improve repeatability.
+[Entry 003](LOG.md) records the exploratory screen. All 38 originals and extracts are local. See [SCREENING.md](SCREENING.md) to rebuild. Broad screening kept 75% of lines. Check apparent omissions against originals. Prior reports of unstable scores remain untested.
 
 ## Next experiment
 
-1. Retrieve explicit R0 IDs from `candidates.csv` via the WG21 papers MCP service. Verify identity and scope, preserve source hashes and document exclusions. Reserve untouched papers for validation before tuning.
+1. Review extracts for unexpected evidence, verify scope and record examples. Select fresh papers outside this screened set for independent validation.
 2. Start with one question: Does the author explain what standardization adds over leaving the facility in the ecosystem? Agree with the investigator on examples, expected labels, trial count and acceptance threshold before running.
 3. Pair a human-checked original with separate edits: add a weak but explicit answer, add only a heading, add unrelated prose, then paraphrase the answer. Keep each edit traceable to its source. Attribute synthetic text to the experiment.
 4. Repeat identical inputs. Compare each point and supporting quote across runs. Check whether intended edits flip the point and controls preserve it. Stable totals can hide swapped points. If results disagree, inspect the passages before revising the question. Keep validation papers untouched until the rubric is frozen.
