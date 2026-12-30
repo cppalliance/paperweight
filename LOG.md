@@ -377,3 +377,18 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 - `57/57` (`100%`) triage accuracy.
 - `>= 98%` (`>= 167/170`) single-pass per-criterion 3-run unanimity, with every individual criterion `>= 94%` (`>= 16/17`).
 - `21/21` (`100%`) target mutation flips and `>= 99%` non-target specificity.
+
+## 2026-12-30 | 035 | Entry 034 result (`99.4%` single-pass unanimity, `21/21` sensitivity, `219/219` specificity) - FREEZE
+
+**Raw outputs archived in `experiments/results/034/r1_s1.json` through `r3_s4.json`.**
+
+- **Triage:** `57/57` (`100.0%`).
+- **Single-pass per-criterion 3-run unanimity reached `169/170` (`99.4%`), with ZERO multi-sample voting and provider-default `temperature` untouched:**
+  - **Nine of ten criteria achieved `17/17` (`100.0%`):** `problem`, `quantitative_reach`, `alternatives`, `scope_restraint`, `adoption_cost`, `future_evolution`, `benchmarks`, `checkable_artifact`, and `field_experience` (`459/459` identical single-pass evaluations).
+  - **One criterion achieved `16/17` (`94.1%`):** `why_standard` (lone split in the entire 170-pair benchmark: `P2300R0` `[rag]` `100` on line 211's 7-word clause `"the lack of a standard obstructs generic design"`).
+- **Whole-paper exact 10-bit vector identity across all 3 runs:** `16/17` (`94.1%`, compared with legacy Paperweight's `1/10 = 10%` exact total match despite legacy using `SAMPLES = 3` and `212` calls/paper).
+- **Controlled full-paper mutations achieved `100.0%` across the board:**
+  - `21/21` (`100.0%`) positive target flips (`+why_std`, `+benchmarks` x2, `+quant_reach`, `+future_evo` x2, `+scope_restraint`).
+  - `219/219` (`100.0%`) non-target specificity pairs unchanged (`24/24` exact `10/10` delta matches across all 8 mutations/decoys on all 3 runs).
+
+**Decision - FREEZE.** Froze the production prompt at [paperweight.md](paperweight.md). Next: score the remaining 28 R0 papers in `candidates.csv` to assemble the complete 37-paper corpus baseline, then download and evaluate the untouched 12-document `validation.csv` holdout across 3 independent runs with zero post-freeze edits.
