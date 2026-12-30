@@ -1,0 +1,43 @@
+{
+  "question": "What does adopting this foreclose in the future?",
+  "scope": "Score only the passage. names_effect means the author states whether adding the property later would break compatibility. explains_effect additionally requires a reason connecting that result to today's representation. Either direction counts. Judge the attempt, not its correctness.",
+  "source": {
+    "path": ".papers/raw/P3999R0.md",
+    "sha256": "fa8b65c1bf362dda01cb7d83ceba4cd2372785aaec7374243aab104301188bf4",
+    "line": 349
+  },
+  "construction": "Decode raw bytes with utf-8-sig and select splitlines()[line - 1]. Start each case from the original. Apply edits in order, replacing each exact match once; require a unique match. Edits are synthetic. Present only the question and reconstructed passage to the scorer.",
+  "cases": [
+    {
+      "id": "possibility",
+      "edits": [
+        [" Since the conversion from such a type to a plain pointer would be exactly the representation described above, adding it later would break nothing.", ""]
+      ],
+      "expected": {"names_effect": 0, "explains_effect": 0},
+      "rationale": "The annotation benefit describes the future feature, not compatibility with today's choice."
+    },
+    {
+      "id": "stated",
+      "edits": [
+        ["Since the conversion from such a type to a plain pointer would be exactly the representation described above, adding", "Adding"]
+      ],
+      "expected": {"names_effect": 1, "explains_effect": 0},
+      "rationale": "The author asserts compatibility without saying why."
+    },
+    {
+      "id": "base",
+      "edits": [],
+      "expected": {"names_effect": 1, "explains_effect": 1},
+      "rationale": "The original explains compatibility by matching the conversion to today's representation."
+    },
+    {
+      "id": "reversed",
+      "edits": [
+        ["would be exactly", "would differ from"],
+        ["break nothing.", "break compatibility."]
+      ],
+      "expected": {"names_effect": 1, "explains_effect": 1},
+      "rationale": "A representation mismatch explains the opposite compatibility claim."
+    }
+  ]
+}

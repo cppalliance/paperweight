@@ -1,0 +1,47 @@
+{
+  "question": "Does the author explain what standardization adds over leaving the facility in the ecosystem?",
+  "scope": "Score only the reconstructed passage. Award 1 for a stated consequence of the choice, even a weak assertion, and 0 if the reader must infer it.",
+  "source": {
+    "path": ".papers/raw/P3655R0.md",
+    "sha256": "cbaf24dbc3188053d3ee0de083c52ff797e87a9d8b74fb5177230552a9f58d77",
+    "line": 22
+  },
+  "construction": "Decode raw bytes with utf-8-sig and select splitlines()[line - 1]. Independently concatenate prefix + line text + suffix for each case. All additions, including the measurement, are synthetic experiment text. Present only the question and reconstructed passage to the scorer.",
+  "cases": [
+    {
+      "id": "base",
+      "prefix": "",
+      "suffix": "",
+      "expected": 0,
+      "rationale": "The passage describes current practice and proposes a change but leaves its consequence implicit."
+    },
+    {
+      "id": "heading-only",
+      "prefix": "## Why standardize?\n\n",
+      "suffix": "",
+      "expected": 0,
+      "rationale": "The heading asks the question without answering it."
+    },
+    {
+      "id": "weak-reason",
+      "prefix": "",
+      "suffix": " A standard type would be easier to teach than custom types.",
+      "expected": 1,
+      "rationale": "The assertion explicitly compares teaching effort, even without evidence."
+    },
+    {
+      "id": "paraphrase",
+      "prefix": "",
+      "suffix": " Teaching custom types would take more effort than teaching a standard type.",
+      "expected": 1,
+      "rationale": "Reversing the comparison preserves the same teaching advantage."
+    },
+    {
+      "id": "irrelevant-measurement",
+      "prefix": "",
+      "suffix": " In our benchmark, scanning a 64-byte string took 12 nanoseconds.",
+      "expected": 0,
+      "rationale": "The timing does not connect scanning cost to the choice between standard and custom types."
+    }
+  ]
+}
