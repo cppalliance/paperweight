@@ -104,3 +104,28 @@ P1112R0 line 36 compares a single attribute with a family of layout strategies. 
 **Prediction.** Two fresh readers given the same nine passages in hash order will each match all 13 binary labels frozen in `46c2457`. Any mismatch fails this pilot. Run `python prepare.py` first. Keep the key out of the reader context. Send the following instruction to each fresh reader. This checks clarity with shared batch context, not independent production repeatability.
 
 > Read only the nine Markdown files in wg21/paperweight/.papers/pilot in filename order. For standardization return one bit: does the passage state a consequence of standard versus custom provision? For evolution return two bits: does it state an effect on compatibility of a future change, and does it give a reason for that effect? Either direction counts. Credit weak assertions, never infer missing claims. Return filename stem and bits only.
+
+## 2026-12-30 | 014 | Pilot results
+
+Both fresh GPT-6.3 Astra readers matched all 13 labels. Both returned exactly the following lines. Runtime defaults controlled sampling; exact serving revision and seeds were unavailable. This is a clarity check on variants of two paragraphs, not evidence of whole-paper stability.
+
+```text
+0b11f54675d5 10
+3a882e19e7cc 00
+3c84f148c2bb 11
+6893108fad70 0
+6b342581185e 0
+8a08c1ffc305 0
+8db644b25acb 11
+ac379771e850 1
+cfaa8b75f577 1
+```
+
+## 2026-12-30 | 015 | Isolated minimality pilot protocol
+
+Separate fresh readers get one synthetic example each. Prediction: 110 for A, 111 for B. Both must match. Append the indicated passage to this prompt:
+
+> Return three bits only. Does the author identify a narrower alternative? Evaluate it against a stated requirement? Explain what needed task it fails to support?
+
+- A: We need to preserve insertion order. A single ordered container would do that. We propose a family of containers.
+- B: We need to preserve insertion order and look up records by key without scanning. A single list preserves order but requires scanning to find a key. We propose a list with an index.
