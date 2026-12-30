@@ -353,3 +353,27 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 3. **Controlled mutations:** `21/21` (`100%`) positive target flips across all 7 positive mutations (`why_std`, `benchmarks` x2, `quant_reach`, `future_evo` x2, `scope_restraint`), `0` decoy flips, and `>= 96%` non-target specificity.
 
 *(Infrastructure fix before completed runs: initial `R1` attempt hit `max_tool_iterations: 7` when negative-criterion workers paged sequentially through large papers via `read_lines`; raised `max_tool_iterations` to `16`, raised initial RAG `top_k` to `8`, and capped exploratory `search_paper`/`read_lines` calls at `3` per worker before requiring `submit_point`.)*
+
+## 2026-12-30 | 033 | Entry 032 breakthrough (`97.6%` single-pass unanimity, `7` criteria at `100%`)
+
+**Raw outputs archived in `experiments/results/032/r1_s1.json` through `r3_s4.json` ([analyze_032.py](analyze_032.py)).**
+
+- **Triage:** `57/57` (`100.0%`).
+- **Single-pass per-criterion 3-run unanimity reached `166/170` (`97.6%`), clearing the `95%` threshold with zero multi-sample voting and untouched provider temperature:**
+  - **Seven of ten criteria hit `17/17` (`100.0%`):** `problem`, `quantitative_reach`, `alternatives`, `scope_restraint` (replacing `narrower_remedy` jumped from `75.0%` straight to `100.0%`!), `adoption_cost`, `benchmarks`, and `checkable_artifact`.
+  - **Two criteria hit `16/17` (`94.1%`):** `why_standard` (`P2300R0` `110`) and `field_experience` (`P1371R0` `011`).
+  - **One criterion hit `15/17` (`88.2%`):** `future_evolution` (`P1144R0` `110` on excluded `is_trivially_relocatable_from`, `P2662R0` `001` on `T...[^1]` `"all of which can be added later"`).
+- **Large-paper highlights:** `175 KB` `P2392R0` (`[rag]`) and `P2900R0` (`[rag]`) were `10/10` bit-for-bit identical across all 3 runs (`1011110101` `3/3` and `0011100100` `3/3`).
+- **Controlled mutations:** All six `P0661R0` mutations (`+why_std`, `+benchmarks`, `+quant_reach`, `+future_evo`, `+scope_restraint`, `+decoy`) achieved **`100%` exact `10/10` delta vector agreement across all 3 runs (`18/18`)**, with `218/219` (`99.5%`) non-target specificity across the entire benchmark.
+
+## 2026-12-30 | 034 | Pre-registration: v5 targeted fix of the final 4 splits (`034-paperweight-v5.md`)
+
+**Targeted diagnosis of all 4 remaining splits from Entry 033 (`4` out of `170` pairs):**
+1. `P2300R0` `[rag]` `why_standard` (`110`): line 211 (`"the lack of a standard obstructs generic design"`) sits in the opening `1.6 Prior art` section (`< 10 KB`) and required 2 follow-up search calls when not pre-supplied. Pre-including the deterministic opening `12 KB` slice alongside top-8 RAG hits puts opening motivation/prior-art claims in view on Round 1 every run.
+2. `P1371R0` `[rag]` `field_experience` (`011`): `51 KB` (`~13k` tokens) fits comfortably in direct context without chunking; raising `LARGE_THRESHOLD` from `40 KB` to `65 KB` keeps mid-sized papers (`P1371R0`, `P1144R0`) intact while routing genuinely massive papers (`171 KB` `P2300R0`, `175 KB` `P2392R0`) through `InvestigateLarge`.
+3. `P1144R0` (`110`) and `P2662R0` (`001`) on `future_evolution`: tightened exclusions `(2)` and `(4)` in [experiments/034-paperweight-v5.md](experiments/034-paperweight-v5.md) to explicitly exclude lock-in arguments about features *not* proposed today and candidate future syntax snippets (`T...[^1]`) accompanied only by `"can be added later"`.
+
+**Pre-registered thresholds across 3 independent single-pass runs (`R1`, `R2`, `R3`) on the identical 19-paper benchmark:**
+- `57/57` (`100%`) triage accuracy.
+- `>= 98%` (`>= 167/170`) single-pass per-criterion 3-run unanimity, with every individual criterion `>= 94%` (`>= 16/17`).
+- `21/21` (`100%`) target mutation flips and `>= 99%` non-target specificity.
