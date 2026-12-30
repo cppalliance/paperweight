@@ -42,3 +42,14 @@
 - Kept repository local until the V2 holdout manifest is ready.
 
 **Held for prose review.** The investigator asked to review the four edge-case defaults in [RUBRIC.md](RUBRIC.md) (`problem`, `adoption_cost`, `checkable_artifact`, `field_experience`) against the exact V1 holdout split quotes before locking them.
+
+## 2026-12-30 | 003 | Lock all four edge-case rulings and evaluate early_design papers
+
+**PI rulings recorded in [RUBRIC.md](RUBRIC.md):**
+1. **`problem`:** Require prose stating what goes wrong or falls short; a commented code listing alone (P3008R0 Listing 1) does not qualify.
+2. **`adoption_cost`:** Credit explicit hazards, footguns, overload ambiguities, or rejected-input limitations of this paper's *proposed* design (P0683R0's surprising parse, P4247R0 Run 2's missing unsigned support); exclude costs of *rejected alternatives* (P4247R0 Run 3's rejected `std::abs` mirroring).
+3. **`checkable_artifact`:** Follow in-paper `References` entries cited from the body as the proposal's implementation or prototype (P1950R0 `[Impl]`), rather than requiring URLs inline in body prose.
+4. **`field_experience`:** Accept reported user requests/observations tied to a named shipping library (P1222R0 `boost::container::flat_set` - thin evidence exposed directly by the quote); reject pure mechanism claims with no deployment or user observation (P0274R0 `SmallVector` `malloc` claim).
+5. **`early_design` handling:** Evaluate `early_design` papers instead of dropping them, keeping them off scored proposal leaderboards and reporting what to include in the next revision.
+
+**Assistant pushback logged:** Recommending checklist-only reporting (`Paperweight: early design - checklist for R1`, zero generated advice prose) to preserve V1's anti-slop constraint, and keeping external companion/hyperlinked papers out of scope (following in-paper `References` only) unless the PI chooses to expand fetching.

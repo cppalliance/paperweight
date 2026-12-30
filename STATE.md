@@ -9,17 +9,17 @@ V1 is archived untouched in [2026-12-30-v1/](2026-12-30-v1/README.md) (git tag `
 - Single-pass execution; no multi-sample voting.
 - Avoid subjective "which design is smaller" checks and context-free two-sentence snipping.
 - Measure whole-paper exact-score agreement, track-scoped ranking stability, and agreement against pre-run human passage labels.
+- Pause before any model run until the PI signs off on `PRINCIPLES.md`, `RUBRIC.md`, and the holdout manifest.
 
-## Locked V2 decisions ([RUBRIC.md](RUBRIC.md), Entry 001)
+## Locked V2 decisions ([RUBRIC.md](RUBRIC.md), Entries 001-003)
 
 - `alternatives`: external competing designs, prior WG21 proposals, or ecosystem approaches only.
-- `why_standard` parity: report `library` and `toolchain` on separate leaderboards.
+- `why_standard` parity: separate `library` and `toolchain` leaderboards.
 - `scope_restraint`: renamed honestly as deliberate exclusions; no minimality claim.
-- Triage: four labels (`not_proposal`, `early_design`, `library`, `toolchain`).
+- Triage: `not_proposal`, `early_design` (evaluated off-leaderboard as next-revision guidance), `library`, `toolchain`.
+- Edge cases locked: prose required for `problem`; proposed-design hazards only for `adoption_cost`; follow in-paper `References` cited as implementation for `checkable_artifact`; named-library user requests accepted and bare mechanism claims rejected for `field_experience`.
 
 ## Remaining gate (no model runs yet)
 
-1. Resolve the four edge-case defaults in [RUBRIC.md](RUBRIC.md) (`problem`, `adoption_cost`, `checkable_artifact`, `field_experience`) after prose review of the V1 holdout split quotes.
+1. Confirm `early_design` output format (checklist-only vs short generated prose) and confirm in-paper `References` only (no external paper fetching).
 2. Select and freeze a fresh stratified V2 holdout manifest (including `> 65 KB` papers in both tracks) and record human passage labels before any V2 model run.
-
-`PRINCIPLES.md` and `AGENTS.md` (including the pre-run sign-off rule, Entry 002) are approved. Commits and tag `v1` stay local until the holdout manifest is ready.
