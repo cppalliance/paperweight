@@ -1,11 +1,12 @@
 ---
 name: paperweight
-description: Paperweight V2 - check 10 binary evidence disclosures on a WG21 paper with verbatim quotes
+description: Paperweight V2 - check 10 binary evidence disclosures on a WG21 paper with verbatim quotes (single-clerk or dual-clerk contested mode)
 runvil: 0
 args:
   type: object
   properties:
     paper: { type: string, description: Full WG21 paper markdown }
+    dual_clerk: { type: boolean, default: false, description: "Set true with roles.fast bound to a second model family to run both clerks and flag disagreements as contested (never vote)" }
   required: [paper]
 ---
 
@@ -18,39 +19,121 @@ local clean = H.clean_paper(args.paper)
 store.write("paper.md", clean)
 store.write("paper_norm.txt", H.normalize(clean))
 
-local triage = json.decode(call("Triage"))
+local primary = models.get("default")
+local use_dual = false
+local secondary = nil
+if args.dual_clerk == true then
+  local fast_role = models.get("fast")
+  if fast_role.model_id ~= primary.model_id then
+    use_dual = true
+    secondary = H.prefer_effort(fast_role, "low")
+  end
+end
 
-if triage.status == "not_proposal" then
-  local report = "**Paperweight: n/a** (Not a standardization proposal)\n\n- Scope: \"" .. H.one_line(triage.quote) .. "\"\n"
+local function clerk_tag(h)
+  if h.effort then
+    return h.model_id .. " (" .. h.effort .. ")"
+  end
+  return h.model_id
+end
+
+models.use(primary)
+local t1 = json.decode(call("Triage"))
+local t2 = nil
+if use_dual then
+  models.use(secondary)
+  t2 = json.decode(call("Triage"))
+  models.use(primary)
+end
+
+if use_dual and (t1.status ~= t2.status or t1.track ~= t2.track) then
+  local report = string.format(
+    "**Paperweight: triage contested** (dual-clerk)\n\n- **%s**: `%s` / `%s` - \"%s\"\n- **%s**: `%s` / `%s` - \"%s\"\n",
+    clerk_tag(primary), t1.status, t1.track, H.one_line(t1.quote),
+    clerk_tag(secondary), t2.status, t2.track, H.one_line(t2.quote)
+  )
   store.write("report.md", report)
   return report
 end
 
-local track = (triage.track == "toolchain") and "toolchain" or "library"
-local criteria = H.criteria_for(track)
-local results = tasks.fanout("GradeDirect", criteria)
+if t1.status == "not_proposal" then
+  local report = "**Paperweight: n/a** (Not a standardization proposal)\n\n- Scope: \"" .. H.one_line(t1.quote) .. "\"\n"
+  if use_dual then
+    report = report .. string.format("- Clerks: `%s` + `%s`\n", clerk_tag(primary), clerk_tag(secondary))
+  end
+  store.write("report.md", report)
+  return report
+end
 
-local total = 0
-local lines = {}
+local track = (t1.track == "toolchain") and "toolchain" or "library"
+local criteria = H.criteria_for(track)
 local track_label = (track == "toolchain") and "Language / toolchain track" or "Library track"
 
-for i, res in ipairs(results) do
-  assert(res.ok, "criterion worker " .. i .. " failed: " .. tostring(res.error))
-  local item_out = json.decode(res.text)
-  if item_out.present then
-    total = total + 1
-    table.insert(lines, string.format("- [x] **%s** - \"%s\"", item_out.label, H.one_line(item_out.quote)))
+local r1 = tasks.fanout(primary, "GradeDirect", criteria)
+local r2 = nil
+if use_dual then
+  r2 = tasks.fanout(secondary, "GradeDirect", criteria)
+end
+
+local confirmed = 0
+local contested = 0
+local lines = {}
+
+for i, res1 in ipairs(r1) do
+  assert(res1.ok, "primary criterion worker " .. i .. " failed: " .. tostring(res1.error))
+  local p1 = json.decode(res1.text)
+  if not use_dual then
+    if p1.present then
+      confirmed = confirmed + 1
+      table.insert(lines, string.format("- [x] **%s** - \"%s\"", p1.label, H.one_line(p1.quote)))
+    else
+      table.insert(lines, string.format("- [ ] **%s**", p1.label))
+    end
   else
-    table.insert(lines, string.format("- [ ] **%s**", item_out.label))
+    local res2 = r2[i]
+    assert(res2.ok, "secondary criterion worker " .. i .. " failed: " .. tostring(res2.error))
+    local p2 = json.decode(res2.text)
+    if p1.present and p2.present then
+      confirmed = confirmed + 1
+      table.insert(lines, string.format("- [x] **%s** - \"%s\"", p1.label, H.one_line(p1.quote)))
+    elseif (not p1.present) and (not p2.present) then
+      table.insert(lines, string.format("- [ ] **%s**", p1.label))
+    else
+      contested = contested + 1
+      local citer = p1.present and clerk_tag(primary) or clerk_tag(secondary)
+      local rejecter = p1.present and clerk_tag(secondary) or clerk_tag(primary)
+      local quote = p1.present and p1.quote or p2.quote
+      table.insert(lines, string.format(
+        "- [~] **%s** (contested: `%s` cited, `%s` rejected) - \"%s\"",
+        p1.label, citer, rejecter, H.one_line(quote)
+      ))
+    end
   end
 end
 
 local header
-if triage.status == "early_design" then
-  header = string.format("**Paperweight: early design** (checklist for next revision - %s)", track_label)
+if not use_dual then
+  if t1.status == "early_design" then
+    header = string.format("**Paperweight: early design** (checklist for next revision - %s)", track_label)
+  else
+    header = string.format("**Paperweight: %d/%d** (%s)", confirmed, #criteria, track_label)
+  end
 else
-  header = string.format("**Paperweight: %d/%d** (%s)", total, #criteria, track_label)
+  if t1.status == "early_design" then
+    header = string.format(
+      "**Paperweight: early design** (dual-clerk checklist - %s; %d confirmed, %d contested)",
+      track_label, confirmed, contested
+    )
+  else
+    header = string.format(
+      "**Paperweight: %d/%d confirmed (%d contested)** (dual-clerk - %s)",
+      confirmed, #criteria, contested, track_label
+    )
+  end
+  table.insert(lines, "")
+  table.insert(lines, string.format("- Clerks: `%s` + `%s`", clerk_tag(primary), clerk_tag(secondary)))
 end
+
 local report = header .. "\n\n" .. table.concat(lines, "\n") .. "\n"
 store.write("report.md", report)
 return report
@@ -60,6 +143,18 @@ return report
 
 ```lua
 local M = {}
+
+function M.prefer_effort(handle, target)
+  local levels = handle.effort_levels
+  if type(levels) == "table" then
+    for _, lvl in ipairs(levels) do
+      if lvl == target then
+        return models.get(handle, { effort = target })
+      end
+    end
+  end
+  return handle
+end
 
 function M.clean_paper(raw)
   local s = (raw or ""):gsub("\r\n", "\n"):gsub("\r", "\n")

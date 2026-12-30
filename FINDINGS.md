@@ -326,6 +326,24 @@ Pre-registered in [LOG.md](LOG.md) Entries 025 and 026 (`7a63b74`); raw results 
 - **Pooled across all 42 docs / 38 scored papers (Exp 025 + Exp 026):** Astra **42/42** triage, **373/380 (98.2%)** rep, **32/38 (84.2%)** exact, **172/233 (73.8%)** quote stab, **5/1,266 (0.4%)** retries; Helium `low` **41/42** triage, **367/380 (96.6%)** rep, **27/38 (71.1%)** exact, **124/220 (56.4%)** quote stab, **14/1,266 (1.1%)** retries.
 - **Note on `paperweight.md` and `AGENTS.md`:** [paperweight.md](paperweight.md) is now synced to pure `direct` mode (zero `rag`/`std` pack dependencies, full-paper triage + `GradeDirect`, PDF ligature cleanup, Exp 018 tightened `future_evolution` and `early_design` wording). [AGENTS.md](AGENTS.md) retires `runpod/deepseek-v4-flash` and switches the standing pair to `openai-responses/gpt-6.3-astra` and `gemini/gemini-helium` (`effort = "low"`).
 
+## Experiment 028 - Dual-clerk mode and tightened `alternatives` wording test
+
+Pre-registered in [LOG.md](LOG.md) Entry 028; raw results archived in `experiments/results/028_alternatives/` (36 completed doc runs, zero failures).
+
+- **Dual-clerk mode in [paperweight.md](paperweight.md):** Opt-in via `dual_clerk: true` (default `false` so single-model runs never touch Runvil's default `roles.fast` binding, which pointed to an offline local Unsloth model during smoke testing). With `roles.fast` bound to a different model family (`gemini/gemini-helium`), `prefer_effort(fast_role, "low")` automatically picks `low` when available, runs both clerks without voting, and emits `[~]` contested flags with both clerk tags and the verbatim quote. Dual-clerk smoke run on `P3833R0` (`gpt-6.3-astra` + `gemini-helium (low)`) returned `3/10 confirmed (1 contested)`.
+- **Tightened `alternatives` wording ([experiments/028-alternatives.md](experiments/028-alternatives.md)):** Explicitly admits a modified existing `std::` type and an earlier revision's distinct mechanism; explicitly excludes background history explaining current C++ or past adopted papers and bare precedents cited solely to imitate (`follow the example of X`).
+
+| Paper | Astra baseline -> 028 | Helium `low` baseline -> 028 | Note from 028 quotes |
+| --- | --- | --- | --- |
+| P3833R0 | `[1,1,1] -> [1,1,1]` | **`[0,0,0] -> [1,1,1]`** | Both cite `std::span` rejected alternative (3/3 each). |
+| P3933R0 | `[1,1,1] -> [1,1,1]` | **`[0,0,1] -> [1,1,1]`** | Both cite the same complexity-vs-`constexpr` alternative. |
+| P4449R0 | **`[1,1,1] -> [0,0,0]`** | `[0,0,0] -> [0,0,0]` | Both cleanly reject the C++20 `P1857R3` history passage. |
+| P2921R0 | `[1,1,1] -> [1,1,1]` | **`[0,0,0] -> [1,1,1]`** | Both drop weak `try_emplace` quote and find real `std::expected` API comparison. |
+| P2287R6 | `[1,1,1] -> [1,1,1]` | **`[0,1,1] -> [1,1,1]`** | Both cite the exact same prior-revision `b1` passage. |
+| P2930R0 (control) | `[1,1,1] -> [1,1,1]` | `[1,1,1] -> [1,1,1]` | Unchanged control (`3/3` each). |
+
+- **Result:** Cross-model agreement on these 6 papers jumped from **2/6 (33.3%) to 6/6 (100.0%)** with **36/36 (100.0%)** per-run unanimity across both models. Overfitting caveat: these 5 target papers informed the wording edit, so confirm out-of-sample on a fresh cohort before relying on the gain. The tightened `alternatives` wording is staged in [experiments/028-alternatives.md](experiments/028-alternatives.md) pending PI sign-off to fold into [paperweight.md](paperweight.md) and [RUBRIC.md](RUBRIC.md).
+
 ## Next decision
 
 Choose between: (1) testing the **Helium+RAG quote-verifier hypothesis** (DeepSeek proposes `true` quotes, Helium+RAG verifies only those positive hits to test whether pairing DS recall with Helium precision resolves the 7 diffs without V1 Entry 028's one-sided FP shift), (2) confirming the Experiment 018 wording on a **fresh untouched holdout** across both models (plus deciding whether a prior revision of the same paper counts for `alternatives`), or (3) syncing [paperweight.md](paperweight.md) and choosing the shipping architecture.

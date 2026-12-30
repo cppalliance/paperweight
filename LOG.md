@@ -350,3 +350,31 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
   - Cross-model agreement: **93/100 (93.0%)** (met >= 92% target); `future_evolution` hit **10/10** agreement and **10/10** repeatability on both models.
   - Prediction check: Astra missed >= 97% rep on `holdout-v3` alone (95/100 on short R0s) while beating quote stability (83.7% vs >= 65%), retries (0.0% vs <= 1%), triage (12/12), and tokens. Pooled across all 42 docs / 38 scored papers (Exp 025 + 026): Astra **42/42** triage, **373/380 (98.2%)** rep, **32/38** exact, **172/233 (73.8%)** quote stab, **5/1,266 (0.4%)** retries vs Helium `low` 41/42, 367/380 (96.6%), 27/38, 124/220 (56.4%), 14/1,266 (1.1%).
 - **Files synced:** [paperweight.md](paperweight.md) now runs pure `direct` mode (zero `rag`/`std` pack dependencies) with Exp 018's tightened `future_evolution` and `early_design` wording and PDF ligature cleanup. [AGENTS.md](AGENTS.md) retires DeepSeek and switches comparisons to `openai-responses/gpt-6.3-astra` and `gemini/gemini-helium` (`low`). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).
+
+## 2026-12-30 | 028 | Dual-clerk mode added to `paperweight.md` + pre-registration for `alternatives` tightening
+
+**Step 1 (pushed):** Fast-forwarded `origin/master` to `3d06809`.
+
+**Step 2 (dual-clerk mode in [paperweight.md](paperweight.md)):**
+- Automatically activates when `dual_clerk` is `true` (default) AND `roles.fast` binds a different `model_id` than `default` (for example `roles: { default: "openai-responses/gpt-6.3-astra", fast: "gemini/gemini-helium" }`). When only one model is passed via `--model`, `roles.fast` matches `default` and it runs single-clerk cleanly (zero duplicate same-model voting).
+- Applies `effort = "low"` to the secondary clerk when its `effort_levels` lists `"low"` (leaving primary at provider default).
+- Never votes: matching `true`/`true` renders `[x]`, matching `false`/`false` renders `[ ]`, and any disagreement renders `[~]` (contested) naming which clerk cited and which rejected alongside the verbatim quote. Triage disagreements emit a `triage contested` report showing both quotes.
+
+**Step 3 (pre-registration: Exp 028 `alternatives` wording test, [experiments/028-alternatives.md](experiments/028-alternatives.md)):**
+- Diagnosed all 7 `alternatives` disagreements across all 42 docs: 4 real comparisons (`P3153R0` `std::variant` vs `basic_variant`, `P3933R0` `P3852` builtin vs `constexpr` now, `P3833R0` `std::scoped_lock` vs `std::multi_lock`, `P3139R0` `.release()` cast tradeoffs), 1 prior-revision/cross-language split (`P2287R6`), and 2 false positives (`P4449R0` C++20 `P1857R3` history, `P2921R0` citing `try_emplace` solely to follow it).
+- Single-criterion change vs [experiments/020-effort.md](experiments/020-effort.md): explicitly admit a modified existing `std::` type and an earlier revision's distinct mechanism; explicitly exclude background history of current C++ / past adopted papers and bare precedents cited solely to imitate with no rejected alternative or tradeoff.
+- **Test set (targeted regression on the 5 `alternatives`-relevant docs + 1 control = 6 docs, dual-model `openai-responses/gpt-6.3-astra` default + `gemini/gemini-helium` `low`, 3 single-pass runs each = 36 doc runs):** `P3833R0`, `P3933R0`, `P4449R0`, `P2921R0`, `P2287R6`, and `P2930R0` (control).
+- **Predictions:** (1) `P4449R0` and `P2921R0` flip to `false` on Astra (matching Helium `low`); (2) `P3933R0` and `P2287R6` stabilize `3/3` `true` on both models; (3) `P2930R0` control stays `3/3` `true` on both; (4) `P3833R0` stays `3/3` `true` on Astra (and check whether Helium `low` recovers `std::scoped_lock`). Note overfitting caveat: these 5 docs informed the rule edit, so any wording adoption into `paperweight.md` waits on explicit review (and a fresh cohort before claiming out-of-sample gain).
+
+## 2026-12-30 | 029 | Dual-clerk verified (opt-in default `false`) + Exp 028 `alternatives` hits 6/6 agreement (36/36 runs)
+
+- **Dual-clerk bug caught by smoke test:** First single-clerk smoke run failed with `os error 10061` because Runvil's default `roles.fast` binding points to an offline local Unsloth model. Fixed [paperweight.md](paperweight.md) so `dual_clerk` defaults to `false` (never touches `roles.fast` unless `dual_clerk: true` is passed). Dual-clerk smoke run on `P3833R0` (`gpt-6.3-astra` + `gemini-helium (low)`) rendered cleanly: `**Paperweight: 3/10 confirmed (1 contested)**` (`Cost of this proposal` marked `[~]`).
+- **Exp 028 results (`experiments/results/028_alternatives/`, 36/36 completed, zero failures):**
+  - Cross-model agreement on the 6 docs jumped from **2/6 to 6/6 (100.0%)** with **36/36 (100.0%)** run unanimity.
+  - `P3833R0`: Astra `[1,1,1] -> [1,1,1]`, Helium `low` `[0,0,0] -> [1,1,1]` (`std::span` rejected alternative).
+  - `P3933R0`: Astra `[1,1,1] -> [1,1,1]`, Helium `low` `[0,0,1] -> [1,1,1]` (same complexity-vs-`constexpr` alternative).
+  - `P4449R0`: Astra `[1,1,1] -> [0,0,0]`, Helium `low` `[0,0,0] -> [0,0,0]` (rejected C++20 `P1857R3` history).
+  - `P2921R0`: Astra `[1,1,1] -> [1,1,1]`, Helium `low` `[0,0,0] -> [1,1,1]` (both dropped weak `try_emplace` and found the paper's actual `std::expected` API comparison - better than predicted).
+  - `P2287R6`: Astra `[1,1,1] -> [1,1,1]`, Helium `low` `[0,1,1] -> [1,1,1]` (same prior-revision `b1` passage).
+  - `P2930R0` (control): `[1,1,1] -> [1,1,1]` on both.
+- **Overfitting caveat:** These 5 papers informed the edit; `alternatives` wording stays in [experiments/028-alternatives.md](experiments/028-alternatives.md) pending PI sign-off to fold into [paperweight.md](paperweight.md) and [RUBRIC.md](RUBRIC.md). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).
