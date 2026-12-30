@@ -192,3 +192,13 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 - **Defect exposed in text parsing:** When `MIN1_QUOTE:` or `EVO1_QUOTE:` was left blank on a `0` bit, Lua's `%s*` pattern crossed the newline and captured `"MIN2_BIT: 0"` / `"EVO2_BIT: 0"` into the empty quote slot.
 
 **Method change and pre-registration (`Entry 020`).** Per investigator rule, models must never format structured text; instead they call a `tools.adhoc(..., stop = true)` handler that validates typed arguments and verbatim quote substrings inside `models.loop()`, returning structured JSON from Lua ([experiments/020-adhoc-passages.md](experiments/020-adhoc-passages.md)). Threshold across three live runs (`experiments/results/020/r1.json`..`r3.json`): `23/23` run-to-run bit agreement, `>= 22/23` ground-truth accuracy, exact `""` quotes on every `0` bit, and every `1` quote verified inside the stop handler.
+
+## 2026-12-30 | 021 | Adhoc stop-tool passage trial passed 23/23 across 3 runs
+
+**Result.** Archived in `experiments/results/020/r1.json`, `r2.json` and `r3.json` (`runpod/deepseek-v4-flash`, provider-default sampling, `temperature` untouched):
+
+- **Repeatability:** `23/23` bits identical across `R1`, `R2` and `R3` (`0` run-to-run flips).
+- **Accuracy:** `23/23` bits matched `answer_key.json` (`100%` across all 14 isolated passages).
+- **Quote hygiene and retries:** `0` retries across all 42 worker loops; every `false` field returned `""` and every `true` field returned a verified 4-to-50-word verbatim contiguous substring of the passage.
+
+**Conclusion.** Typed `adhoc` stop tools with in-handler quote validation eliminate output-parsing defects while preserving full isolated repeatability on DeepSeek at native temperature. Next step: synthesize a candidate whole-paper checklist from [PRINCIPLES.md](PRINCIPLES.md), build full-paper controlled mutations and decoys, and test whole-paper repeatability and sensitivity.
