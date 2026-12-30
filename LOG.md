@@ -176,3 +176,15 @@ Renamed `paperweight-ground-data.md` to [2026-12-30-paperweight-ground-data.md](
 2. Per-check 3-run unanimity (`100` paper-check pairs per arm), exact 10-bit vector identity, exact score identity, exact quote stability, and retry counts.
 3. Cross-arm diff inspection (checking every criterion where `direct` and `hybrid_dossier` disagree, especially on `431 KB` `P3045R9` and `284 KB` `P3100R8`, to see whether `hybrid_dossier` recovers genuine evidence or introduces noise).
 4. Pearson `r` and Spearman `rho` between each arm's V2 total (`0-10`, plus `library`/`toolchain` note) and the three-human mean total (`0-14`) from [2026-12-30-paperweight-ground-data.md](2026-12-30-paperweight-ground-data.md), reported strictly as an external sanity comparison (the rubrics differ, so correlation is diagnostic rather than an accuracy target). Also report the overlapping check pairs (`problem` vs `motivation`, `quantitative_reach` vs `audience`, `alternatives` vs `prior_art`, `why_standard` vs `vehicle`, `checkable_artifact`/`field_experience` vs `implementation`).
+
+## 2026-12-30 | 014 | Experiment 013 results: direct and hybrid_dossier remain close; future_evolution dominates remaining noise
+
+**Raw outputs archived in `experiments/results/013/` ([analyze_013.py](analyze_013.py), `60` doc runs, zero errors/timeouts, including `431 KB` `P3045R9`).**
+
+- `direct`: triage unanimity `9/10`, per-check repeatability **`95/100` (`95.0%`)**, exact 10-bit/score **`7/10`**, quote stability `21/63`, retries `12`, vs human mean `r = 0.692` / `rho = 0.768`.
+- `hybrid_dossier`: triage unanimity `9/10`, per-check repeatability `94/100` (`94.0%`), exact 10-bit/score `6/10`, quote stability **`25/65`**, retries **`11`**, vs human mean `r = 0.668` / `rho = 0.689`.
+- **Pooled across Experiments 011 + 013 (`14` papers, `19-431 KB`):** `direct` `134/140` (`95.7%`) rep, `10/14` exact 10-bit, `10/14` exact score, `29/94` quote stability; `hybrid_dossier` `132/140` (`94.3%`) rep, `9/14` exact 10-bit, `10/14` exact score, `33/96` quote stability.
+- **Qualitative diffs:** `hybrid_dossier` recovered real `why_standard` and `field_experience` (`[Hughes97]`) passages on `P0260R20` missed `3/3` by `direct`, and stabilized `P3100R8`'s `why_standard` and `checkable_artifact`; however it introduced flips on `P0260R20` (`6/7/7`) and dropped `P3100R8`'s `future_evolution` (`1/3` vs `direct`'s `3/3`).
+- **Dominant residual noise:** `future_evolution` (`8/10` `direct`, `7/10` `hybrid_dossier`). Five checks hit `10/10` in both arms (`problem`, `quantitative_reach`, `alternatives`, `scope_restraint`, `benchmarks`).
+- **Human-rubric contrast:** `P2728R14` scored `4.00/14` from humans vs `7/10` (`6/6` runs) on V2 because V2 counts explicit quote-backed attempts rather than persuasiveness. `P3100R8` scored `0` on `quantitative_reach` because its `"81 instances"` counts UB wording inside the standard rather than affected projects/users.
+- Updated [FINDINGS.md](FINDINGS.md). Left [paperweight.md](paperweight.md) unchanged pending PI choice.

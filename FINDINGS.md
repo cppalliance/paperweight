@@ -16,7 +16,9 @@ Across **20 WG21 papers spanning 7.8 KB to 304.8 KB** (Experiments 008 and 011, 
 
 On the 176-305 KB cohort, the PI's **`hybrid_dossier`** idea (full paper **plus** a compact, zero-model-call pre-retrieved RAG lead dossier) closely matched `direct` (`38/40 = 95.0%` vs `39/40 = 97.5%`), achieved **4/4 triage unanimity**, **4/4 exact integer scores**, fewer retries (5 vs 7), and surfaced a real passage in 305 KB P3045R0 (*"more than 90% of all the stars on GitHub"*) that both `direct` and `rag` missed 3/3 times.
 
-Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008.
+In **Experiment 013** (Joaquín's 10 legacy ground-truth papers, 19 KB to **431 KB** P3045R9, 60 runs), `direct` and `hybrid_dossier` again finished very close: `direct` edged ahead on repeatability (**95/100** vs 94/100), exact 10-bit identity (**7/10** vs 6/10), and rank correlation with the three human reviewers (**Spearman rho = 0.768** vs 0.689), while `hybrid_dossier` edged ahead on quote stability (**25/65** vs 21/63) and retries (**11** vs 12) and surfaced two real P0260R20 passages (`why_standard` and `field_experience` citing `[Hughes97]`) that `direct` missed 3/3 times.
+
+Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008, and **10/10 (100%)** repeatability on Joaquín's 10 papers (alongside `scope_restraint` at 10/10).
 
 ## Experiment 008 - Direct vs RAG single-variable ablation (0 to 99.2 KB)
 
@@ -86,12 +88,41 @@ Pre-registered in [LOG.md](LOG.md) Entry 011 (`38a3d10`); raw results archived i
 - **Lone `direct` triage flip:** On P2392R0 (*"Posit for the sake of discussion"*), `direct` returned `toolchain` / `early_design` / `toolchain`, whereas both `rag` and `hybrid_dossier` returned `toolchain` 3/3.
 - **Tradeoff for deployment:** Pure `direct` drops Runvil's `rag` and `std` pack dependencies entirely (simpler, zero local embedding model needed), while `hybrid_dossier` adds a zero-model-call RAG lead pre-pass at the cost of requiring the `rag` pack.
 
+## Experiment 013 - Direct vs `hybrid_dossier` on Joaquín's 10 legacy papers (19 to 431 KB)
+
+Pre-registered in [LOG.md](LOG.md) Entry 013 (`cc24a26`); raw results archived in `experiments/results/013/` ([analyze_013.py](analyze_013.py)).
+
+- **Cohort:** P3045R9 (431 KB), P3100R8 (284 KB), P2719R7 (100 KB), P1040R11 (97 KB), P2728R14 (85 KB), P0260R20 (80 KB), P2806R5 (65 KB), P3091R6 (31 KB), P2287R6 (23 KB), and P2826R4 (19 KB). Hashes in [joaquin-10-hashes.json](joaquin-10-hashes.json).
+- **Arms:** [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) unmodified, 3 single-pass runs per arm (60 doc runs total, zero timeouts, zero errors). Even 431 KB P3045R9 finished every run cleanly under 120 seconds.
+
+| Metric | `direct` | `hybrid_dossier` |
+| --- | --- | --- |
+| Triage unanimity | **9/10** | **9/10** |
+| Per-check 3-run unanimity | **95/100 (95.0%)** | 94/100 (94.0%) |
+| Exact 10-bit / score identity | **7/10 (70%)** | 6/10 (60%) |
+| Exact quote stability (3/3 pos) | 21/63 (33.3%) | **25/65 (38.5%)** |
+| Retries | 12 | **11** |
+| Mean V2 total vs human mean (0-14): Pearson `r` / Spearman `rho` | **0.692 / 0.768** | 0.668 / 0.689 |
+| `why_standard` vs human `vehicle` (`r`) | **0.460** | 0.432 |
+| `artifact+field` vs human `implementation` (`r`) | **0.515** | 0.458 |
+
+### Pooled across Experiments 011 and 013 (14 papers, 19 to 431 KB, 84 runs)
+
+- **`direct`:** per-check repeatability **134/140 (95.7%)**, exact 10-bit **10/14 (71.4%)**, exact score **10/14 (71.4%)**, quote stability 29/94 (30.9%), retries 19.
+- **`hybrid_dossier`:** per-check repeatability 132/140 (94.3%), exact 10-bit 9/14 (64.3%), exact score **10/14 (71.4%)**, quote stability **33/96 (34.4%)**, retries **16**.
+
+### Key observations from Experiment 013
+
+- **Why `hybrid_dossier` is interesting but not yet a clear winner:** On P0260R20 (80 KB), `hybrid_dossier` surfaced real `why_standard` and `field_experience` (`[Hughes97]`) passages that `direct` missed 3/3 times, and stabilized P3100R8's `why_standard` and `checkable_artifact`. However, it also made P0260R20 noisier overall (6/7/7 vs `direct`'s 5/5/5) and dropped `future_evolution` on P3100R8 (1/3 vs `direct`'s 3/3).
+- **The dominant remaining instability is `future_evolution`:** `8/10` in `direct`, `7/10` in `hybrid_dossier` (while `problem`, `quantitative_reach`, `alternatives`, `scope_restraint`, and `benchmarks` all hit `10/10` in both arms).
+- **Expected rubric divergence vs legacy human grades:** P2728R14 received the lowest human mean (4.00/14) but scored 7/10 on all 6 V2 runs because V2 credits any explicit, quote-backed attempt regardless of persuasiveness. And `quantitative_reach` returned 0/10 on all 10 papers (including P3100R8, whose "81 instances" counts UB wording inside the standard itself rather than affected projects or users).
+
 ## Next decision
 
-Choose whether to simplify [paperweight.md](paperweight.md) to pure `direct` (zero `rag`/`std` dependencies), switch [paperweight.md](paperweight.md) to `hybrid_dossier`, or test `direct` vs `hybrid_dossier` against Joaquín's 10 legacy ground-truth papers next.
+Pick whether to ship `paperweight.md` using pure `direct` (narrowly ahead on pooled repeatability, exact 10-bit identity, and human-mean correlation), ship `hybrid_dossier` (narrowly ahead on quote stability and retries, with occasional extra recall on subtle buried passages), or tighten `future_evolution` first on a new pilot before shipping.
 
-## Reproducing Experiments 008 and 011
+## Reproducing Experiments 008, 011, and 013
 
-1. Restore `.papers/holdout-v2/` matching [holdout-v2-hashes.json](holdout-v2-hashes.json) and `.papers/extreme-v2/` (plus `P2300R0`/`P2392R0` in `.papers/raw/`) matching [extreme-v2-hashes.json](extreme-v2-hashes.json).
+1. Restore `.papers/holdout-v2/` matching [holdout-v2-hashes.json](holdout-v2-hashes.json), `.papers/extreme-v2/` (plus `P2300R0`/`P2392R0` in `.papers/raw/`) matching [extreme-v2-hashes.json](extreme-v2-hashes.json), and `.papers/joaquin-10/` matching [joaquin-10-hashes.json](joaquin-10-hashes.json).
 2. Run `python -X utf8 build_v2_eval.py` to verify criteria parity and rebuild Experiment 008 shards.
-3. Run `python -X utf8 analyze_v2.py experiments/results/v2_direct experiments/results/v2_rag` and `python -X utf8 analyze_011.py` to recount all archived JSON outputs.
+3. Run `python -X utf8 analyze_v2.py experiments/results/v2_direct experiments/results/v2_rag`, `python -X utf8 analyze_011.py`, and `python -X utf8 analyze_013.py` to recount all archived JSON outputs.
