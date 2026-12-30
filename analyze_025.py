@@ -6,10 +6,11 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 key = json.loads((root / ".papers/pilot025/answer_key.json").read_text(encoding="utf-8"))
 
+exp_id = next((a for a in sys.argv[1:] if not a.startswith("-")), "025")
 runs = {1: {}, 2: {}, 3: {}}
 for r in (1, 2, 3):
     for s in (1, 2, 3, 4):
-        rows = json.loads((root / f"experiments/results/025/r{r}_s{s}.json").read_text(encoding="utf-8"))
+        rows = json.loads((root / f"experiments/results/{exp_id}/r{r}_s{s}.json").read_text(encoding="utf-8"))
         for row in rows:
             runs[r][row["id"]] = row
 

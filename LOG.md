@@ -284,3 +284,24 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 - `54/54` (`100%`) triage accuracy.
 - `>= 96%` (`>= 154/160`) per-criterion 3-run unanimity.
 - `18/18` (`100%`) target mutation flips and `0` decoy flips.
+
+## 2026-12-30 | 028 | Entry 027 results (`81.2%` exact score, `18/18` mutations, asymmetric-nudge finding)
+
+**Raw outputs archived in `experiments/results/027/r1_s1.json` through `r3_s4.json`.**
+
+- **Triage:** `54/54` (`100%`).
+- **Controlled mutations:** `18/18` (`100%`) target bit flips; `6/7` mutations achieved exact `10/10` delta match on all 3 runs (`189/192 = 98.4%` non-target specificity); `P0661R0+decoy` had `0` delta across all 3 runs (`1011100010` `3/3`).
+- **Whole-paper repeatability:** Exact integer score agreement rose from `62.5%` to `13/16` (`81.2%`), and exact 10-bit vector agreement rose from `56.2%` to `10/16` (`62.5%`), while per-criterion 3-run unanimity stayed at `150/160` (`93.8%`).
+- **Two decisive empirical findings:**
+  1. **Asymmetric re-prompting trades recall misses for false positives:** One-sided `confirmed_absent` rescued `why_standard` recall misses (`81.2% -> 93.8%`) and `field_experience` (`87.5% -> 93.8%`), but nudged two previously `000` `<40 KB` checks into single-run false positives (`P2900R0` `problem` `001`, `P0645R0` `adoption_cost` `010`), netting zero aggregate gain.
+  2. **Document-size phase transition at `50 KB`:** On all `12` proposals under `50 KB`, `narrower_remedy` was `12/12` (`100%`) unanimous across 3 runs (`36/36` evaluations). Seven of the ten total splits in Entry 027 occurred on the four `>50 KB` documents (`P1371R0` 51 KB, `P1144R0` 58 KB, `P2300R0` 171 KB, `P2392R0` 175 KB), where single-pass sampling at native `temperature = 1.0` exhibits an empirical per-call flip rate `epsilon ~= 2.1%` (`1 - 3*epsilon*(1 - epsilon) = 93.8%`).
+
+## 2026-12-30 | 029 | Pre-registration: v4 symmetric 3-vote binary majority (`33` 1-turn calls/paper)
+
+**Hypothesis.** Because model `temperature` must remain untouched (`1.0`), a `2.1%` single-pass tail sample rate limits single-call 3-run unanimity to `~94%`. Removing the asymmetric `confirmed_absent` nudge and taking a **symmetric 3-vote binary majority** (`2 of 3` independent 1-turn quote-first `adhoc` calls per criterion, `33` calls/paper vs legacy Paperweight's `212` calls/paper, plus excluding "acceptable to punt" passages in `narrower_remedy`) should reduce per-bit flip probability from `epsilon` (`~2.1%`) to `3*epsilon^2` (`~0.13%`).
+
+**Pre-registered thresholds across 3 independent full runs (`R1`, `R2`, `R3` = `54` full-paper evaluations, `~1,700` model calls) on the identical 18-paper benchmark ([experiments/029-whole-paper-v4.md](experiments/029-whole-paper-v4.md)):**
+1. **Triage:** `54/54` (`100%`) match `expected_status`.
+2. **Per-criterion 3-run unanimity:** `>= 98%` (`>= 157/160` across all `16` proposals x `10` criteria, including `171 KB` `P2300R0` and `175 KB` `P2392R0`).
+3. **Exact whole-paper 10-bit vector unanimity:** `>= 87.5%` (`>= 14/16` papers identical on all 10 bits across all 3 runs, vs legacy Paperweight's `10%` exact total agreement).
+4. **Controlled mutations:** `18/18` (`100%`) target flips and `100%` (`7/7`) exact delta vectors (`192/192` non-target specificity).

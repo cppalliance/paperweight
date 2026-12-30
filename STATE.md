@@ -12,6 +12,6 @@ Paperweight asks which questions a WG21 proposal attempts to answer. A weak answ
 
 ## Active inquiry
 
-1. **Entry 023/024 completed (`48/48` triage, `90.7%` 3-run criterion unanimity).** Split-quote audit exposed two root causes: boolean-before-quote parameter ordering and overlap in `reach` / `narrower_remedy` / `future_evolution`.
-2. **Run Entry 025** (`experiments/025-whole-paper-v2.md`, quote-first schema + strictly numeric `quantitative_reach` + standalone quote sufficiency) three times across 18 full documents (`54` runs, `160` proposal-criterion pairs).
-3. **Freeze only criteria that clear `>= 95%` 3-run unanimity**, run corpus calibration across all 37 R0 candidates, then run the untouched 12-paper `validation.csv` holdout once.
+1. **Entry 027/028 proved asymmetric absence re-prompting trades misses for false positives, and isolated remaining splits to `~2.1%` tail sampling on `>50 KB` papers at untouched `temperature = 1.0`.**
+2. **Run Entry 029** (`experiments/029-whole-paper-v4.md`: `3` unbiased 1-turn quote-first votes per criterion, `33` calls/paper vs legacy `212`) three times across all 18 full documents (`54` full-paper runs). Target: `>= 98%` (`157/160`) per-criterion 3-run unanimity and `192/192` mutation specificity.
+3. **If Entry 029 clears thresholds:** score the full 37-paper R0 corpus (`candidates.csv`), inspect score distribution, freeze the prompt, and evaluate once on the untouched 12-paper `validation.csv` holdout.
