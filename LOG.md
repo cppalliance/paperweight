@@ -418,3 +418,9 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
   - `benchmarks`: `4/35` (`11.4%`)
   - `quantitative_reach`: `2/35` (`5.7%`)
 - **Distribution:** Scores span `2/10` (`P1958R0`) to `9/10` (`P3412R0`), with `P2900R0` at `4/10`, `P1371R0` at `6/10`, `P2392R0` at `7/10`, and `P2300R0` and `P1144R0` at `8/10` - providing wide, interpretable separation for sorting a WG21 mailing.
+
+## 2026-12-30 | 038 | Recount for the research report
+
+[FINDINGS.md](FINDINGS.md) analyzes the archived outputs. Entry 036's 36 of 36 uses a revised label for P2481R0. Against the frozen labels, proposal eligibility matched on 33 of 36 calls. All 12 classifications repeated. Of nine scored holdout papers, three kept identical scorecards and six moved by one point. Only 15 of 39 consistently positive checks returned identical quote strings. All holdout papers used direct reading.
+
+Entry 035 includes eight synthetic variants. The nine original proposals alone had 89 of 90 unanimous checks and eight identical scorecards. Entry 037's standardization point went to 5 of 18 library and 17 of 17 toolchain proposals under different rules. The observed spread in scores does not establish ranking stability. Treat explanations for changes between prompt versions as hypotheses because several factors changed together.
