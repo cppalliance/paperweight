@@ -275,3 +275,20 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 - `helium_xhigh`: 30/31 completed (1/30 `error[empty_reply]` preserved in `.papers/runs/020_effort/xhigh_r3_P2719R7.sqlite`, retried cleanly in `_retry1.sqlite`), triage 10/10, rep 97/100 (97.0%), exact 8/10, quote stab 29/58 (50.0%), retries **0/330 (0.0%)**, pos 178/300 (59.3%), reasoning 3,233,677 tokens (107,789/doc, 18.1x `low`), human `r = 0.643 / rho = 0.577`, agree vs DS 018 89/100 (89.0%), vs `high` 96/100 (96.0%).
 - DeepSeek Exp 018 burned **852,049 reasoning tokens** (28,402/doc, nearly matching Helium `high`).
 - **Conclusion:** Extra thinking effort drove over-rejection monotonically (`197 -> 184 -> 178` positives, `98 -> 93 -> 89` agreement with DeepSeek). `low` is the clear choice for Step 2 (full DeepSeek parity sweep across Exp 008, Exp 011, and Exp 013). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).
+
+## 2026-12-30 | 022 | Pre-registration: Helium `low` full parity sweep (Exps 008, 011, 013)
+
+**Why.** Step 2 of the PI's 4-step sequence: run `gemini/gemini-helium` at `effort = "low"` (selected by Exp 020) across every V2 dataset previously run on `runpod/deepseek-v4-flash`, giving a full 30-paper (7.8 KB to 431 KB), multi-mode (`direct`, `hybrid_dossier`, `rag`) head-to-head comparison before Step 3 (division of labor vs single model).
+
+**Exact prompts (only `models.use("default", { effort = "low" })` added inside `Assess`; zero wording/logic changes):**
+- [experiments/022-exp008-low.md](experiments/022-exp008-low.md) / [experiments/022-exp008-batch.md](experiments/022-exp008-batch.md) mirroring [experiments/v2-ablation.md](experiments/v2-ablation.md) on `.papers/eval_v2/{direct,rag}_shard_{1..4}.json` (3 runs x 4 shards x 2 modes = 24 shard jobs, 96 doc runs).
+- [experiments/022-exp011-low.md](experiments/022-exp011-low.md) / [experiments/022-exp011-batch.md](experiments/022-exp011-batch.md) mirroring [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) on:
+  - Exp 011 cohort (`.papers/extreme-v2/{direct,hybrid_dossier,rag}_{P2300R0,P2392R0,P0709R0,P3045R0}.json`, 36 doc runs).
+  - Exp 013 cohort (`.papers/joaquin-10/{direct,hybrid_dossier}_{10 PIDs}.json`, 60 doc runs; existing Exp 016 `high` `direct` runs stay alongside).
+- Exp 018 cohort is already complete on DeepSeek and Helium (`low`, `high`, `xhigh`).
+
+**Outputs:** `experiments/results/022_helium_low/{008_direct,008_rag,011_direct,011_hybrid_dossier,011_rag,013_direct,013_hybrid_dossier}/` (192 doc runs across 120 Runvil jobs).
+
+**Circularity caveat on Exp 008:** [holdout-v2-reference-labels.json](holdout-v2-reference-labels.json) was drafted by the parent model family, so Helium's reference-label agreement on Exp 008 is NOT independent of Gemini and will be reported with that caveat. Unconfounded metrics: triage unanimity, per-check repeatability, exact 10-bit/score identity, quote stability, retries/accepted, reasoning/completion tokens, positive rate, cross-model agreement with DeepSeek, and human correlation on Joaquín 10 (diagnostic).
+
+**Decision criteria for Step 3:** Compare DeepSeek vs Helium `low` (and Helium `high` where measured) across all 30 papers and all 3 modes. Specifically check: (a) does `low` beat DeepSeek on repeatability, exact vectors, quote stability, retries, and tokens across *all* cohorts including `rag` and `hybrid_dossier`?; (b) do the two models complement each other on distinct modes/tasks or does one dominate cleanly?; (c) are there any `empty_reply` or `tool_loop_exhausted` failures on Helium `low` under `rag`?
