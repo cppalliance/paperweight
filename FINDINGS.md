@@ -28,6 +28,10 @@ In **Experiment 022** (full parity sweep of `gemini/gemini-helium` at `effort = 
 
 In **Experiment 023** (third model family: `openai-responses/gpt-6.3-astra` at provider default, Joaquín 10, Exp 018 wording, 30 runs), Astra **matched or beat both DeepSeek and Helium `low` on every metric while using 64 reasoning tokens/doc** (1,911 total vs 178,461 Helium `low`, 852,049 DeepSeek, 967,547 Helium `high`, and 3,233,677 Helium `xhigh`): **99/100 (99.0%)** repeatability, **9/10 (90%)** exact 10-bit/scores, **10/10** triage unanimity, **50/67 (74.6%)** exact quote stability, **1/330 (0.3%)** retries, **36.6s** median wall time, **202/300 (67.3%)** positive rate, and **r = 0.675 / rho = 0.787** against legacy human means (highest rank correlation measured).
 
+In **Experiment 025** (full 30-paper `direct` parity across all three families, 7.8 KB to 431 KB, 90 runs/model), **`openai-responses/gpt-6.3-astra` dominated both DeepSeek and Helium `low`**: **30/30 (100%)** triage unanimity (vs 29/30 Helium `low`, 27/30 DeepSeek), **278/280 (99.3%)** repeatability (vs 270/280, 267/280), **26/28 (92.9%)** exact 10-bit vectors and scores (vs 20/28, 18/28), **131/184 (71.2%)** quote stability (vs 101/177, 58/179), and **5/930 (0.5%)** retries (vs 8/930, 48/930). On Exp 008 `direct`, where reference labels came from a completely separate model family, Astra hit **397/420 (94.5%, FP=11 FN=12)**, **48/48** triage, **139/140 (99.3%)** rep, **13/14** exact scores, and **1.0/1.0 Spearman on both tracks**.
+
+In **Experiment 026** (fresh untouched `holdout-v3.csv`, 12 docs from 2023-2026, Exp 018 wording), both Astra and Helium `low` hit **12/12** triage unanimity and **10/10** cross-model agreement on `future_evolution`. Astra posted **95/100** rep, **41/49 (83.7%)** quote stability, **0/336 (0.0%)** retries, and **1,675** reasoning tokens (46/doc) vs Helium `low`'s **97/100** rep, **23/43 (53.5%)** quote stability, **6/336 (1.8%)** retries, and **171,264** reasoning tokens (4,757/doc, 102x Astra). Cross-model agreement was **93/100 (93.0%)**.
+
 Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008, and **10/10 (100%)** repeatability on Joaquín's 10 papers (alongside `scope_restraint` at 10/10).
 
 ## Experiment 008 - Direct vs RAG single-variable ablation (0 to 99.2 KB)
@@ -283,6 +287,44 @@ Pre-registered in [LOG.md](LOG.md) Entry 023; raw results archived in `experimen
 - **Core architectural discovery:** Because Paperweight V2 already decomposes scoring into 10 single-pass binary quote lookups, **heavy chain-of-thought reasoning hurts repeatability, quote stability, speed, and cost** across all three families (64 reasoning tokens/doc on Astra beat 5.9 K on Helium `low`, 28.4 K on DeepSeek, 32.3 K on Helium `high`, and 107.8 K on Helium `xhigh`).
 - **DeepSeek V4 Flash no longer earns a slot:** Helium `low` beat DeepSeek across all 192 pooled doc runs (577/600 vs 564/600 rep, 39/60 vs 33/60 exact, 56.7% vs 32.5% quote stability, 21/1,992 vs 80/1,992 retries, 4.8x fewer reasoning tokens), and Astra beat both on Joaquín 10 (99/100 rep, 9/10 exact, 74.6% quote stability, 1/330 retries, 36.6s median, 64 reasoning tokens/doc, `rho = 0.787`).
 - **Recommendation:** Stick to **one model** - **`openai-responses/gpt-6.3-astra`** (pure `direct` mode) - *if* it confirms the same dominance on Exp 008, Exp 011, and a fresh untouched holdout. Only add a second model (**Astra + Helium `low`**, NOT DeepSeek) if you specifically want a `contested` flag on the ~5% cross-family disagreements (`95/100` agreement).
+
+## Experiments 025 & 026 - Astra 30-paper `direct` parity, fresh `holdout-v3`, and `paperweight.md` sync
+
+Pre-registered in [LOG.md](LOG.md) Entries 025 and 026 (`7a63b74`); raw results archived in `experiments/results/025_astra/` and `experiments/results/026_holdout_v3/` ([analyze_025_026.py](analyze_025_026.py)). All 132 completed SQLite journals verified exact served model and zero failures.
+
+### Experiment 025 - Pooled 3-family `direct` comparison (30 docs, 28 scored, 7.8 to 431 KB, 90 runs/model)
+
+| Cohort | Model | Triage u | Rep | Exact vec / score | Quote stab | Retries / acc | Pos rate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 008 `direct` (16 docs) | DeepSeek | 15/16 | 133/140 (95.0%) | 8/14 / 8/14 | 29/85 (34.1%) | 29/468 (6.2%) | 266/420 (63.3%) |
+| 008 `direct` (16 docs) | Helium `low` | **16/16** | 136/140 (97.1%) | 11/14 / 11/14 | 48/84 (57.1%) | **2/468 (0.4%)** | 258/420 (61.4%) |
+| 008 `direct` (16 docs) | **Astra** | **16/16** | **139/140 (99.3%)** | **13/14 / 13/14** | **61/86 (70.9%)** | 3/468 (0.6%) | 260/420 (61.9%) |
+| 011 `direct` (4 docs) | DeepSeek | 3/4 | 39/40 (97.5%) | 3/4 / 3/4 | 8/31 (25.8%) | 7/132 (5.3%) | 95/120 (79.2%) |
+| 011 `direct` (4 docs) | Helium `low` | **4/4** | 37/40 (92.5%) | 2/4 / 2/4 | 17/31 (54.8%) | 2/132 (1.5%) | 99/120 (82.5%) |
+| 011 `direct` (4 docs) | **Astra** | **4/4** | **40/40 (100.0%)** | **4/4 / 4/4** | **20/31 (64.5%)** | **1/132 (0.8%)** | 93/120 (77.5%) |
+| 013 `direct` (10 docs) | DeepSeek | 9/10 | 95/100 (95.0%) | 7/10 / 7/10 | 21/63 (33.3%) | 12/330 (3.6%) | 197/300 (65.7%) |
+| 013 `direct` (10 docs) | Helium `low` | 9/10 | 97/100 (97.0%) | 7/10 / 7/10 | 36/62 (58.1%) | 4/330 (1.2%) | 190/300 (63.3%) |
+| 013 `direct` (10 docs, 018 word) | **Astra** | **10/10** | **99/100 (99.0%)** | **9/10 / 9/10** | **50/67 (74.6%)** | **1/330 (0.3%)** | 202/300 (67.3%) |
+| **Pooled `direct` (28 scored)** | DeepSeek | 27/30 | 267/280 (95.4%) | 18/28 / 18/28 | 58/179 (32.4%) | 48/930 (5.2%) | 558/840 (66.4%) |
+| **Pooled `direct` (28 scored)** | Helium `low` | 29/30 | 270/280 (96.4%) | 20/28 / 20/28 | 101/177 (57.1%) | 8/930 (0.9%) | 547/840 (65.1%) |
+| **Pooled `direct` (28 scored)** | **Astra** | **30/30** | **278/280 (99.3%)** | **26/28 / 26/28** | **131/184 (71.2%)** | **5/930 (0.5%)** | 555/840 (66.1%) |
+
+- **Unconfounded Exp 008 reference agreement:** Because `openai-responses/gpt-6.3-astra` is unrelated to the parent model that drafted [holdout-v2-reference-labels.json](holdout-v2-reference-labels.json), Astra's **397/420 (94.5%, FP=11 FN=12)**, **48/48** triage, and **`[1.0, 1.0, 1.0]` Spearman on both `library` and `toolchain`** are clean out-of-family validation.
+- **Cross-model agreement:** `008_direct` Astra vs DS **134/140 (95.7%)**, Astra vs Helium `low` **133/140 (95.0%)**; `011_direct` Astra vs DS **39/40 (97.5%)**, Astra vs Helium `low` **37/40 (92.5%)**.
+- **Token totals (completed journals):** `025` Astra `008_direct`: 1,970 reasoning / 6.33M prompt; `025` Astra `011_direct`: 1,106 reasoning / 7.04M prompt.
+
+### Experiment 026 - Fresh untouched `holdout-v3.csv` (12 docs, 2023-2026, Exp 018 wording)
+
+| Model | Triage u | Rep | Exact vec / score | Quote stab | Retries / acc | Pos rate | Reasoning tokens | Wall med / max |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Astra (default)** | **12/12** | 95/100 (95.0%) | 6/10 / 6/10 | **41/49 (83.7%)** | **0/336 (0.0%)** | 153/300 (51.0%) | **1,675** (46/doc) | **89.6s / 109.5s** |
+| Helium `low` | **12/12** | **97/100 (97.0%)** | **7/10 / 7/10** | 23/43 (53.5%) | 6/336 (1.8%) | 134/300 (44.7%) | 171,264 (4,757/doc) | 94.4s / 115.2s |
+
+- **Triage and `future_evolution` generalized cleanly out of sample:** Both models matched metadata triage 12/12 (3/3 each) and agreed **10/10** with **10/10** repeatability on `future_evolution`. Three papers matched bit-for-bit 6/6 (`P2930R0`, `P2946R0`, `P4452R0`).
+- **Cross-model agreement:** **93/100 (93.0%)** (met >= 92% prediction).
+- **The 7 diffs read verbatim:** Astra won cleanly on `P3833R0` `alternatives` (comparing `std::scoped_lock` vs `std::multi_lock`) and `P3833R0` `adoption_cost` (explicit UB precondition on `pm`); Helium `low` won cleanly on `P4453R0` `checkable_artifact` (`stdexec` GitHub link); four others were borderline (`P3933R0` `alternatives` citing `P3852`, `P4449R0` `alternatives` citing `P1857R3`, `P4431R0` `field_experience` citing unnamed `memcpy` code, and `P2921R0` `alternatives` citing `try_emplace`).
+- **Pooled across all 42 docs / 38 scored papers (Exp 025 + Exp 026):** Astra **42/42** triage, **373/380 (98.2%)** rep, **32/38 (84.2%)** exact, **172/233 (73.8%)** quote stab, **5/1,266 (0.4%)** retries; Helium `low` **41/42** triage, **367/380 (96.6%)** rep, **27/38 (71.1%)** exact, **124/220 (56.4%)** quote stab, **14/1,266 (1.1%)** retries.
+- **Note on `paperweight.md` and `AGENTS.md`:** [paperweight.md](paperweight.md) is now synced to pure `direct` mode (zero `rag`/`std` pack dependencies, full-paper triage + `GradeDirect`, PDF ligature cleanup, Exp 018 tightened `future_evolution` and `early_design` wording). [AGENTS.md](AGENTS.md) retires `runpod/deepseek-v4-flash` and switches the standing pair to `openai-responses/gpt-6.3-astra` and `gemini/gemini-helium` (`effort = "low"`).
 
 ## Next decision
 

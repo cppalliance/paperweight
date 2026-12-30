@@ -335,3 +335,18 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 - Astra holds >= 97/100 (or >= 97% of scored checks) repeatability, >= 65% exact quote stability, <= 1% retries, and far fewer reasoning tokens than Helium `low`.
 - Cross-model majority-vote agreement stays >= 92%.
 - Inspect every cross-model disagreement verbatim before locking final model/role choice.
+
+## 2026-12-30 | 027 | Experiments 025 & 026 results + `paperweight.md` synced to pure `direct`
+
+**Raw outputs archived in `experiments/results/025_astra/` and `experiments/results/026_holdout_v3/` ([analyze_025_026.py](analyze_025_026.py), 132 completed doc runs, zero failures, all journals verified exact served model).**
+
+- **Exp 025 (Astra 30-paper `direct` parity, 7.8-431 KB):**
+  - `008_direct`: 16/16 triage, **139/140 (99.3%)** rep, **13/14** exact vec/score, **61/86 (70.9%)** quote stab, 3/468 (0.6%) retries, **397/420 (94.5%, FP=11 FN=12)** vs independent parent-family ref labels, 48/48 triage, **1.0/1.0 Spearman on both tracks**, 1,970 reasoning tokens.
+  - `011_direct` (176-305 KB): 4/4 triage, **40/40 (100.0%)** rep, **4/4** exact vec/score, **20/31 (64.5%)** quote stab, 1/132 (0.8%) retries, 1,106 reasoning tokens.
+  - **Pooled `direct` (30 docs, 28 scored, 90 runs/model):** Astra **30/30** triage, **278/280 (99.3%)** rep, **26/28 (92.9%)** exact, **131/184 (71.2%)** quote stab, **5/930 (0.5%)** retries vs Helium `low` (29/30, 270/280, 20/28, 101/177, 8/930) and DeepSeek (27/30, 267/280, 18/28, 58/179, 48/930).
+- **Exp 026 (fresh untouched `holdout-v3.csv`, 12 docs, 2023-2026, Exp 018 wording):**
+  - Astra: 12/12 triage, 95/100 (95.0%) rep, 6/10 exact, **41/49 (83.7%)** quote stab, **0/336 (0.0%)** retries, **1,675** reasoning tokens (46/doc), 89.6s median.
+  - Helium `low`: 12/12 triage, **97/100 (97.0%)** rep, **7/10** exact, 23/43 (53.5%) quote stab, 6/336 (1.8%) retries, 171,264 reasoning tokens (4,757/doc, 102x Astra), 94.4s median.
+  - Cross-model agreement: **93/100 (93.0%)** (met >= 92% target); `future_evolution` hit **10/10** agreement and **10/10** repeatability on both models.
+  - Prediction check: Astra missed >= 97% rep on `holdout-v3` alone (95/100 on short R0s) while beating quote stability (83.7% vs >= 65%), retries (0.0% vs <= 1%), triage (12/12), and tokens. Pooled across all 42 docs / 38 scored papers (Exp 025 + 026): Astra **42/42** triage, **373/380 (98.2%)** rep, **32/38** exact, **172/233 (73.8%)** quote stab, **5/1,266 (0.4%)** retries vs Helium `low` 41/42, 367/380 (96.6%), 27/38, 124/220 (56.4%), 14/1,266 (1.1%).
+- **Files synced:** [paperweight.md](paperweight.md) now runs pure `direct` mode (zero `rag`/`std` pack dependencies) with Exp 018's tightened `future_evolution` and `early_design` wording and PDF ligature cleanup. [AGENTS.md](AGENTS.md) retires DeepSeek and switches comparisons to `openai-responses/gpt-6.3-astra` and `gemini/gemini-helium` (`low`). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).
