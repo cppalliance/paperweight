@@ -322,3 +322,19 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 1. **Triage:** `54/54` (`100%`).
 2. **Per-criterion 3-run unanimity (single pass, zero voting):** `>= 96%` (`>= 154/160`).
 3. **Controlled mutations:** `18/18` (`100%`) target flips and `0` decoy flips.
+
+## 2026-12-30 | 031 | Entry 030 negative result (`91.9%`) and two empirical lessons
+
+**Raw outputs archived in `experiments/results/030/r1_s1.json` through `r3_s4.json` (`r2_s4` required a `1200s` timeout retry due to sequential 50-window fanouts).**
+
+- **Triage:** `54/54` (`100%`).
+- **Mutations:** `18/18` (`100%`) target flips; `P0661R0+decoy` scored `4/4/4` (`1010100010` `3/3`).
+- **Repeatability regressed overall from `93.8%` to `91.9%` (`147/160`), missing the `96%` threshold, while revealing a sharp split across criteria:**
+  - **Four criteria at `16/16` (`100%`):** `quantitative_reach`, `alternatives`, `benchmarks`, `field_experience` (up from `87.5%` to `100%`!).
+  - **Three criteria at `15/16` (`93.8%`):** `problem`, `future_evolution` (up from `87.5%` to `93.8%`!), `why_standard`.
+  - **Two regressions caused by context-free sentence snipping:** `checkable_artifact` dropped from `16/16` (`100%` in Entries 023, 025 and 027) to `13/16` (`81.2%`), and `adoption_cost` dropped from `15/16` (`93.8%`) to `13/16` (`81.2%`), because `VerifyCandidates` saw only 1-2 extracted sentences stripped of surrounding section headers and paragraphs, plus `50` window calls per `175 KB` paper caused heavy latency.
+  - **`narrower_remedy` failed its fourth consecutive formulation at `12/16` (`75.0%`):** Across Entries 023 (`78.6%`), 025 (`87.5%`), 027 (`75.0%`) and 030 (`75.0%`), asking whether an alternative design (`fixed-size`, `P2495`, `conversion operators`) is "strictly smaller in scope" proved to be a subjective design judgment rather than an atomic disclosure.
+
+**Conclusions driving Entry 032:**
+1. **Preserve surrounding section context via adaptive `rag` + `std/read` investigation (`> 40 KB` papers):** Papers `<= 40 KB` fit directly in context with full section structure intact; papers `> 40 KB` should be indexed in Runvil's `rag` plugin (`hybrid` BM25 + local CPU BGE embeddings) and explored by a child task armed with `rag.query` and `std/read` line-range reads so no passage is judged out of context and no `175 KB` monolith floods the prompt.
+2. **Replace `narrower_remedy` with `scope_restraint` (explicitly excluded/deferred scope):** Instead of asking the model to judge which of two designs is "smaller", check whether the author explicitly names a concrete related capability, case or extension that *this* proposal deliberately excludes/omits/defers from standardization and states why.
