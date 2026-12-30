@@ -14,6 +14,7 @@ Propose one concise rule at a time. Add it below as a candidate and show the inv
 
 - Leave model `temperature` untouched at provider defaults.
 - Never ask a model to return structured data as text; have it call an `adhoc` stop tool and let Lua validate and return the structured data.
+- Never run the same inference multiple times to vote away variance; earn repeatability in a single pass through sharper decomposition and unambiguous criteria.
 
 ## Candidate rule
 

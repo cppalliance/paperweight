@@ -12,6 +12,6 @@ Paperweight asks which questions a WG21 proposal attempts to answer. A weak answ
 
 ## Active inquiry
 
-1. **Entry 027/028 proved asymmetric absence re-prompting trades misses for false positives, and isolated remaining splits to `~2.1%` tail sampling on `>50 KB` papers at untouched `temperature = 1.0`.**
-2. **Run Entry 029** (`experiments/029-whole-paper-v4.md`: `3` unbiased 1-turn quote-first votes per criterion, `33` calls/paper vs legacy `212`) three times across all 18 full documents (`54` full-paper runs). Target: `>= 98%` (`157/160`) per-criterion 3-run unanimity and `192/192` mutation specificity.
-3. **If Entry 029 clears thresholds:** score the full 37-paper R0 corpus (`candidates.csv`), inspect score distribution, freeze the prompt, and evaluate once on the untouched 12-paper `validation.csv` holdout.
+1. **Multi-sample voting (`Entry 029`) canceled and banned in [AGENTS.md](AGENTS.md).** Every inference step must run once.
+2. **Run Entry 030** ([experiments/030-extract-verify.md](experiments/030-extract-verify.md)): single-pass two-stage decomposition (`ExtractCandidates` over deterministic `<= 35 KB` section-aligned windows -> `VerifyCandidates` in isolated short context where Entry 020 achieved `100%` 3-run repeatability).
+3. **Audit any remaining split criterion**, drop or rewrite any criterion that cannot clear `>= 95%` single-pass unanimity, score all 37 R0 candidates, freeze, and run the untouched 12-paper `validation.csv` holdout once.

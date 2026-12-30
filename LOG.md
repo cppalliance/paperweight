@@ -305,3 +305,20 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
 2. **Per-criterion 3-run unanimity:** `>= 98%` (`>= 157/160` across all `16` proposals x `10` criteria, including `171 KB` `P2300R0` and `175 KB` `P2392R0`).
 3. **Exact whole-paper 10-bit vector unanimity:** `>= 87.5%` (`>= 14/16` papers identical on all 10 bits across all 3 runs, vs legacy Paperweight's `10%` exact total agreement).
 4. **Controlled mutations:** `18/18` (`100%`) target flips and `100%` (`7/7`) exact delta vectors (`192/192` non-target specificity).
+
+## 2026-12-30 | 030 | Reject multi-sample voting; pre-register single-pass Extract -> Verify
+
+**Correction and accepted rule.** Canceled Entry 029's `R1` jobs before completion after the investigator rejected running the same inference multiple times to vote away variance ([AGENTS.md](AGENTS.md)). Every step in Paperweight must run **once** and earn repeatability structurally.
+
+**Architectural diagnosis.** Comparing Entry 020 (`23/23 = 100%` 3-run unanimity on isolated short passages in a single pass) against Entries 025/027 (`93.8%` on full documents up to `175 KB`) identifies why single-step whole-paper grading wobbled on `>50 KB` documents:
+1. Combining **45,000-token needle retrieval** and **strict multi-clause rule adjudication** into one forward pass caused `2-vs-1` retrieval misses when the grader hesitated over borderline exclusions mid-scan.
+2. Adjudicating inside a 175 KB context allowed ambient document impressions to leak into borderline decisions.
+
+**Single-pass two-stage architecture ([experiments/030-extract-verify.md](experiments/030-extract-verify.md)):**
+- **Stage 1 (`ExtractCandidates`, 1 pass per `<35 KB` section-aligned window):** Generously extracts `0` to `2` verbatim candidate passages (`4` to `85` words) touching the topic without adjudicating strict exclusions. Papers `<= 35 KB` (`14` of `18` benchmark files) have `1` window; oversized papers (`P1371R0`, `P1144R0`, `P2300R0`, `P2392R0`) split deterministically on H2 boundaries so no window suffers 45k-token middle drop-off.
+- **Stage 2 (`VerifyCandidates`, 1 pass per criterion with `>= 1` candidate; `0` calls when empty):** Evaluates **only** the `100-200` words of extracted candidate quotes plus the 1-line proposal summary anchor (never the full paper!), putting strict rule adjudication back in the short-context regime where single-pass `deepseek-v4-flash` achieved `100%` repeatability in Entry 020.
+
+**Pre-registered thresholds across 3 independent single-pass runs (`R1`, `R2`, `R3`) on the identical 18-paper benchmark:**
+1. **Triage:** `54/54` (`100%`).
+2. **Per-criterion 3-run unanimity (single pass, zero voting):** `>= 96%` (`>= 154/160`).
+3. **Controlled mutations:** `18/18` (`100%`) target flips and `0` decoy flips.
