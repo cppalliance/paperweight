@@ -67,6 +67,8 @@ def summarize_suite(res_dir: Path, key: dict, ref: dict):
     triage_match_csv = 0
     triage_total = 0
     triage_unanimous = 0
+    total_retries = 0
+    total_submissions = 0
 
     check_unanimous = 0
     check_total = 0
@@ -90,6 +92,9 @@ def summarize_suite(res_dir: Path, key: dict, ref: dict):
         rref = ref[real_id]
         statuses = [rn[oid]["status"] for rn in runs]
         tracks = [rn[oid]["track"] for rn in runs]
+        for rn in runs:
+            total_retries += rn[oid].get("total_retries", 0)
+            total_submissions += 1 + len(rn[oid].get("points", []))
         if len(set(statuses)) == 1:
             triage_unanimous += 1
         for st in statuses:
@@ -145,6 +150,7 @@ def summarize_suite(res_dir: Path, key: dict, ref: dict):
     print(f"Exact 10-bit vector identity:   {exact_vec}/{scored_docs}")
     print(f"Exact score identity:           {exact_score}/{scored_docs}")
     print(f"Exact quote stability (pos):    {same_quote}/{stable_pos}")
+    print(f"Stop-tool retries / accepted:   {total_retries}/{total_submissions} ({100*total_retries/max(1,total_submissions):.1f}%)")
     print(f"Agreement vs reference labels:  {ref_agree}/{ref_total} ({100*ref_agree/max(1,ref_total):.1f}%) | FP={ref_fp} FN={ref_fn}")
     if len(runs) >= 2:
         for tr in ("library", "toolchain"):

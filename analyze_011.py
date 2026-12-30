@@ -29,10 +29,11 @@ for arm in ARMS:
 
 print("=== 1. ARM SUMMARY (4 EXTREME PAPERS: 176-305 KB, 3 RUNS EACH) ===")
 for arm in ARMS:
-    triage_u = check_u = check_tot = ex_vec = ex_sc = stable_pos = same_q = retries = 0
+    triage_u = check_u = check_tot = ex_vec = ex_sc = stable_pos = same_q = retries = subs = 0
     for pid in PAPERS:
         rows = [data[arm][r][pid] for r in (1, 2, 3)]
         retries += sum(row.get("total_retries", 0) for row in rows)
+        subs += sum(1 + len(row.get("points", [])) for row in rows)
         if len({(row["status"], row["track"]) for row in rows}) == 1:
             triage_u += 1
         bs = [row["bits"] for row in rows]
@@ -49,7 +50,7 @@ for arm in ARMS:
                 stable_pos += 1
                 if len({row["points"][i]["quote"] for row in rows}) == 1:
                     same_q += 1
-    print(f"  {arm:15s}: triage_u={triage_u}/4 | rep={check_u}/{check_tot} ({100*check_u/check_tot:.1f}%) | exact_vec={ex_vec}/4 | exact_score={ex_sc}/4 | quote_stab={same_q}/{stable_pos} | retries={retries}")
+    print(f"  {arm:15s}: triage_u={triage_u}/4 | rep={check_u}/{check_tot} ({100*check_u/check_tot:.1f}%) | exact_vec={ex_vec}/4 | exact_score={ex_sc}/4 | quote_stab={same_q}/{stable_pos} | retries={retries}/{subs} ({100*retries/max(1,subs):.1f}%)")
     for pid in PAPERS:
         rows = [data[arm][r][pid] for r in (1, 2, 3)]
         print(f"    {pid}: {'/'.join(r['status'] for r in rows)} | scores={[r['raw_present_count'] for r in rows]} | bits={' / '.join(r['bits'] for r in rows)}")

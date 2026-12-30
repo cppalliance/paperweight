@@ -88,7 +88,7 @@ def main():
 
     print("=== 1. ARM SUMMARY (JOAQUIN 10 PAPERS: 19-431 KB, 3 RUNS EACH) ===")
     for arm in ARMS:
-        triage_u = check_u = check_tot = ex_vec = ex_sc = stable_pos = same_q = retries = 0
+        triage_u = check_u = check_tot = ex_vec = ex_sc = stable_pos = same_q = retries = subs = 0
         mean_totals = []
         run_rs, run_rhos = [], []
         per_crit_rep = {c: [0, 0] for c in CRITS}
@@ -100,6 +100,7 @@ def main():
         for pid in PAPERS:
             rows = [data[arm][r][pid] for r in (1, 2, 3)]
             retries += sum(row.get("total_retries", 0) for row in rows)
+            subs += sum(1 + len(row.get("points", [])) for row in rows)
             if len({(row["status"], row["track"]) for row in rows}) == 1:
                 triage_u += 1
             bs = [row["bits"] for row in rows]
@@ -121,7 +122,7 @@ def main():
                         same_q += 1
         mean_r = pearson(mean_totals, [human_totals[p] for p in PAPERS])
         mean_rho = spearman(mean_totals, [human_totals[p] for p in PAPERS])
-        print(f"\n  {arm:15s}: triage_u={triage_u}/10 | rep={check_u}/{check_tot} ({100*check_u/check_tot:.1f}%) | exact_vec={ex_vec}/10 | exact_score={ex_sc}/10 | quote_stab={same_q}/{stable_pos} | retries={retries}")
+        print(f"\n  {arm:15s}: triage_u={triage_u}/10 | rep={check_u}/{check_tot} ({100*check_u/check_tot:.1f}%) | exact_vec={ex_vec}/10 | exact_score={ex_sc}/10 | quote_stab={same_q}/{stable_pos} | retries={retries}/{subs} ({100*retries/max(1,subs):.1f}%)")
         print(f"    vs human mean (0-14): per-run r={run_rs}, rho={run_rhos} | mean r={mean_r:.3f}, rho={mean_rho:.3f}")
         for pid in PAPERS:
             rows = [data[arm][r][pid] for r in (1, 2, 3)]

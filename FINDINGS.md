@@ -14,9 +14,9 @@ Across **20 WG21 papers spanning 7.8 KB to 304.8 KB** (Experiments 008 and 011, 
 - `70 - 99 KB` (Exp 008, 6 docs): `direct` **96.7%** vs `rag` 93.3% per-check repeatability.
 - `176 - 305 KB` (Exp 011, 4 docs): `direct` **97.5%** (3/4 exact scores) vs `rag` **87.5%** (**0/4 exact scores**).
 
-On the 176-305 KB cohort, the PI's **`hybrid_dossier`** idea (full paper **plus** a compact, zero-model-call pre-retrieved RAG lead dossier) closely matched `direct` (`38/40 = 95.0%` vs `39/40 = 97.5%`), achieved **4/4 triage unanimity**, **4/4 exact integer scores**, fewer retries (5 vs 7), and surfaced a real passage in 305 KB P3045R0 (*"more than 90% of all the stars on GitHub"*) that both `direct` and `rag` missed 3/3 times.
+On the 176-305 KB cohort, the PI's **`hybrid_dossier`** idea (full paper **plus** a compact, zero-model-call pre-retrieved RAG lead dossier) closely matched `direct` (`38/40 = 95.0%` vs `39/40 = 97.5%`), achieved **4/4 triage unanimity**, **4/4 exact integer scores**, fewer stop-tool validation retries (5/132 vs 7/132), and surfaced a real passage in 305 KB P3045R0 (*"more than 90% of all the stars on GitHub"*) that both `direct` and `rag` missed 3/3 times.
 
-In **Experiment 013** (Joaquín's 10 legacy ground-truth papers, 19 KB to **431 KB** P3045R9, 60 runs), `direct` and `hybrid_dossier` again finished very close: `direct` edged ahead on repeatability (**95/100** vs 94/100), exact 10-bit identity (**7/10** vs 6/10), and rank correlation with the three human reviewers (**Spearman rho = 0.768** vs 0.689), while `hybrid_dossier` edged ahead on quote stability (**25/65** vs 21/63) and retries (**11** vs 12) and surfaced two real P0260R20 passages (`why_standard` and `field_experience` citing `[Hughes97]`) that `direct` missed 3/3 times.
+In **Experiment 013** (Joaquín's 10 legacy ground-truth papers, 19 KB to **431 KB** P3045R9, 60 runs), `direct` and `hybrid_dossier` again finished very close: `direct` edged ahead on repeatability (**95/100** vs 94/100), exact 10-bit identity (**7/10** vs 6/10), and rank correlation with the three human reviewers (**Spearman rho = 0.768** vs 0.689), while `hybrid_dossier` edged ahead on quote stability (**25/65** vs 21/63) and stop-tool retries (**11/330** vs 12/330) and surfaced two real P0260R20 passages (`why_standard` and `field_experience` citing `[Hughes97]`) that `direct` missed 3/3 times.
 
 Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008, and **10/10 (100%)** repeatability on Joaquín's 10 papers (alongside `scope_restraint` at 10/10).
 
@@ -35,6 +35,7 @@ Pre-registered in [LOG.md](LOG.md) Entry 008 (`834415e`); raw results archived i
 | Per-check 3-run unanimity | **133/140 (95.0%)** | 130/140 (92.9%) |
 | Exact 10-bit / score identity | **8/14 (57.1%)** | 6/14 (42.9%) |
 | Exact quote stability (3/3 pos) | **29/85 (34.1%)** | 25/83 (30.1%) |
+| Stop-tool retries / accepted | 29/468 (6.2%) | **11/468 (2.4%)** |
 | Agreement vs reference (FP / FN) | **389/420 (92.6%)** (18 / 13) | 380/420 (90.5%) (22 / 18) |
 | Small `<= 65 KB` (8 docs): rep / ref | **75/80 (93.8%) / 221/240 (92.1%)** | 74/80 (92.5%) / 218/240 (90.8%) |
 | Large `> 65 KB` (6 docs): rep / ref | **58/60 (96.7%) / 168/180 (93.3%)** | 56/60 (93.3%) / 162/180 (90.0%) |
@@ -74,11 +75,13 @@ Pre-registered in [LOG.md](LOG.md) Entry 011 (`38a3d10`); raw results archived i
 - **Cohort:** Four massive standalone R0 proposals (2 library, 2 toolchain): P2300R0 (175.9 KB), P2392R0 (180.0 KB), P0709R0 (185.7 KB), and P3045R0 (304.8 KB), hashes in [extreme-v2-hashes.json](extreme-v2-hashes.json).
 - **Arms:** [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) with criteria byte-matched to [paperweight.md](paperweight.md), untouched provider `temperature`, 3 single-pass runs per arm (36 doc runs total).
 
-| Arm | Triage unanimity | Per-check repeatability | Exact 10-bit identity | Exact score identity | Quote stability (3/3 pos) | Retries |
+| Arm | Triage unanimity | Per-check repeatability | Exact 10-bit identity | Exact score identity | Quote stability (3/3 pos) | Retries / accepted |
 | --- | --- | --- | --- | --- | --- | --- |
-| `direct` | 3/4 | **39/40 (97.5%)** | **3/4 (75%)** | 3/4 (75%) | 8/31 (25.8%) | 7 |
-| `hybrid_dossier` | **4/4** | 38/40 (95.0%) | **3/4 (75%)** | **4/4 (100%)** | 8/31 (25.8%) | **5** |
-| `rag` alone | **4/4** | 35/40 (87.5%) | 0/4 (0%) | 0/4 (0%) | **9/27 (33.3%)** | **5** |
+| `direct` | 3/4 | **39/40 (97.5%)** | **3/4 (75%)** | 3/4 (75%) | 8/31 (25.8%) | 7/132 (5.3%) |
+| `hybrid_dossier` | **4/4** | 38/40 (95.0%) | **3/4 (75%)** | **4/4 (100%)** | 8/31 (25.8%) | **5/132 (3.8%)** |
+| `rag` alone | **4/4** | 35/40 (87.5%) | 0/4 (0%) | 0/4 (0%) | **9/27 (33.3%)** | **5/132 (3.8%)** |
+
+*Note on retries:* counts how many times Lua `adhoc` stop-tool validation (`submit_triage` / `submit_point`) rejected a submission for mechanical quote or status/track errors and sent it back for another turn, divided by accepted submissions (`1` triage + `len(points)` per doc run). Not network errors or voting.
 
 ### Key observations from Experiment 011
 
@@ -101,15 +104,15 @@ Pre-registered in [LOG.md](LOG.md) Entry 013 (`cc24a26`); raw results archived i
 | Per-check 3-run unanimity | **95/100 (95.0%)** | 94/100 (94.0%) |
 | Exact 10-bit / score identity | **7/10 (70%)** | 6/10 (60%) |
 | Exact quote stability (3/3 pos) | 21/63 (33.3%) | **25/65 (38.5%)** |
-| Retries | 12 | **11** |
+| Retries / accepted | 12/330 (3.6%) | **11/330 (3.3%)** |
 | Mean V2 total vs human mean (0-14): Pearson `r` / Spearman `rho` | **0.692 / 0.768** | 0.668 / 0.689 |
 | `why_standard` vs human `vehicle` (`r`) | **0.460** | 0.432 |
 | `artifact+field` vs human `implementation` (`r`) | **0.515** | 0.458 |
 
 ### Pooled across Experiments 011 and 013 (14 papers, 19 to 431 KB, 84 runs)
 
-- **`direct`:** per-check repeatability **134/140 (95.7%)**, exact 10-bit **10/14 (71.4%)**, exact score **10/14 (71.4%)**, quote stability 29/94 (30.9%), retries 19.
-- **`hybrid_dossier`:** per-check repeatability 132/140 (94.3%), exact 10-bit 9/14 (64.3%), exact score **10/14 (71.4%)**, quote stability **33/96 (34.4%)**, retries **16**.
+- **`direct`:** per-check repeatability **134/140 (95.7%)**, exact 10-bit **10/14 (71.4%)**, exact score **10/14 (71.4%)**, quote stability 29/94 (30.9%), retries 19/462 (4.1%).
+- **`hybrid_dossier`:** per-check repeatability 132/140 (94.3%), exact 10-bit 9/14 (64.3%), exact score **10/14 (71.4%)**, quote stability **33/96 (34.4%)**, retries **16/462 (3.5%)**.
 
 ### Key observations from Experiment 013
 

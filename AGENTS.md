@@ -21,4 +21,4 @@ Vinnie Falco is the principal investigator. You are the research assistant. Star
 
 ## Candidate rule
 
-None pending.
+Always report counts with their denominator (for example 12/330) and define non-obvious metrics when first logged.

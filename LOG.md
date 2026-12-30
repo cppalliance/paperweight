@@ -188,3 +188,17 @@ Renamed `paperweight-ground-data.md` to [2026-12-30-paperweight-ground-data.md](
 - **Dominant residual noise:** `future_evolution` (`8/10` `direct`, `7/10` `hybrid_dossier`). Five checks hit `10/10` in both arms (`problem`, `quantitative_reach`, `alternatives`, `scope_restraint`, `benchmarks`).
 - **Human-rubric contrast:** `P2728R14` scored `4.00/14` from humans vs `7/10` (`6/6` runs) on V2 because V2 counts explicit quote-backed attempts rather than persuasiveness. `P3100R8` scored `0` on `quantitative_reach` because its `"81 instances"` counts UB wording inside the standard rather than affected projects/users.
 - Updated [FINDINGS.md](FINDINGS.md). Left [paperweight.md](paperweight.md) unchanged pending PI choice.
+
+## 2026-12-30 | 015 | Define retries and record denominators for Experiments 008, 011, and 013
+
+**Definition.** `retries` counts how many times the Lua `adhoc` stop-tool handlers (`submit_triage` and `submit_point` in [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) and [experiments/v2-ablation.md](experiments/v2-ablation.md)) rejected a model submission and returned an error message to `models.loop()` for another turn. It checks mechanical validity only: (1) non-empty `quote` when `present` is `false`, (2) `quote` word count outside 4 to 85 words when `present` is `true`, (3) `quote` missing as a contiguous normalized substring of the cleaned paper, or (4) mismatched `status` and `track` in `submit_triage`. It does NOT count network errors or multi-sample voting.
+
+The denominator is the number of accepted stop-tool submissions (`1` triage call plus `len(points)` criterion calls per document run; `not_proposal` docs have `1` accepted submission). Because one submission can fail validation more than once, `retries / accepted` is rejected attempts per accepted submission.
+
+**Exact counts with denominators across V2 experiments:**
+- **Experiment 008 (`48` doc runs per mode; `6` `not_proposal` + `42` scored/checklist):** `direct` `29/468` (`6.2%`), `rag` `11/468` (`2.4%`).
+- **Experiment 011 (`12` doc runs per arm; `12` x `11`):** `direct` `7/132` (`5.3%`), `hybrid_dossier` `5/132` (`3.8%`), `rag` `5/132` (`3.8%`).
+- **Experiment 013 (`30` doc runs per arm; `30` x `11`):** `direct` `12/330` (`3.6%`), `hybrid_dossier` `11/330` (`3.3%`).
+- **Pooled Experiments 011 + 013 (`42` doc runs per arm):** `direct` `19/462` (`4.1%`), `hybrid_dossier` `16/462` (`3.5%`).
+
+Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDINGS.md), and [STATE.md](STATE.md) to print and display denominators alongside retry counts.
