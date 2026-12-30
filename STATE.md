@@ -11,5 +11,5 @@ V1 is archived untouched in [2026-12-30-v1/](2026-12-30-v1/README.md) (git tag `
 
 ## Remaining gate (no model runs yet)
 
-1. Select and freeze a fresh stratified V2 holdout manifest (`holdout-v2.csv`) with `<= 65 KB` and `> 65 KB` papers in both `library` and `toolchain` tracks, plus `early_design` and `not_proposal` controls, excluding all 51 V1 IDs.
-2. Record pre-run human passage labels on original holdout papers before any V2 model run.
+1. PI sign-off on the draft 16-document stratified holdout manifest in [holdout-v2.csv](holdout-v2.csv) (`Entry 005`: metadata and byte counts only, zero V1 overlap, zero downloaded text, 6 papers over 65,000 bytes split evenly across `library` and `toolchain`).
+2. After sign-off: download the 16 Markdown files, record pre-run human passage labels before viewing model output, then run one-variable-at-a-time ablations (direct vs `rag`) and V2 evaluation.

@@ -61,3 +61,10 @@
 - Reference scope: **in-paper `References` only** when cited from the body as the implementation or prototype; external linked papers and companion drafts are not fetched.
 
 `AGENTS.md`, `PRINCIPLES.md`, and `RUBRIC.md` are now locked. Next gate: select a fresh stratified V2 holdout manifest blindly from metadata and byte sizes (ensuring `> 65 KB` papers appear in both `library` and `toolchain` tracks) for PI sign-off and pre-run human labeling.
+
+## 2026-12-30 | 005 | Draft stratified V2 holdout manifest (metadata only)
+
+**Method.** Selected 16 markdown-available documents in [holdout-v2.csv](holdout-v2.csv) using `user-wg21-papers` MCP `list_mailing_papers` and `get_paper_download_url` byte-size metadata only. No paper URL was fetched and no paper text was read. Excluded all 51 V1 IDs and their base P-numbers, PI-authored papers, and omnibus/`Mandating`/Annex sweeps.
+
+- **Stratification:** 3 `library` `<= 65 KB` (`P0317R0`, `P1402R0`, `P3139R0`), 3 `library` `> 65 KB` (`P1031R0`, `P1935R0`, `P3153R0`), 3 `toolchain` `<= 65 KB` (`P2071R0`, `P2881R0`, `P2719R0`), 3 `toolchain` `> 65 KB` (`P0707R0`, `P3294R0`, `P3715R0`), 2 `early_design` (`P0773R0`, `P2687R0`), and 2 `not_proposal` (`N4781`, `N5010`).
+- **Pending gate:** PI sign-off on [holdout-v2.csv](holdout-v2.csv) before downloading text, recording pre-run human labels, or running any V2 model evaluation.

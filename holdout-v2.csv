@@ -1,0 +1,17 @@
+mailing,paper,expected_triage,size_bytes,size_bucket,title
+2016-06,P0317R0,library,19928,small,Directory Entry Caching for Filesystem
+2019-01,P1402R0,library,19657,small,std::cstring_view - a C compatible std::string_view adapter
+2024-05,P3139R0,library,13788,small,Pointer cast for unique_ptr
+2018-05,P1031R0,library,96496,large,Low level file i/o library
+2019-10,P1935R0,library,87309,large,A C++ Approach to Physical Units
+2024-02,P3153R0,library,77525,large,An allocator-aware variant type
+2020-01,P2071R0,toolchain,45072,small,Named universal character escapes
+2023-05,P2881R0,toolchain,28509,small,Generator-based for loop
+2024-05,P2719R0,toolchain,19098,small,Type-aware allocation and deallocation functions
+2017-06,P0707R0,toolchain,99183,large,Metaclasses
+2024-05,P3294R0,toolchain,69507,large,Code Injection with Token Sequences
+2025-05,P3715R0,toolchain,91948,large,Tightening floating-point semantics for C++
+2017-10,P0773R0,early_design,58335,small,Towards meaningful fancy pointers
+2022-10,P2687R0,early_design,53397,small,Design Alternatives for Type-and-Resource Safe C++
+2018-10,N4781,not_proposal,28335,small,WG21 2018-06 Rapperswil Minutes
+2025-05,N5010,not_proposal,7832,small,"WG21 agenda: 16-21 June 2025, Sofia Bulgaria"
