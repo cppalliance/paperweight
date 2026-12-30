@@ -12,7 +12,11 @@ These are our expectations for a first proposal. They guide what we investigate.
 
 **How widely are the benefits distributed?** Identify who benefits directly and indirectly. Describe how much they gain and what evidence shows the reach of that benefit across independent users, organizations and application domains. Explain whether the benefit grows as adoption increases. For example, few programmers write allocators, but improvements to an allocator can benefit everyone who uses a container built on it.
 
-**What informed the design?** Describe the alternatives considered, what the author learned from trying or studying them, and what the proposed choice costs users or implementers. Identify assumptions that still need testing. At first submission, an account of an unsuccessful attempt can be as informative as a demonstration that works.
+### Why this remedy, and why this much?
+
+Identify the alternatives considered, including doing nothing and adopting a narrower remedy. Describe how each was evaluated, against which requirements, and what the evaluation revealed. At first submission, an unsuccessful attempt can be as informative as a working demonstration.
+
+Connect those requirements to the motivating use cases. What would a smaller remedy fail to accomplish? Show which part of the proposal meets that need, what can stay in the ecosystem and what can wait. Identify assumptions that still need testing.
 
 ### What does adopting this foreclose in the future?
 

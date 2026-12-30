@@ -94,3 +94,13 @@ Reviewed the stated purpose of all 38 candidates. P3038R0 explicitly stops short
 - P2465R0 (160-164) asks implementers to preserve future module decomposition. It names a risk but leaves the mechanism to implementers. P2662R0 (112-124) lists possible extensions. Neither passage alone explains how compatibility would be maintained.
 
 **Next test.** Separate naming a future choice from explaining how a present decision affects it. Test the boundary with a minimal edit before choosing a point. These are passage observations, not paper scores.
+
+## 2026-12-30 | 012 | Alternatives and scope
+
+P1112R0 line 36 compares a single attribute with a family of layout strategies. It says a smaller object can perform worse. That is an evaluation against a stated goal. It does not by itself explain why every strategy belongs. The common principles now distinguish naming alternatives, evaluating them and explaining why less would fall short.
+
+## 2026-12-30 | 013 | Blind passage pilot protocol
+
+**Prediction.** Two fresh readers given the same nine passages in hash order will each match all 13 binary labels frozen in `46c2457`. Any mismatch fails this pilot. Run `python prepare.py` first. Keep the key out of the reader context. Send the following instruction to each fresh reader. This checks clarity with shared batch context, not independent production repeatability.
+
+> Read only the nine Markdown files in wg21/paperweight/.papers/pilot in filename order. For standardization return one bit: does the passage state a consequence of standard versus custom provision? For evolution return two bits: does it state an effect on compatibility of a future change, and does it give a reason for that effect? Either direction counts. Credit weak assertions, never infer missing claims. Return filename stem and bits only.
