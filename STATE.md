@@ -12,7 +12,7 @@ The investigator expects a sortable mailing and public checklist to encourage di
 
 ## Next experiment
 
-1. [Entry 004](LOG.md) separates observed user behavior, implementation experience and measured comparisons. Check whether these distinctions hold in language proposals next. Preserve adverse results and comparison baselines. Reserve fresh papers outside this screened set for independent validation.
+1. [Entries 004 to 006](LOG.md) show observations, implementation experience and measurements in both tracks. All 12 known passages survived screening. Preserve adverse results, comparison baselines and which version was tried. Reserve fresh papers outside this screened set for independent validation.
 2. Start with one question: Does the author explain what standardization adds over leaving the facility in the ecosystem? Agree with the investigator on examples, expected labels, trial count and acceptance threshold before running.
 3. Pair a human-checked original with separate edits: add a weak but explicit answer, add only a heading, add unrelated prose, then paraphrase the answer. Keep each edit traceable to its source. Attribute synthetic text to the experiment.
 4. Repeat identical inputs. Compare each point and supporting quote across runs. Check whether intended edits flip the point and controls preserve it. Stable totals can hide swapped points. If results disagree, inspect the passages before revising the question. Keep validation papers untouched until the rubric is frozen.

@@ -44,3 +44,11 @@
 - P3628R0 (515-519) puts experience in other languages, a GCC implementation of an earlier paper and ongoing LLVM work under one heading. Counting the heading as a completed implementation of this revision would misrepresent the passage.
 
 **Decision.** Keep the three distinctions for both tracks. Record which design each claim concerns and the reported status. Next check whether screening preserved these examples before relying on extracts.
+
+## 2026-12-30 | 006 | Passage retention
+
+**Hypothesis and threshold.** All 12 source spans cited in entries 004 and 005 should survive screening in full. One missing line fails the check.
+
+**Test.** Run `python extract.py` then `python check_examples.py`. The first command verified 38 source hashes and range bounds. The second found every line of all 12 spans in the selections. The exact spans are in [the check](check_examples.py).
+
+**Limit.** This checks known examples across seven papers. Some were discovered through the extracts themselves. Use this as a regression check, not an estimate of recall.
