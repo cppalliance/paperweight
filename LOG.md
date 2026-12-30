@@ -34,3 +34,13 @@
 - P3411R0, 465-469 and 523-525: The authors report `any_view` iteration 40% to 70% slower in one comparison and 50% to 80% faster against copying into a vector. The baseline changed. Both results matter to interpreting the argument.
 
 **Decision.** Preserve what the authors say they observed, what they tried, and what they compared as separate annotations. A measurement can favor either side. Keep its baseline alongside the result. Test these distinctions on other papers before assigning points. The sample establishes that all three selected 2015 papers offer leads, not that 2015 was unusually strong.
+
+## 2026-12-30 | 005 | Language proposals
+
+**Exploration.** Looked for examples of all three distinctions from entry 004 in language papers. These source lines are leads for testing, not a prevalence estimate.
+
+- P1144R0 identifies a constraint in Folly (62), links prototype Clang and libc++ changes (897-902), and reports a 3x speedup on a particular resize operation with a warning about dependence on the chosen type (42, 905). One language paper illustrates all three.
+- P2662R0 (149) distinguishes syntax borrowed from Circle from a Clang fork used to develop the wording. An experiment can inform specification without production adoption.
+- P3628R0 (515-519) puts experience in other languages, a GCC implementation of an earlier paper and ongoing LLVM work under one heading. Counting the heading as a completed implementation of this revision would misrepresent the passage.
+
+**Decision.** Keep the three distinctions for both tracks. Record which design each claim concerns and the reported status. Next check whether screening preserved these examples before relying on extracts.
