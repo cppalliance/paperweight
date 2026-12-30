@@ -1,0 +1,18 @@
+{
+  "P0709R0": {
+    "bytes": 185695,
+    "sha256": "2b45929262925c77f38c67d21aed1e9a33e31de10ea7cceefcc860a03dca6e77"
+  },
+  "P2300R0": {
+    "bytes": 175857,
+    "sha256": "e0bb8231c10b8fa906009590dadc89ba01f16ae599ce6dbca67fcfbd85429c8b"
+  },
+  "P2392R0": {
+    "bytes": 180016,
+    "sha256": "43ef0007a9411e28a421f8f0afff9f3d1ddd34ce495f97fe95aee9aef6994c62"
+  },
+  "P3045R0": {
+    "bytes": 304822,
+    "sha256": "797cbebf27d94f00a0d2a8fa58db85d5beeb6b99ca3edf55d6a10650c42af132"
+  }
+}

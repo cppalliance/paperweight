@@ -134,3 +134,20 @@ Renamed `paperweight-ground-data.md` to [2026-12-30-paperweight-ground-data.md](
 3. **Whole-paper stability rose sharply over V1 holdout:** exact score/vector identity climbed from `3/9` (`33.3%`) in V1 to **`8/14` (`57.1%`)** in V2 `direct`, and per-check repeatability climbed from `84/90` (`93.3%`) to **`133/140` (`95.0%`)** even with 6 large papers included.
 4. **Scope limit:** Holdout max size was `99.2 KB`. Whether `rag` helps above `~120-175 KB` (e.g. `P2300R0`, `P2392R0`) remains untested in V2; keep `rag` as a fallback only at a higher threshold (or test `150 KB+` papers next).
 5. **No post-hoc tuning performed on `paperweight.md`**, keeping the holdout clean.
+
+## 2026-12-30 | 011 | Pre-registration: extreme-length (175-305 KB) 3-arm ablation
+
+**Why.** Experiment 008 proved `direct` beats `rag` across `0-99.2 KB`, but left `150+ KB` untested. The PI also proposed using `rag` ahead of time to build a compact non-exhaustive evidence dossier injected alongside the full paper (zero extra model calls).
+
+**Cohort ([extreme-v2-hashes.json](extreme-v2-hashes.json), 4 papers, 2 library + 2 toolchain):**
+- `P2300R0` (`175,857` bytes, `std::execution`)
+- `P2392R0` (`180,016` bytes, pattern matching `is`/`as`)
+- `P0709R0` (`185,695` bytes, deterministic exceptions)
+- `P3045R0` (`304,822` bytes, quantities and units library)
+
+**Three arms ([experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md), criteria byte-matched to [paperweight.md](paperweight.md), untouched provider `temperature`, single pass per check):**
+- `direct`: full paper alone.
+- `rag`: hybrid RAG + outline + opening `12 KB` + up to 3 `search_paper`/`read_lines` calls (no full paper).
+- `hybrid_dossier`: full paper **plus** pre-computed `rag.query(..., top_k = 5)` lead dossier compiled in Lua ahead of grading, labeled as non-exhaustive pointers.
+
+**Measured across 3 independent single-pass runs per arm (`36` doc runs total):** triage unanimity, per-check 3-run unanimity (`40` paper-check pairs per arm), exact 10-bit / score identity (`4` papers per arm), quote stability on 3/3 positives, retry counts, and cross-arm agreement/diffs (inspecting every passage where arms disagree to check whether `hybrid_dossier` catches real evidence `direct` missed without inducing false positives).
