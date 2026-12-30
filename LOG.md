@@ -399,3 +399,13 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 - `alternatives` cross-model agreement stays >= 9/10 (`90%`) on these 10 fresh papers (vs `6/10` on `holdout-v3` before Exp 028).
 - Overall cross-model agreement stays >= 93%.
 - Astra keeps >= 96% repeatability, >= 70% quote stability, and <= 1% retries.
+
+## 2026-12-30 | 032 | Experiment 031 results (`holdout-v4.csv`): Astra 89/90 rep; Helium `low` catches 3 `field_experience` misses
+
+**Raw outputs archived in `experiments/results/031_holdout_v4/` ([analyze_031.py](analyze_031.py), 60 completed doc runs; 1 Astra journal recorded a caller model-slug typo `gpt-6.md` HTTP 404 and was re-run cleanly as `astra_r3_P3433R0_b.sqlite`).**
+
+- `openai-responses/gpt-6.3-astra`: 9/10 triage (`P2645R0` split `not_proposal`/`early_design`), **89/90 (98.9%)** rep, **8/9** exact vec/score, 29/39 (74.4%) quote stab, **0/320 (0.0%)** retries, 118/270 (43.7%) pos, **3,079** reasoning tokens (103/doc), 81.6s median.
+- `gemini/gemini-helium` (`low`): 9/10 triage (same `P2645R0` split), 85/90 (94.4%) rep, 5/9 exact vec / 6/9 exact score, **28/36 (77.8%)** quote stab, **0/310 (0.0%)** retries, 115/270 (42.6%) pos, 146,142 reasoning tokens (4,871/doc, 47x Astra), 74.3s median.
+- **Predictions:** Astra met all three targets (98.9% rep, 74.4% quote stab, 0.0% retries). Out-of-sample cross-model predictions missed: `alternatives` agreed **7/9 (77.8%)** (vs >= 9/10; diffs were Astra's borderline `P3425R0` hand-flattened `then()` and `P3433R0` `<del>` diff markup) and overall cross-model agreement was **79/90 (87.8%)** (vs >= 93%; 1/10 6/6 exact paper: `P3407R0`).
+- **Key discovery validating `dual_clerk`:** On short `2024-10` R0s, Helium `low` caught 3 real compiler-prototype `field_experience` lessons (`P2998R0`, `P3367R0`, `P3421R0`) and 2 `scope_restraint` items (`P2998R0`, `P3324R0`) that Astra missed 3/3; Astra caught 3 real `adoption_cost`/`future_evolution` disclosures (`P3349R0`, `P3413R0`, `P3421R0`) that Helium `low` missed 3/3. No rubric edits made.
+- **Production wiring note:** `wg21-website` pins `vendor/paperflow/crates/paperweight` (Rust CLI) rather than reading this repo's `paperweight.md` directly. Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).

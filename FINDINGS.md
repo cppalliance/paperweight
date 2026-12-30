@@ -344,6 +344,25 @@ Pre-registered in [LOG.md](LOG.md) Entry 028; raw results archived in `experimen
 
 - **Result:** Cross-model agreement on these 6 papers jumped from **2/6 (33.3%) to 6/6 (100.0%)** with **36/36 (100.0%)** per-run unanimity across both models. Overfitting caveat: these 5 target papers informed the wording edit, so confirm out-of-sample on a fresh cohort before relying on the gain. The tightened `alternatives` wording is staged in [experiments/028-alternatives.md](experiments/028-alternatives.md) pending PI sign-off to fold into [paperweight.md](paperweight.md) and [RUBRIC.md](RUBRIC.md).
 
+## Experiment 031 - Fresh out-of-sample check (`holdout-v4.csv`, `2024-10`, synced wording)
+
+Pre-registered in [LOG.md](LOG.md) Entry 031 (`2e238ee`); raw results archived in `experiments/results/031_holdout_v4/` ([analyze_031.py](analyze_031.py)).
+
+- **Cohort:** 10 fresh `2024-10` R0 papers (5,518 to 46,224 bytes, zero overlap with all prior sets, zero PI-authored papers), 3 single-pass `direct` runs per model (60 completed doc runs; 1 Astra journal recorded HTTP 404 from a caller model-slug typo `gpt-6.md` and was cleanly run as `astra_r3_P3433R0_b.sqlite`).
+
+| Model | Triage u | Rep | Exact vec / score | Quote stab | Retries / acc | Pos rate | Reasoning tokens | Wall med / max |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Astra (default)** | **9/10** | **89/90 (98.9%)** | **8/9 / 8/9** | 29/39 (74.4%) | **0/320 (0.0%)** | 118/270 (43.7%) | **3,079** (103/doc) | 81.6s / 108.0s |
+| Helium `low` | **9/10** | 85/90 (94.4%) | 5/9 / 6/9 | **28/36 (77.8%)** | **0/310 (0.0%)** | 115/270 (42.6%) | 146,142 (4,871/doc) | **74.3s / 110.4s** |
+
+*(Triage denominator `9/10`: `P2645R0` "path_view: a design that took a wrong turn" split between `not_proposal` and `early_design` on both models.)*
+
+- **Pre-registered predictions:** Astra met all three targets (98.9% rep >= 96%, 74.4% quote stab >= 70%, 0.0% retries <= 1%). Out-of-sample cross-model predictions missed: `alternatives` agreed **7/9 (77.8%)** (vs >= 9/10) and overall agreement was **79/90 (87.8%)** (vs >= 93%), with 1/10 exact 6/6 paper (`P3407R0`).
+- **Genuine complementary catches found verbatim (validating `dual_clerk` mode):**
+  - Helium `low` caught **3 real compiler-prototype `field_experience` lessons** Astra missed 3/3 (`P2998R0` Clang deduction-guide check, `P3367R0` `createLocal` stack rewrite, `P3421R0` Clang `consteval` destructor diagnostic) plus `P2998R0`/`P3324R0` `scope_restraint`.
+  - Astra caught **3 real `adoption_cost` / `future_evolution` disclosures** Helium `low` missed 3/3 (`P3349R0` iterator side effects, `P3413R0` `P2988R7` `value_or` evolution, `P3421R0` runtime `constexpr std::vector` destructor execution), while slipping 1 bare goal quote on `P3367R0` `problem` and 2 weak `alternatives` quotes (`P3425R0` hand-flattened `then()`, `P3433R0` HTML `<del>` markup).
+- **Implication:** On mature/larger proposals Astra alone hit 99.3% repeatability and 26/28 exact scores; on short `2024-10` R0s, Astra stayed far more repeatable (89/90 vs 85/90) at 47x fewer reasoning tokens, while **`dual_clerk: true` (`[~]` contested flags)** is worth turning on when you specifically want to catch `toolchain` prototype lessons Astra skipped.
+
 ## Next decision
 
 Choose between: (1) testing the **Helium+RAG quote-verifier hypothesis** (DeepSeek proposes `true` quotes, Helium+RAG verifies only those positive hits to test whether pairing DS recall with Helium precision resolves the 7 diffs without V1 Entry 028's one-sided FP shift), (2) confirming the Experiment 018 wording on a **fresh untouched holdout** across both models (plus deciding whether a prior revision of the same paper counts for `alternatives`), or (3) syncing [paperweight.md](paperweight.md) and choosing the shipping architecture.
