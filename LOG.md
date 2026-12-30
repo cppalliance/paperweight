@@ -214,3 +214,13 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 **Predictions / diagnostics:**
 - If `gemini/gemini-helium` hits `10/10` on `future_evolution` and `>= 98/100` overall repeatability, DeepSeek is the bottleneck.
 - If `gemini/gemini-helium` flips on the same papers/criteria (`future_evolution`, `P3045R9` triage, `P3091R6`), rubric ambiguity is the bottleneck and a bigger model alone will not fix it.
+
+## 2026-12-30 | 017 | Experiment 016 results: 95/100 cross-model agreement; Helium cuts retries to 0/330
+
+**Raw outputs archived in `experiments/results/016/` ([analyze_016.py](analyze_016.py), `30` doc runs, `330` accepted stop-tool submissions, journal verified `model = gemini/gemini-helium`).**
+
+- `runpod/deepseek-v4-flash` (Exp 013 `direct`): triage unanimity `9/10`, per-check repeatability `95/100` (`95.0%`), exact 10-bit/score `7/10`, quote stability `21/63` (`33.3%`), retries `12/330` (`3.6%`), vs human mean `r = 0.692` / `rho = 0.768`.
+- `gemini/gemini-helium` (Exp 016 `direct`): triage unanimity **`10/10`**, per-check repeatability **`97/100` (`97.0%`)**, exact 10-bit/score `7/10`, quote stability **`29/60` (`48.3%`)**, retries **`0/330` (`0.0%`)**, vs human mean `r = 0.573` / `rho = 0.567`.
+- **Cross-model majority-vote agreement:** **`95/100` (`95.0%`)**; four papers (`P2728R14`, `P0260R20`, `P1040R11`, `P2719R7`) produced identical 10-bit vectors on `6/6` runs across both unrelated model families.
+- **Disagreements (`5/100`):** 3 were `future_evolution` (`P3045R9` DeepSeek right on `'L'` reservation; `P3091R6` and `P3100R8` Helium right rejecting current `optional` and pending design options), 1 was `P2826R4` `scope_restraint` (DeepSeek right on explicit recursion exclusion), and 1 was `P3100R8` `checkable_artifact` (P3850 prototype reference). Both models flagged `P3045R9` as `early_design` (`2/3` DeepSeek, `3/3` Helium).
+- **Conclusion:** A frontier thinking model improves formatting hygiene (`0/330` retries), quote stability (`29/60` vs `21/63`), and triage unanimity (`10/10`), yet does not eliminate single-check whole-paper flips (`7/10` vs `7/10`) and is stricter on borderline disclosures. `future_evolution` drove `3/5` cross-model disagreements. Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).

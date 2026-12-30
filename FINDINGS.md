@@ -18,6 +18,8 @@ On the 176-305 KB cohort, the PI's **`hybrid_dossier`** idea (full paper **plus*
 
 In **Experiment 013** (Joaquín's 10 legacy ground-truth papers, 19 KB to **431 KB** P3045R9, 60 runs), `direct` and `hybrid_dossier` again finished very close: `direct` edged ahead on repeatability (**95/100** vs 94/100), exact 10-bit identity (**7/10** vs 6/10), and rank correlation with the three human reviewers (**Spearman rho = 0.768** vs 0.689), while `hybrid_dossier` edged ahead on quote stability (**25/65** vs 21/63) and stop-tool retries (**11/330** vs 12/330) and surfaced two real P0260R20 passages (`why_standard` and `field_experience` citing `[Hughes97]`) that `direct` missed 3/3 times.
 
+In **Experiment 016** (`gemini/gemini-helium` vs `runpod/deepseek-v4-flash`, both `direct` on Joaquín's 10 papers, 30 runs each), the two completely different model families agreed on **95/100 (95.0%)** majority-vote decisions, with four papers (`P2728R14`, `P0260R20`, `P1040R11`, `P2719R7`) producing the exact same 10-bit vector **6/6 times across both models**. Gemini Helium cut stop-tool retries to **0/330 (0.0%)**, hit **10/10** triage unanimity, **97/100 (97.0%)** repeatability (including **10/10** on `future_evolution`), and **29/60 (48.3%)** quote stability - yet kept the same **7/10** exact whole-paper score identity and showed lower correlation against legacy human means (**r = 0.573, rho = 0.567** vs DeepSeek's **0.692 / 0.768**) because it applied `future_evolution`, `scope_restraint`, and `checkable_artifact` more strictly.
+
 Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008, and **10/10 (100%)** repeatability on Joaquín's 10 papers (alongside `scope_restraint` at 10/10).
 
 ## Experiment 008 - Direct vs RAG single-variable ablation (0 to 99.2 KB)
@@ -120,12 +122,39 @@ Pre-registered in [LOG.md](LOG.md) Entry 013 (`cc24a26`); raw results archived i
 - **The dominant remaining instability is `future_evolution`:** `8/10` in `direct`, `7/10` in `hybrid_dossier` (while `problem`, `quantitative_reach`, `alternatives`, `scope_restraint`, and `benchmarks` all hit `10/10` in both arms).
 - **Expected rubric divergence vs legacy human grades:** P2728R14 received the lowest human mean (4.00/14) but scored 7/10 on all 6 V2 runs because V2 credits any explicit, quote-backed attempt regardless of persuasiveness. And `quantitative_reach` returned 0/10 on all 10 papers (including P3100R8, whose "81 instances" counts UB wording inside the standard itself rather than affected projects or users).
 
+## Experiment 016 - Frontier model comparison: Gemini Helium vs DeepSeek V4 Flash
+
+Pre-registered in [LOG.md](LOG.md) Entry 016 (`a509417`); raw results archived in `experiments/results/016/` ([analyze_016.py](analyze_016.py)).
+
+- **Design:** Single-variable model swap using [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) unmodified (`context_mode = "direct"`, untouched provider defaults) on Joaquín's 10 legacy papers (19 to 431 KB, 3 single-pass runs, 30 doc runs, 330 accepted stop-tool submissions). Verified in Runvil journal that `gemini/gemini-helium` (`context`: 1,048,576, `thinking`: `always`, `default_effort`: `high`) served the calls.
+
+| Metric (`direct`, Joaquín 10) | `runpod/deepseek-v4-flash` (Exp 013) | `gemini/gemini-helium` (Exp 016) |
+| --- | --- | --- |
+| Triage unanimity | 9/10 | **10/10** |
+| Per-check 3-run unanimity | 95/100 (95.0%) | **97/100 (97.0%)** |
+| `future_evolution` repeatability | 8/10 | **10/10** (0/10 positive) |
+| Exact 10-bit / score identity | **7/10 (70%)** | **7/10 (70%)** |
+| Exact quote stability (3/3 pos) | 21/63 (33.3%) | **29/60 (48.3%)** |
+| Stop-tool retries / accepted | 12/330 (3.6%) | **0/330 (0.0%)** |
+| Mean V2 total vs human mean (0-14): `r` / `rho` | **0.692 / 0.768** | 0.573 / 0.567 |
+| Cross-model majority-vote agreement | **95/100 (95.0%)** | **95/100 (95.0%)** |
+
+### Key observations from Experiment 016
+
+- **Strong cross-model validity of the V2 rubric:** Two unrelated model families agreed on **95/100 (95.0%)** majority-vote decisions, and matched bit-for-bit on **6/6 runs** for P2728R14 (`1011111010`), P0260R20 (`1011100010`), P1040R11 (`1011101111`), and P2719R7 (`1011100101`).
+- **Gemini Helium crushed mechanical hygiene and `future_evolution` stability, not exact whole-paper score identity:** 0/330 stop-tool retries (vs 12/330), 29/60 quote stability (vs 21/63), and 10/10 triage unanimity, yet both models produced 7/10 exact full scorecards (Helium's 3 flips were `P3045R9` `quantitative_reach`, `P3091R6` `adoption_cost`, and `P2287R6` `alternatives`).
+- **The 5 cross-model disagreements (`MODEL-DIFF`) show asymmetric strictness rather than random noise:**
+  - DeepSeek caught two valid positives Helium rejected: P3045R9 `future_evolution` (*"`'L'` is reserved for possible future localization use..."*) and P2826R4 `scope_restraint` (*"Direct recursion is generally not supported, as eager AST substitution must terminate."*).
+  - Helium rightly rejected two weak DeepSeek positives on `future_evolution`: P3091R6 (current C++17 `std::optional` functionality) and P3100R8 (pending contract design options rather than future-revision compatibility).
+  - P3100R8 `checkable_artifact` split on a reference to the P3850 prototype (DeepSeek 2/3, Helium 0/3).
+- **Both models still flagged `P3045R9` as `early_design`** (DeepSeek 2/3, Helium 3/3) despite human reviewers treating it as a mature proposal.
+
 ## Next decision
 
-Pick whether to ship `paperweight.md` using pure `direct` (narrowly ahead on pooled repeatability, exact 10-bit identity, and human-mean correlation), ship `hybrid_dossier` (narrowly ahead on quote stability and retries, with occasional extra recall on subtle buried passages), or tighten `future_evolution` first on a new pilot before shipping.
+Choose whether to lock [paperweight.md](paperweight.md) to pure `direct` (with either `runpod/deepseek-v4-flash` or `gemini/gemini-helium`), tighten `future_evolution` wording first (the single criterion behind 3 of the 5 cross-model diffs), or inspect `P3045R9`'s `early_design` trigger first.
 
-## Reproducing Experiments 008, 011, and 013
+## Reproducing Experiments 008, 011, 013, and 016
 
 1. Restore `.papers/holdout-v2/` matching [holdout-v2-hashes.json](holdout-v2-hashes.json), `.papers/extreme-v2/` (plus `P2300R0`/`P2392R0` in `.papers/raw/`) matching [extreme-v2-hashes.json](extreme-v2-hashes.json), and `.papers/joaquin-10/` matching [joaquin-10-hashes.json](joaquin-10-hashes.json).
 2. Run `python -X utf8 build_v2_eval.py` to verify criteria parity and rebuild Experiment 008 shards.
-3. Run `python -X utf8 analyze_v2.py experiments/results/v2_direct experiments/results/v2_rag`, `python -X utf8 analyze_011.py`, and `python -X utf8 analyze_013.py` to recount all archived JSON outputs.
+3. Run `python -X utf8 analyze_v2.py experiments/results/v2_direct experiments/results/v2_rag`, `python -X utf8 analyze_011.py`, `python -X utf8 analyze_013.py`, and `python -X utf8 analyze_016.py` to recount all archived JSON outputs.
