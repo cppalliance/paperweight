@@ -1,6 +1,6 @@
 {
-  "status": "provisional_pending_pi_spotcheck",
-  "source": "Blind full-text reading by four separate reader subagents (parent model family, independent of Runvil runpod/deepseek-v4-flash) against locked RUBRIC.md.",
+  "status": "locked_by_pi_pre_run",
+  "source": "Drafted by four independent blind reader subagents (parent model family, separate from Runvil runpod/deepseek-v4-flash) against locked RUBRIC.md, then reviewed via summary/borderline digest and locked by PI before any DeepSeek V2 model run.",
   "papers": {
     "P1031R0": {
       "triage": "library",

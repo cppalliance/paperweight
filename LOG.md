@@ -79,3 +79,14 @@
 - **Borderline flags for PI spot-check:** 3 triage flags (`P0773R0`, `P1935R0`, `P2687R0`) and 47 check flags across 140 checks.
 - **Conversion artifact observed:** `P1031R0` contains PDF ligature control character `\u001c` inside `file` and `Specification`.
 - **Status:** Provisional pending PI spot-check. Zero DeepSeek V2 model calls have run.
+
+## 2026-12-30 | 007 | Lock reference labels, build V2 prompt and ablation harness
+
+**Reference labels locked.** PI confirmed `P1935R0` and `P3715R0` as `early_design` (leaving original metadata guesses intact in [holdout-v2.csv](holdout-v2.csv)) and locked [holdout-v2-reference-labels.json](holdout-v2-reference-labels.json) as pre-run reference labels (drafted blindly by separate-model-family readers and approved via summary/borderline digest).
+
+**V2 prompt and single-variable ablation harness built (zero DeepSeek runs yet):**
+- [paperweight.md](paperweight.md): Implements locked [RUBRIC.md](RUBRIC.md) - four triage labels (`not_proposal`, `early_design`, `library`, `toolchain`), checklist-only `early_design` output with no score/prose, separate `library` and `toolchain` track labels, external-only `alternatives`, `scope_restraint` renamed honestly as deliberate exclusions, prose-required `problem`, proposed-design-only `adoption_cost`, cited in-paper `References` allowed for `checkable_artifact`, named-library user requests accepted for `field_experience`, and deterministic repair of PDF TeX ligature/dash control bytes observed in `P1031R0` (`\x15` -> `-`, `\x1b` -> `ff`, `\x1c` -> `fi`, `\x1d` -> `fl`, `\x1e` -> `ffi`, `\x1f` -> `ffl`).
+- [experiments/v2-ablation.md](experiments/v2-ablation.md) and [experiments/v2-batch.md](experiments/v2-batch.md): Byte-for-byte identical criteria tables (verified by [build_v2_eval.py](build_v2_eval.py)) with explicit `context_mode` (`direct` vs `rag`) so Experiment 008 isolates ONLY reading mode on the exact same 16 blinded holdout documents.
+- [analyze_v2.py](analyze_v2.py): Reports triage vs both original CSV guesses and locked reference labels, per-check repeatability, whole-paper exact-score and 10-bit vector identity, exact quote stability, track-scoped Spearman rank correlation, and reference-label agreement (`FP`/`FN`).
+
+**Validation:** `runvil_check` passed cleanly on both `paperweight.md` and `experiments/v2-batch.md` (0 warnings). Awaiting PI greenlight to execute the pre-registered `direct` vs `rag` ablation (`3` single-pass runs per mode on the 16 holdout docs).
