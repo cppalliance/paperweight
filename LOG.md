@@ -63,3 +63,13 @@
 - P2900R0 (16) describes benefits of annotations. A reader would have to supply the comparison with assertion libraries.
 
 **Decision.** Record the alternative the author names. Both a stated cost and an expressibility limit can explain why existing practice falls short. Keep a benefit alone as a negative control for an explicit comparison. Test passages before applying these distinctions to whole papers.
+
+## 2026-12-30 | 008 | Library comparisons and scope
+
+**Method.** Targeted searches and contextual reads of the 22 library candidates. As in entry 007, these observations concern original Markdown passages, not whole-paper verdicts.
+
+- P1629R0 (28) links fragmentation across third-party implementations and ICU to difficult, error-prone text processing. P2300R0 (211) says the lack of a standard obstructs generic design. Both identify a consequence, though only the first names third-party alternatives.
+- P3655R0 (22) reports custom string view types and proposes standardizing one. The reader supplies the link between those facts. P0661R0 (50) identifies a missing standard name or implementation. P1635R0 (17, 211) describes interoperability but leaves the need for WG21 to supply it implicit.
+- **Sampling correction.** Entry 000's manifest labels P4240R0 as socket networking. Line 347 explicitly says “The authors do not propose standardizing networking.” Line 357 argues for a small async foundation supporting ecosystem libraries. Preserve the original manifest for reconstruction. Treat P4240R0 as a scope control outside the new-facility cohort. The 2026 sample needs a replacement.
+
+**Decision.** Separate eligibility from evidence. For eligible papers, look for a stated consequence of choosing one route over another, whichever route the author favors. Test whether asking for the consequence instead of specific vocabulary can distinguish P2300R0 from P3655R0. The targeted screen cannot establish frequency.
