@@ -20,6 +20,8 @@ In **Experiment 013** (Joaquín's 10 legacy ground-truth papers, 19 KB to **431 
 
 In **Experiment 016** (`gemini/gemini-helium` vs `runpod/deepseek-v4-flash`, both `direct` on Joaquín's 10 papers, 30 runs each), the two completely different model families agreed on **95/100 (95.0%)** majority-vote decisions, with four papers (`P2728R14`, `P0260R20`, `P1040R11`, `P2719R7`) producing the exact same 10-bit vector **6/6 times across both models**. Gemini Helium cut stop-tool retries to **0/330 (0.0%)**, hit **10/10** triage unanimity, **97/100 (97.0%)** repeatability (including **10/10** on `future_evolution`), and **29/60 (48.3%)** quote stability - yet kept the same **7/10** exact whole-paper score identity and showed lower correlation against legacy human means (**r = 0.573, rho = 0.567** vs DeepSeek's **0.692 / 0.768**) because it applied `future_evolution`, `scope_restraint`, and `checkable_artifact` more strictly.
 
+In **Experiment 018** (tightened `future_evolution` and `early_design` wording, run separately on both `runpod/deepseek-v4-flash` and `gemini/gemini-helium` across Joaquín's 10 papers, 30 runs each), the same wording edit pushed the two models in **opposite directions**. Gemini Helium hit **99/100 (99.0%)** repeatability, **9/10 (90.0%)** exact 10-bit vectors and exact scores, **10/10** triage unanimity, **1/330 (0.3%)** stop-tool retries, and **5/5** pre-registered `future_evolution` targets (recovering `P3045R9` 3/3 on the `'L'` reservation). DeepSeek V4 Flash regressed from 95/100 to **93/100 (93.0%)** repeatability, 7/10 to **6/10 (60.0%)** exact 10-bit vectors/scores, and 12/330 (3.6%) to **19/330 (5.8%)** retries, while picking up `P2806R5` (3/3) and `P2719R7` (3/3) on `future_evolution`. Cross-model majority-vote agreement dipped from 95/100 (95.0%) to **93/100 (93.0%)**. Note that inspecting full quotes also revealed `P3091R6`'s `future_evolution` citation names `P1255` (`std::reference_or`) after the snippet truncated in Experiment 016, making it a genuine borderline clause (a) passage rather than a clear false positive.
+
 Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008, and **10/10 (100%)** repeatability on Joaquín's 10 papers (alongside `scope_restraint` at 10/10).
 
 ## Experiment 008 - Direct vs RAG single-variable ablation (0 to 99.2 KB)
@@ -149,12 +151,50 @@ Pre-registered in [LOG.md](LOG.md) Entry 016 (`a509417`); raw results archived i
   - P3100R8 `checkable_artifact` split on a reference to the P3850 prototype (DeepSeek 2/3, Helium 0/3).
 - **Both models still flagged `P3045R9` as `early_design`** (DeepSeek 2/3, Helium 3/3) despite human reviewers treating it as a mature proposal.
 
+## Experiment 018 - Tightened `future_evolution` and `early_design` wording (dual-model)
+
+Pre-registered in [LOG.md](LOG.md) Entry 018 (`802d946`); raw results archived in `experiments/results/018_v2/` ([analyze_018.py](analyze_018.py)).
+
+- **Design:** Only two wording changes from [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) in [experiments/018-tightened.md](experiments/018-tightened.md): (1) `future_evolution` explicitly admits (b) reserving a syntax slot/token/specifier for a named future capability and (c) warning an ABI choice cannot change later without breaking ABI, while excluding existing features (`std::optional`), pending unchosen options, and alternative designs; (2) `early_design` clarifies that a formal `Proposed Wording` section overrides stale introductory feedback notes, while an explicit incomplete/early-feedback disclaimer with no formal wording stays `early_design`. Run separately on `runpod/deepseek-v4-flash` and `gemini/gemini-helium` (`context_mode = "direct"`, untouched provider defaults, Joaquín's 10 papers, 3 single-pass runs per model = 60 doc runs, 660 accepted stop-tool submissions). All 60 SQLite journals verified exact served model and `completed` status.
+
+| Metric (`direct`, Joaquín 10) | Exp 013 DS | Exp 018 DS | Exp 016 Helium | Exp 018 Helium |
+| --- | --- | --- | --- | --- |
+| Triage unanimity | 9/10 | **10/10** | **10/10** | **10/10** |
+| Per-check 3-run unanimity | 95/100 (95.0%) | 93/100 (93.0%) | 97/100 (97.0%) | **99/100 (99.0%)** |
+| `future_evolution` repeatability | 8/10 | 8/10 | **10/10** (0/10 pos) | **10/10** (2/10 pos) |
+| Exact 10-bit / score identity | 7/10 (70%) | 6/10 (60%) | 7/10 (70%) | **9/10 (90%)** |
+| Exact quote stability (3/3 pos) | 21/63 (33.3%) | 21/65 (32.3%) | **29/60 (48.3%)** | 27/61 (44.3%) |
+| Stop-tool retries / accepted | 12/330 (3.6%) | 19/330 (5.8%) | **0/330 (0.0%)** | 1/330 (0.3%) |
+| Duration (min / median / max) | - | 40.6s / 77.0s / 115.7s | - | **33.7s / 63.2s / 95.9s** |
+| Mean V2 total vs human mean (0-14): `r` / `rho` | **0.692 / 0.768** | 0.675 / 0.705 | 0.573 / 0.567 | 0.605 / 0.546 |
+| Cross-model majority-vote agreement | 95/100 (95.0%) | 93/100 (93.0%) | 95/100 (95.0%) | 93/100 (93.0%) |
+| Identical 10-bit vectors on 6/6 runs | 4/10 | 2/10 | 4/10 | 2/10 |
+
+DeepSeek's 19/330 retries split into 5 triage retries and 14 point retries (`checkable_artifact` 4, `scope_restraint` 3, `adoption_cost` 2, `why_standard` 2, `future_evolution` 1, `quantitative_reach` 1, `problem` 1). Helium's 1/330 retry was on `scope_restraint`.
+
+### Targeted `future_evolution` and `early_design` check
+
+| Paper | Exp 018 target | DS 013 -> 018 | Helium 016 -> 018 | Note from full quotes |
+| --- | --- | --- | --- | --- |
+| P3045R9 | 1 | `[1,1,1] -> [1,1,1]` | **`[0,0,0] -> [1,1,1]`** | Both quote `'L'` reserved for possible future localization (3/3 each). |
+| P2728R14 | 1 | `[1,1,1] -> [1,1,1]` | `[1,1,1] -> [1,1,1]` | Both quote output buffer size ABI constraint (3/3 each). |
+| P3091R6 | 0 (revised note) | `[1,1,0] -> [1,1,0]` | `[0,0,0] -> [0,0,0]` | Full quote names `P1255` (`std::reference_or`) after Exp 016's 115-char truncation; genuine borderline clause (a). |
+| P2806R5 | 0 | `[0,0,1] -> [1,1,1]` | `[0,0,0] -> [0,0,0]` | DS cites reflection macro injection (r1) and shipping `do` before pattern matching so it can be removed (r2, r3). |
+| P3100R8 | 0 | **`[1,1,1] -> [0,0,1]`** | `[0,0,0] -> [0,0,0]` | DS mostly dropped Option C/D; r3 cited Option A evolving to Option C if `P4298R0` lands. |
+| P2719R7 | not listed | `[0,0,0] -> [1,1,1]` | `[0,0,0] -> [0,0,0]` | DS quotes making implicit parameters mandatory so future parameters use `std::type_identity` without API explosion. |
+
+- **Triage:** `P3045R9` hit **3/3 `early_design`** on both models (giving **10/10** triage unanimity on DeepSeek too), both quoting line 200's explicit *"incomplete and many chapters are still missing. It is published to gather early feedback"* note. P3045R9 has no `Proposed Wording` section, so this matches the document text.
+- **Pre-registered predictions:** All three failed strictly on the cross-model/DeepSeek side (`future_evolution` cross-model stayed 7/10 vs predicted >= 9/10; overall cross-model fell from 95/100 to 93/100; DeepSeek `future_evolution` repeatability stayed 8/10 vs predicted >= 9/10). Only Helium matched every pre-registered `future_evolution` target (5/5, 3/3 each).
+- **The 7 cross-model diffs (Exp 018):** `P3091R6`, `P2806R5`, and `P2719R7` on `future_evolution` (DS higher recall, Helium stricter); `P3045R9` on `quantitative_reach` (DS 2/3 on >90% GitHub stars, Helium 0/3); `P3100R8` on `checkable_artifact` (DS 3/3 on `P3850` prototype, Helium 0/3); `P2826R4` on `scope_restraint` (DS 3/3 on direct recursion exclusion, Helium 0/3); and `P2287R6` on `alternatives` (DS 3/3 on prior revision proposing `b1`, Helium 1/3 on GCC `-std=c++17` mode - Helium's sole flip across all 100 pairs).
+- **Overfitting caveat:** The `std::optional` exclusion and `Proposed Wording` triage clause were informed by Experiment 016 on this same 10-paper cohort. Confirming whether the wording generalizes requires a fresh untouched holdout evaluated on both models.
+- **Model choice implication:** The model effect is now larger than the wording effect on borderline precision vs recall. Helium is substantially cleaner and faster (99/100 rep, 9/10 exact scores, 1/330 retries, 63.2s median vs 77.0s), yet strictly drops several defensible passages that DeepSeek catches (`P2826R4` `scope_restraint`, `P3100R8` `checkable_artifact`, `P2287R6` `alternatives`, `P3091R6` `P1255`, `P2719R7` `std::type_identity`).
+
 ## Next decision
 
-Choose whether to lock [paperweight.md](paperweight.md) to pure `direct` (with either `runpod/deepseek-v4-flash` or `gemini/gemini-helium`), tighten `future_evolution` wording first (the single criterion behind 3 of the 5 cross-model diffs), or inspect `P3045R9`'s `early_design` trigger first.
+Choose between: (1) testing the **Helium+RAG quote-verifier hypothesis** (DeepSeek proposes `true` quotes, Helium+RAG verifies only those positive hits to test whether pairing DS recall with Helium precision resolves the 7 diffs without V1 Entry 028's one-sided FP shift), (2) confirming the Experiment 018 wording on a **fresh untouched holdout** across both models (plus deciding whether a prior revision of the same paper counts for `alternatives`), or (3) syncing [paperweight.md](paperweight.md) and choosing the shipping architecture.
 
-## Reproducing Experiments 008, 011, 013, and 016
+## Reproducing Experiments 008, 011, 013, 016, and 018
 
 1. Restore `.papers/holdout-v2/` matching [holdout-v2-hashes.json](holdout-v2-hashes.json), `.papers/extreme-v2/` (plus `P2300R0`/`P2392R0` in `.papers/raw/`) matching [extreme-v2-hashes.json](extreme-v2-hashes.json), and `.papers/joaquin-10/` matching [joaquin-10-hashes.json](joaquin-10-hashes.json).
 2. Run `python -X utf8 build_v2_eval.py` to verify criteria parity and rebuild Experiment 008 shards.
-3. Run `python -X utf8 analyze_v2.py experiments/results/v2_direct experiments/results/v2_rag`, `python -X utf8 analyze_011.py`, `python -X utf8 analyze_013.py`, and `python -X utf8 analyze_016.py` to recount all archived JSON outputs.
+3. Run `python -X utf8 analyze_v2.py experiments/results/v2_direct experiments/results/v2_rag`, `python -X utf8 analyze_011.py`, `python -X utf8 analyze_013.py`, `python -X utf8 analyze_016.py`, and `python -X utf8 analyze_018.py` to recount all archived JSON outputs.
