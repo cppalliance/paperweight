@@ -129,3 +129,27 @@ Separate fresh readers get one synthetic example each. Prediction: 110 for A, 11
 
 - A: We need to preserve insertion order. A single ordered container would do that. We propose a family of containers.
 - B: We need to preserve insertion order and look up records by key without scanning. A single list preserves order but requires scanning to find a key. We propose a list with an index.
+
+## 2026-12-30 | 016 | Isolated minimality pilot failed on bit 3
+
+**Result.** Ran two independent fresh readers on A and two on B (four isolated calls, Gemini Carbon runtime defaults):
+
+- A1: `110`, A2: `110` (predicted `110`)
+- B1: `110`, B2: `111` (predicted `111`)
+
+The pilot failed its unanimity threshold on B's third bit ("Explain what needed task it fails to support?").
+
+**Diagnosis.** In B, a single list still looks up records by key, only slowly ("requires scanning to find a key"). One reader treated "without scanning" as part of the task (`111`); the other treated key lookup as the task and "without scanning" as a requirement already credited by bit 2 (`110`). Splitting "evaluates against a stated requirement" from "needed task it fails to support" creates a boundary dispute between a task and a constraint on that task.
+
+**Hypothesis for Entry 017.** Replace the three-bit split with two orthogonal questions: (1) does the passage identify a narrower remedy than what it proposes, and (2) does it state a shortcoming of that narrower remedy (a stated goal, constraint or task it fails to meet or pays a cost on)? Under this two-bit formulation:
+
+- A says the narrower remedy satisfies the stated goal ("would do that"), so prediction is `10`.
+- B says the narrower remedy violates "without scanning", so prediction is `11`.
+- C (control: proposes a list with an index after stating the two goals, naming no narrower remedy) -> prediction is `00`.
+
+Threshold: three independent isolated readers per case (9 calls total) must match 9/9 (`A=10`, `B=11`, `C=00`). Exact prompt:
+
+> Return two bits only (`0` or `1`, no spaces, nothing else):
+> Bit 1: Does the author identify a narrower or simpler remedy than what the author proposes?
+> Bit 2: Does the author state a shortcoming of that narrower remedy (something the narrower remedy fails to do, or a cost/limitation it has)?
+> Credit weak assertions; never infer unstated claims.
