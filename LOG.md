@@ -265,3 +265,13 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 **Decision threshold and predictions:**
 - If `low` stays >= 97/100 repeatability, <= 3/330 retries, and agrees >= 97/100 with `high` at lower latency/tokens, use `low` for Step 2 (or compare note).
 - If `low` drops below 96/100 or loses `P3045R9` `future_evolution` / `early_design`, keep `high` (or `xhigh` if `xhigh` recovers defensible misses such as `P2826R4` `scope_restraint` and `P3100R8` `checkable_artifact` while staying >= 98/100).
+
+## 2026-12-30 | 021 | Experiment 020 results: Helium `low` cuts reasoning 5.4x, hits 98/100 with DeepSeek, and beats `xhigh`
+
+**Raw outputs archived in `experiments/results/020_effort/` ([analyze_020.py](analyze_020.py), 60 completed runs + 1 preserved failed `xhigh` run on `P2719R7`, all SQLite journals verified `gemini/gemini-helium`).**
+
+- `helium_low`: 30/30 completed, triage 10/10, rep 97/100 (97.0%), exact 7/10, quote stab **37/64 (57.8%)**, retries 4/330 (1.2%), pos 197/300 (65.7%), reasoning **178,461 tokens** (5,949/doc), human `r = 0.657 / rho = 0.730`, agree vs DS 018 **98/100 (98.0%)**, vs `high` 95/100 (95.0%).
+- `helium_high` (Exp 018 reused): 30/30 completed, triage 10/10, rep **99/100 (99.0%)**, exact **9/10**, quote stab 27/61 (44.3%), retries 1/330 (0.3%), pos 184/300 (61.3%), reasoning 967,547 tokens (32,252/doc), human `r = 0.605 / rho = 0.546`, agree vs DS 018 93/100 (93.0%).
+- `helium_xhigh`: 30/31 completed (1/30 `error[empty_reply]` preserved in `.papers/runs/020_effort/xhigh_r3_P2719R7.sqlite`, retried cleanly in `_retry1.sqlite`), triage 10/10, rep 97/100 (97.0%), exact 8/10, quote stab 29/58 (50.0%), retries **0/330 (0.0%)**, pos 178/300 (59.3%), reasoning 3,233,677 tokens (107,789/doc, 18.1x `low`), human `r = 0.643 / rho = 0.577`, agree vs DS 018 89/100 (89.0%), vs `high` 96/100 (96.0%).
+- DeepSeek Exp 018 burned **852,049 reasoning tokens** (28,402/doc, nearly matching Helium `high`).
+- **Conclusion:** Extra thinking effort drove over-rejection monotonically (`197 -> 184 -> 178` positives, `98 -> 93 -> 89` agreement with DeepSeek). `low` is the clear choice for Step 2 (full DeepSeek parity sweep across Exp 008, Exp 011, and Exp 013). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).

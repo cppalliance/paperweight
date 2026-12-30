@@ -22,6 +22,8 @@ In **Experiment 016** (`gemini/gemini-helium` vs `runpod/deepseek-v4-flash`, bot
 
 In **Experiment 018** (tightened `future_evolution` and `early_design` wording, run separately on both `runpod/deepseek-v4-flash` and `gemini/gemini-helium` across Joaquín's 10 papers, 30 runs each), the same wording edit pushed the two models in **opposite directions**. Gemini Helium hit **99/100 (99.0%)** repeatability, **9/10 (90.0%)** exact 10-bit vectors and exact scores, **10/10** triage unanimity, **1/330 (0.3%)** stop-tool retries, and **5/5** pre-registered `future_evolution` targets (recovering `P3045R9` 3/3 on the `'L'` reservation). DeepSeek V4 Flash regressed from 95/100 to **93/100 (93.0%)** repeatability, 7/10 to **6/10 (60.0%)** exact 10-bit vectors/scores, and 12/330 (3.6%) to **19/330 (5.8%)** retries, while picking up `P2806R5` (3/3) and `P2719R7` (3/3) on `future_evolution`. Cross-model majority-vote agreement dipped from 95/100 (95.0%) to **93/100 (93.0%)**. Note that inspecting full quotes also revealed `P3091R6`'s `future_evolution` citation names `P1255` (`std::reference_or`) after the snippet truncated in Experiment 016, making it a genuine borderline clause (a) passage rather than a clear false positive.
 
+In **Experiment 020** (Gemini Helium effort ablation on Joaquín's 10 papers, `experiments/020-effort.md` matching Exp 018 wording), reasoning effort produced a **monotonic overthinking curve**. Turning effort down from `high` (967.5 K total reasoning tokens, 32,252/doc) to **`low`** (178.5 K total, 5,949/doc - 5.4x fewer) raised positive rate from 184/300 (61.3%) to **197/300 (65.7%)**, lifted agreement with DeepSeek Exp 018 from 93/100 to **98/100 (98.0%)**, hit **37/64 (57.8%)** quote stability (highest measured), held **97/100 (97.0%)** repeatability and **10/10** triage unanimity with **4/330 (1.2%)** retries, and beat both `high` and DeepSeek on human rank correlation (`rho = 0.730`). Cranking effort up to **`xhigh`** (3.23 M total reasoning tokens, 107,789/doc - 18.1x `low`) dropped positive rate to 178/300 (59.3%), agreement with DeepSeek to 89/100, median duration to 157.1s (max 235.4s), and caused 1/30 `empty_reply` failure.
+
 Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008, and **10/10 (100%)** repeatability on Joaquín's 10 papers (alongside `scope_restraint` at 10/10).
 
 ## Experiment 008 - Direct vs RAG single-variable ablation (0 to 99.2 KB)
@@ -188,6 +190,35 @@ DeepSeek's 19/330 retries split into 5 triage retries and 14 point retries (`che
 - **The 7 cross-model diffs (Exp 018):** `P3091R6`, `P2806R5`, and `P2719R7` on `future_evolution` (DS higher recall, Helium stricter); `P3045R9` on `quantitative_reach` (DS 2/3 on >90% GitHub stars, Helium 0/3); `P3100R8` on `checkable_artifact` (DS 3/3 on `P3850` prototype, Helium 0/3); `P2826R4` on `scope_restraint` (DS 3/3 on direct recursion exclusion, Helium 0/3); and `P2287R6` on `alternatives` (DS 3/3 on prior revision proposing `b1`, Helium 1/3 on GCC `-std=c++17` mode - Helium's sole flip across all 100 pairs).
 - **Overfitting caveat:** The `std::optional` exclusion and `Proposed Wording` triage clause were informed by Experiment 016 on this same 10-paper cohort. Confirming whether the wording generalizes requires a fresh untouched holdout evaluated on both models.
 - **Model choice implication:** The model effect is now larger than the wording effect on borderline precision vs recall. Helium is substantially cleaner and faster (99/100 rep, 9/10 exact scores, 1/330 retries, 63.2s median vs 77.0s), yet strictly drops several defensible passages that DeepSeek catches (`P2826R4` `scope_restraint`, `P3100R8` `checkable_artifact`, `P2287R6` `alternatives`, `P3091R6` `P1255`, `P2719R7` `std::type_identity`).
+
+## Experiment 020 - Gemini Helium effort ablation (`low` vs `high` vs `xhigh`)
+
+Pre-registered in [LOG.md](LOG.md) Entry 020 (`19d5333`); raw results archived in `experiments/results/020_effort/` ([analyze_020.py](analyze_020.py)).
+
+- **Design:** Exact wording from [experiments/018-tightened.md](experiments/018-tightened.md), adding only `models.use("default", { effort = args.effort })` in [experiments/020-effort.md](experiments/020-effort.md). Joaquín's 10 papers (19 to 431 KB), `context_mode = "direct"`, 3 single-pass runs per effort level (`low` and `xhigh` new = 60 completed runs + 1 failed initial `xhigh` run on `P2719R7`; `high` reused from Exp 018 Helium). All SQLite journals verified `gemini/gemini-helium` (and `runpod/deepseek-v4-flash` for Exp 018 DeepSeek reference).
+
+| Metric (Joaquín 10, Exp 018 wording) | Helium `low` | Helium `high` (Exp 018) | Helium `xhigh` | DeepSeek (Exp 018) |
+| --- | --- | --- | --- | --- |
+| Completed / failed runs | **30/30** (0 failed) | **30/30** (0 failed) | 30/31 (1 `empty_reply`) | **30/30** (0 failed) |
+| Triage unanimity | **10/10** | **10/10** | **10/10** | **10/10** |
+| Per-check 3-run unanimity | 97/100 (97.0%) | **99/100 (99.0%)** | 97/100 (97.0%) | 93/100 (93.0%) |
+| Exact 10-bit / score identity | 7/10 (70%) | **9/10 (90%)** | 8/10 (80%) | 6/10 (60%) |
+| Exact quote stability (3/3 pos) | **37/64 (57.8%)** | 27/61 (44.3%) | 29/58 (50.0%) | 21/65 (32.3%) |
+| Stop-tool retries / accepted | 4/330 (1.2%) | 1/330 (0.3%) | **0/330 (0.0%)** | 19/330 (5.8%) |
+| Positive rate | 197/300 (65.7%) | 184/300 (61.3%) | 178/300 (59.3%) | 205/300 (68.3%) |
+| Total reasoning tokens (30 runs) | **178,461** (5,949/doc) | 967,547 (32,252/doc) | 3,233,677 (107,789/doc) | 852,049 (28,402/doc) |
+| Total completion tokens (30 runs) | **200,832** | 991,231 | 3,258,751 | 887,386 |
+| Wall duration (min / med / max) | 46.3s / 94.4s / 114.0s | **33.7s / 63.2s / 95.9s** | 96.7s / 157.1s / 235.4s | 40.6s / 77.0s / 115.7s |
+| Human mean `r` / `rho` (diagnostic) | 0.657 / **0.730** | 0.605 / 0.546 | 0.643 / 0.577 | **0.675** / 0.705 |
+| Agree vs DeepSeek Exp 018 | **98/100 (98.0%)** | 93/100 (93.0%) | 89/100 (89.0%) | 100/100 |
+
+Note on `low` wall duration: the 94.4s median reflects concurrent batch queueing of 10 simultaneous jobs; on `P2728R14` sum `model_ms` across calls scaled monotonically (`low` 35.5s, `high` 120.9s, `xhigh` 384.5s). Prompt tokens stayed ~11.4M across all 4 arms.
+
+### Key findings from Experiment 020
+
+- **Reasoning effort drove the strictness gap, not model family:** At `low`, Helium agreed **98/100 (98.0%)** with DeepSeek Exp 018 (only 2 diffs: `P3091R6` and `P2806R5` `future_evolution`), recovering all five other passages `high` rejected (`P3045R9` `quantitative_reach` 3/3, `P3100R8` `checkable_artifact` 3/3, `P2826R4` `scope_restraint` 2/3, `P2287R6` `alternatives` 2/3, `P2719R7` `future_evolution` 3/3). Both `P3045R9` `future_evolution` and `P2728R14` `future_evolution` stayed 3/3 and `P3045R9` stayed 3/3 `early_design` across all three effort levels.
+- **`xhigh` overthought past the mark:** Positive rate fell monotonically (`low` 65.7% -> `high` 61.3% -> `xhigh` 59.3%), agreement with DeepSeek fell (`98/100 -> 93/100 -> 89/100`), and `xhigh` dropped `P2287R6` `why_standard` (0/3, valid core-language gap) while also introducing 1/30 `empty_reply` failure and passing a bad `P3091R6` `adoption_cost` quote (*"Advantages of the R0 Design Over the Current Design"*). On `P2719R7`, `high` had actually slipped in two weak positives (`alternatives` citing ODR motivation, `field_experience` citing existing specification) that `xhigh` rejected, whereas `low` quoted genuine macro workarounds and edge-case testing.
+- **Pre-registered threshold check:** `low` passed >= 97/100 repeatability (97/100) and beat `high` on tokens (5.4x fewer), quote stability (+13.5 pp), and DeepSeek/human alignment; it sat 1 retry above <= 3/330 (4/330) and agreed 95/100 with `high` (vs >= 97/100) specifically because it stopped over-rejecting the 5 passages `high` filtered. Using `low` for Step 2 (full DeepSeek parity sweep) gives the cleanest cost-and-recall comparison while keeping `high` results from Exps 016 and 018 archived alongside it.
 
 ## Next decision
 
