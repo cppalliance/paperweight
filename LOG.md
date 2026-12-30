@@ -384,3 +384,18 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
 **PI sign-off.** Approved folding [experiments/028-alternatives.md](experiments/028-alternatives.md)'s tightened `alternatives` wording into [paperweight.md](paperweight.md) and [RUBRIC.md](RUBRIC.md) (also syncing `early_design` and `future_evolution` from Entry 018 into [RUBRIC.md](RUBRIC.md) so the rubric doc matches [paperweight.md](paperweight.md)), committing, and pushing `master` to `origin`.
 
 **Verification.** `runvil_check` on [paperweight.md](paperweight.md) passed with zero warnings. Out-of-sample check of the tightened `alternatives` wording on a fresh untouched batch remains optional future work.
+
+## 2026-12-30 | 031 | Pre-registration: out-of-sample check of final rubric (`holdout-v4.csv`, `2024-10`)
+
+**Why.** Verify Exp 028's tightened `alternatives` wording (now live in [paperweight.md](paperweight.md) and [RUBRIC.md](RUBRIC.md)) on a completely fresh untouched batch, dual-model (`openai-responses/gpt-6.3-astra` default + `gemini/gemini-helium` `effort = "low"`).
+
+**Manifest ([holdout-v4.csv](holdout-v4.csv), hashes in [holdout-v4-hashes.json](holdout-v4-hashes.json)):** 10 fresh `2024-10` R0 papers (`5,518` to `46,224` bytes), zero overlap with V1, `holdout-v2.csv`, `extreme-v2-hashes.json`, `joaquin-10-hashes.json`, or `holdout-v3.csv`, zero PI-authored papers:
+- `library` metadata guesses (5): `P3349R0`, `P3413R0`, `P3425R0`, `P3433R0`, `P2645R0`
+- `toolchain` metadata guesses (5): `P2998R0`, `P3324R0`, `P3367R0`, `P3407R0`, `P3421R0`
+
+**Design.** Using [experiments/028-batch.md](experiments/028-batch.md) (exact synced rules in [paperweight.md](paperweight.md)), run 3 single-pass `direct` trials per model = 30 doc runs per model (60 total) -> `experiments/results/031_holdout_v4/`.
+
+**Predictions:**
+- `alternatives` cross-model agreement stays >= 9/10 (`90%`) on these 10 fresh papers (vs `6/10` on `holdout-v3` before Exp 028).
+- Overall cross-model agreement stays >= 93%.
+- Astra keeps >= 96% repeatability, >= 70% quote stability, and <= 1% retries.

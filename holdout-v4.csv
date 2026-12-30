@@ -1,0 +1,11 @@
+mailing,paper,expected_triage,size_bytes,title
+2024-10,P3349R0,library,5518,Converting contiguous iterators to pointers
+2024-10,P3413R0,library,11365,A more flexible optional::value_or (else!)
+2024-10,P3425R0,library,46224,Reducing operation-state sizes for subobject child operations
+2024-10,P3433R0,library,6473,Allocator Support for Operation States
+2024-10,P2645R0,library,12993,path_view: a design that took a wrong turn
+2024-10,P2998R0,toolchain,29230,CTAD for function parameter types
+2024-10,P3324R0,toolchain,33638,"Attributes for namespace aliases, template parameters, and lambda captures"
+2024-10,P3367R0,toolchain,46224,constexpr coroutines
+2024-10,P3407R0,toolchain,39790,Make idiomatic usage of offsetof well-defined
+2024-10,P3421R0,toolchain,6251,Consteval destructors
