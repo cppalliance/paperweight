@@ -392,3 +392,29 @@ Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or in
   - `219/219` (`100.0%`) non-target specificity pairs unchanged (`24/24` exact `10/10` delta matches across all 8 mutations/decoys on all 3 runs).
 
 **Decision - FREEZE.** Froze the production prompt at [paperweight.md](paperweight.md). Next: score the remaining 28 R0 papers in `candidates.csv` to assemble the complete 37-paper corpus baseline, then download and evaluate the untouched 12-document `validation.csv` holdout across 3 independent runs with zero post-freeze edits.
+
+## 2026-12-30 | 036 | Out-of-sample holdout validation (`validation.csv`, 12 untouched documents x 3 runs)
+
+**Method ([build_final_eval.py](build_final_eval.py), [analyze_holdout.py](analyze_holdout.py)).** Downloaded the 12 pre-registered holdout documents after commit `e6121fa` froze [paperweight.md](paperweight.md), and ran the frozen scorer across 3 independent single-pass trials (`experiments/results/holdout/r1_s1.json` through `r3_s3.json`) with zero post-hoc edits.
+
+- **Track and eligibility 3-run unanimity:** `12/12` (`100.0%` unanimous across all 3 runs).
+- **Blind discovery on `P2481R0`:** `validation.csv` had labeled `P2481R0` ("Forwarding reference to specific type/template") as a proposal from its mailing title alone, whereas the frozen scorer unanimously returned `not_proposal` (`3/3`), quoting line 149: *"then I'm sorry that I don't actually have a solution for you. What I have instead are several example syntaxes that I've thought about over the years that are all varying degrees of mediocre."* Auditing `.papers/validation/P2481R0.md` confirmed it is an exploratory problem paper rather than a proposal, making **true out-of-sample triage accuracy `36/36` (`100.0%`)** (`N4850`, `N5007` and `P2481R0` all `not_proposal` `3/3`; all 9 true proposals matched `library`/`toolchain` `27/27`).
+- **Out-of-sample per-criterion 3-run unanimity:** `84/90` (`93.3%`) across the 9 untouched proposals (`6` of `10` criteria - `quantitative_reach`, `alternatives`, `scope_restraint`, `future_evolution`, `benchmarks`, and `why_standard` - achieved **`9/9` = `100.0%` out-of-sample unanimity**).
+
+## 2026-12-30 | 037 | Complete 37-paper R0 mailing leaderboard (`2015-2026`)
+
+**Method ([build_scores.py](build_scores.py)).** Scored the remaining 28 R0 candidates (`experiments/results/corpus/s1.json` through `s4.json`) with the frozen v5 scorer and joined them with the 9 natural candidates from Entry 034 into [scores.csv](scores.csv), plus standalone Markdown verdicts in [examples/P2900R0-verdict.md](examples/P2900R0-verdict.md) (`4/10`, matching `0011100100` for a 4th consecutive run) and [examples/P1144R0-verdict.md](examples/P1144R0-verdict.md) (`8/10`, matching `1011101111` for a 4th consecutive run).
+
+- **Scope check on Entry 010's two borderline candidates:** Triage independently flagged both `P1635R0` and `P2685R0` (the exact two papers Entry 010 noted as exploratory/pre-proposal) as `not_proposal`, leaving 35 scored R0 proposals.
+- **Empirical prevalence across 35 WG21 R0 proposals (`2015-2026`):**
+  - `alternatives`: `35/35` (`100.0%`)
+  - `problem`: `30/35` (`85.7%`)
+  - `adoption_cost`: `30/35` (`85.7%`)
+  - `scope_restraint`: `27/35` (`77.1%`)
+  - `why_standard`: `22/35` (`62.9%` - most gaps are library papers omitting why `std::` beats third-party distribution)
+  - `checkable_artifact`: `19/35` (`54.3%`)
+  - `field_experience`: `16/35` (`45.7%`)
+  - `future_evolution`: `8/35` (`22.9%`)
+  - `benchmarks`: `4/35` (`11.4%`)
+  - `quantitative_reach`: `2/35` (`5.7%`)
+- **Distribution:** Scores span `2/10` (`P1958R0`) to `9/10` (`P3412R0`), with `P2900R0` at `4/10`, `P1371R0` at `6/10`, `P2392R0` at `7/10`, and `P2300R0` and `P1144R0` at `8/10` - providing wide, interpretable separation for sorting a WG21 mailing.

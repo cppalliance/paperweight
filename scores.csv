@@ -1,0 +1,38 @@
+paper,mailing,feature,track,score,bits,problem,quantitative_reach,alternatives,scope_restraint,adoption_cost,future_evolution,benchmarks,why_standard,checkable_artifact,field_experience
+P3412R0,2024-10,String interpolation,toolchain,9,1011111111,1,0,1,1,1,1,1,1,1,1
+P1144R0,2018-10,Object relocation,toolchain,8,1011101111,1,0,1,1,1,0,1,1,1,1
+P2300R0,2021-06,Asynchronous execution,library,8,1011110111,1,0,1,1,1,1,0,1,1,1
+P0029R0,2015-09,Composable hashing,library,7,1011110110,1,0,1,1,1,1,0,1,1,0
+P0660R0,2017-06,Interruptible joining threads,library,7,1011100111,1,0,1,1,1,0,0,1,1,1
+P1629R0,2019-06,Text encoding,library,7,1011100111,1,0,1,1,1,0,0,1,1,1
+P2011R0,2020-01,Pipeline rewrite operator,toolchain,7,1011100111,1,0,1,1,1,0,0,1,1,1
+P2392R0,2021-06,Pattern matching,toolchain,7,1011110101,1,0,1,1,1,1,0,1,0,1
+P2662R0,2022-10,Pack indexing,toolchain,7,1011100111,1,0,1,1,1,0,0,1,1,1
+P3394R0,2024-10,Reflection annotations,toolchain,7,1011100111,1,0,1,1,1,0,0,1,1,1
+P3655R0,2025-03,Null-terminated string view,library,7,1111100110,1,1,1,1,1,0,0,1,1,0
+P3999R0,2026-12,Guaranteed tail calls,toolchain,7,1011110101,1,0,1,1,1,1,0,1,0,1
+P0009R0,2015-09,Multidimensional array views,toolchain,6,1011100101,1,0,1,1,1,0,0,1,0,1
+P1371R0,2019-01,Pattern matching,toolchain,6,1011110100,1,0,1,1,1,1,0,1,0,0
+P1750R0,2019-06,Process management,library,6,1011100011,1,0,1,1,1,0,0,0,1,1
+P2668R0,2022-10,Role-based parameter passing,toolchain,6,1011110100,1,0,1,1,1,1,0,1,0,0
+P3411R0,2024-10,Type-erased range view,library,6,1011101010,1,0,1,1,1,0,1,0,1,0
+P3628R0,2025-03,Labeled break and continue,toolchain,6,1111100100,1,1,1,1,1,0,0,1,0,0
+P0008R0,2015-09,Executors,library,5,1011100010,1,0,1,1,1,0,0,0,1,0
+P0201R0,2016-02,Cloning smart pointer,library,5,1011100010,1,0,1,1,1,0,0,0,1,0
+P0214R0,2016-02,SIMD vector types,library,5,1011100001,1,0,1,1,1,0,0,0,0,1
+P1112R0,2018-10,Class layout control,toolchain,5,1011100100,1,0,1,1,1,0,0,1,0,0
+P3074R0,2023-12,Constexpr union lifetime,toolchain,5,1010100101,1,0,1,0,1,0,0,1,0,1
+P4366R0,2026-12,Serial gate concurrency,library,5,1011100010,1,0,1,1,1,0,0,0,1,0
+P0216R0,2016-02,Time zones,library,4,1011000001,1,0,1,1,0,0,0,0,0,1
+P0661R0,2017-06,Slot map container,library,4,1010100010,1,0,1,0,1,0,0,0,1,0
+P1121R0,2018-10,Hazard pointers,library,4,0010101010,0,0,1,0,1,0,1,0,1,0
+P2465R0,2021-10,Standard library modules,library,4,1010100001,1,0,1,0,1,0,0,0,0,1
+P2900R0,2023-10,Contracts for C++,toolchain,4,0011100100,0,0,1,1,1,0,0,1,0,0
+P3072R0,2023-12,Thread attributes,library,4,0010110010,0,0,1,0,1,1,0,0,1,0
+P3603R0,2025-03,Consteval variables,toolchain,4,1011000100,1,0,1,1,0,0,0,1,0,0
+P0645R0,2017-06,Text formatting,library,3,1010000010,1,0,1,0,0,0,0,0,1,0
+P1985R0,2020-01,Universal template parameters,toolchain,3,1010000100,1,0,1,0,0,0,0,1,0,0
+P4688R0,2026-12,Pattern matching support,toolchain,3,0010100100,0,0,1,0,1,0,0,1,0,0
+P1958R0,2020-01,Concurrent buffer queue,library,2,0011000000,0,0,1,1,0,0,0,0,0,0
+P1635R0,2019-06,Linear algebra,not_proposal,,,,,,,,,,,,
+P2685R0,2022-10,Scoped allocator support,not_proposal,,,,,,,,,,,,
