@@ -386,6 +386,28 @@ Pre-registered in [LOG.md](LOG.md) Entry 033 (`91098fc`); raw results archived i
 - **`direct_verify` beat `rag_verify` on both accuracy and speed:** Only `direct_verify` caught `c09_p3100_artifact` (`P3850` has no public URL in 284 KB `P3100R8`, flagged by *both* Astra `misapplied` and Helium `low` `qualified`, missed by `rag_verify` on both) and finished **10x faster** (2.7s median / 4.7s max vs 26.9s / 101.1s, because local CPU embedding of 431 KB took ~100s per call). `rag_verify`'s sole win was **11.9x fewer prompt tokens** (45.9K vs 546.5K).
 - **Watch verifier subjectivity:** On `c13_p3367_field` and `c14_p2998_field`, Astra `direct_verify` rejected Helium's Clang implementation-effort notes as `"not testing prototype on code"`. Post-report verification should therefore **annotate** (`qualified` / `misapplied` with evidence quote) rather than silently delete `[x]` claims.
 
+## Experiment 036 - 4-model frontier panel on `holdout-v4` (`Opus 5.6 low`, `GPT-5.5 low`)
+
+Pre-registered in [LOG.md](LOG.md) Entry 036 (`3e86504`); raw results archived in `experiments/results/036_holdout_v4_panel/` ([analyze_036.py](analyze_036.py)). All 60 new SQLite journals verified exact served model and `completed` status (one Opus journal `opus_r3_P3421R0.sqlite` landed in `.papers/runs/036_holdout_v4/` due to a path typo and was verified separately).
+
+- **Markdown-prose refactor (`3e86504`):** Moved all 13 criterion rule expositions out of Lua string tables into Markdown under `## Criteria` (`### Common`, `### Library`, `### Toolchain`) in [paperweight.md](paperweight.md) and [experiments/036-md.md](experiments/036-md.md), loaded verbatim via `prompt.section()` (removing `/` from two heading titles because `prompt.section()` splits on `/`; display labels unchanged).
+- **Smoke checks passed:** `P3833R0` dual-clerk (`gpt-6.3-astra` + `claude-opus-5-6 (low)`) returned `3/10 confirmed (1 contested)`; `P2826R4` (`gpt-6.3-astra`, `verify_claims: true`) returned `5/10 [context-checked: 2 flagged]`.
+
+| Model (`holdout-v4`, 9 unanimously scored) | Triage u (10) | Rep | Exact vec / score | Quote stab | Retries / acc | Pos rate | Agree vs Astra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Astra (default)** | 9/10 | **89/90 (98.9%)** | **8/9 / 8/9** | 29/39 (74.4%) | **0/297 (0.0%)** | 118/270 (43.7%) | 90/90 |
+| **Opus 5.6 (`low`)** | **10/10** | 86/90 (95.6%) | 5/9 / 5/9 | 25/39 (64.1%) | **0/297 (0.0%)** | 121/270 (44.8%) | **82/90 (91.1%)** |
+| Helium (`low`) | 9/10 | 85/90 (94.4%) | 5/9 / 6/9 | **28/36 (77.8%)** | **0/297 (0.0%)** | 115/270 (42.6%) | 79/90 (87.8%) |
+| GPT-5.5 (`low`) | 9/10 | 85/90 (94.4%) | 6/9 / 6/9 | 18/44 (40.9%) | 8/297 (2.7%) | 138/270 (51.1%) | **82/90 (91.1%)** |
+
+*(Pairwise agreement: Helium vs Opus **85/90 = 94.4%**, Astra vs Opus 82/90, Astra vs GPT-5.5 82/90, GPT-5.5 vs Opus 82/90, GPT-5.5 vs Helium 81/90, Astra vs Helium 79/90.)*
+
+### Key findings from Experiment 036
+
+- **Claude Opus 5.6 (`low`) is the strongest second clerk:** It alone got **10/10 triage unanimity** (correctly classifying `P2645R0` *"argues that standardizing `path_view` in its current form would not only perpetuate past design flaws..."* as `not_proposal` 3/3 while all other three models split), hit **0/297 retries**, agreed **82/90 (91.1%)** with Astra and **85/90 (94.4%)** with Helium `low`, rejected `P3433R0` `<del>` diff markup (0/3), recovered `P2998R0` `scope_restraint` + `field_experience` (3/3), `P3367R0` `field_experience` (3/3), `P3425R0` `alternatives` (3/3) + `scope_restraint` (3/3), and `P3421R0` `adoption_cost` (3/3).
+- **GPT-5.5 (`low`) is dominated:** Lowest quote stability (40.9%), only model with retries (8/297 = 2.7%), tied-lowest repeatability (85/90), and slipped a promise-only `problem` quote on `P3413R0`.
+- **Astra remains the most repeatable primary clerk** (89/90 = 98.9%, 8/9 exact scorecards, 0/297 retries). Pairing **Astra (`default`) + Claude Opus 5.6 (`low`)** in `dual_clerk: true` mode (zero code edits needed) beats Astra + Helium `low` on triage, repeatability (95.6% vs 94.4%), `<del>` rejection, and `P3425R0`/`P3421R0` coverage.
+
 ## Next decision
 
 Choose between: (1) testing the **Helium+RAG quote-verifier hypothesis** (DeepSeek proposes `true` quotes, Helium+RAG verifies only those positive hits to test whether pairing DS recall with Helium precision resolves the 7 diffs without V1 Entry 028's one-sided FP shift), (2) confirming the Experiment 018 wording on a **fresh untouched holdout** across both models (plus deciding whether a prior revision of the same paper counts for `alternatives`), or (3) syncing [paperweight.md](paperweight.md) and choosing the shipping architecture.
