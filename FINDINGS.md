@@ -8,9 +8,15 @@
 
 ## Headline so far
 
-On a fresh, stratified 16-document holdout spanning 7.8 KB to 99.2 KB, **direct full-paper context beat hybrid `rag` + `std/read` investigation on every measured metric in both size buckets (`<= 65 KB` and `> 65 KB`).** V2 `direct` also raised exact whole-paper scorecard identity from 3/9 (33.3%) on the V1 holdout to 8/14 (57.1%), while running six large 70-99 KB papers that V1's holdout lacked.
+Across **20 WG21 papers spanning 7.8 KB to 304.8 KB** (Experiments 008 and 011, 132 single-pass runs total), **direct full-paper context beat RAG-only investigation at every single size bucket** - overturning V1's untested assumption that papers above 65 KB need chunked retrieval:
 
-Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes.
+- `0 - 65 KB` (Exp 008, 8 docs): `direct` **93.8%** vs `rag` 92.5% per-check repeatability.
+- `70 - 99 KB` (Exp 008, 6 docs): `direct` **96.7%** vs `rag` 93.3% per-check repeatability.
+- `176 - 305 KB` (Exp 011, 4 docs): `direct` **97.5%** (3/4 exact scores) vs `rag` **87.5%** (**0/4 exact scores**).
+
+On the 176-305 KB cohort, the PI's **`hybrid_dossier`** idea (full paper **plus** a compact, zero-model-call pre-retrieved RAG lead dossier) closely matched `direct` (`38/40 = 95.0%` vs `39/40 = 97.5%`), achieved **4/4 triage unanimity**, **4/4 exact integer scores**, fewer retries (5 vs 7), and surfaced a real passage in 305 KB P3045R0 (*"more than 90% of all the stars on GitHub"*) that both `direct` and `rag` missed 3/3 times.
+
+Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008.
 
 ## Experiment 008 - Direct vs RAG single-variable ablation (0 to 99.2 KB)
 
@@ -59,16 +65,33 @@ Pre-registered in [LOG.md](LOG.md) Entry 008 (`834415e`); raw results archived i
 
 [2026-12-30-paperweight-ground-data.md](2026-12-30-paperweight-ground-data.md) (provided by Joaquín López Muñoz, 2026-12-30) records three human reviewers grading ten papers on the old 7-criterion 0/1/2 scale. Reviewers disagreed on 9/10 papers for `insufficiency` (r = 0.48), 8/10 for `audience` (r = 0.50), 7/10 for `coordination`, and 6/10 for `vehicle`, spanning 2.90 total points per paper on average (one reviewer vs the other two: MAE 1.70, r = 0.84). That directly supports V2's shift away from 0/1/2 whole-paper quality grading toward binary quote-verified disclosures.
 
-## Active next experiment
+## Experiment 011 - Extreme-length 3-arm ablation (175.9 to 304.8 KB)
 
-Experiment 011 (next entry in [LOG.md](LOG.md)) tests **extreme-length papers (175 KB to 305 KB)**: P2300R0 (175.9 KB), P2392R0 (180.0 KB), P0709R0 (185.7 KB), and P3045R0 (304.8 KB), comparing three single-pass modes with identical rules:
+Pre-registered in [LOG.md](LOG.md) Entry 011 (`38a3d10`); raw results archived in `experiments/results/011/` ([analyze_011.py](analyze_011.py)).
 
-1. `direct` (full paper alone)
-2. `rag` (RAG + `std/read` investigator, no full paper)
-3. `hybrid_dossier` (full paper **plus** a pre-computed, zero-model-call `rag.query` lead dossier prepended as non-exhaustive pointers)
+- **Cohort:** Four massive standalone R0 proposals (2 library, 2 toolchain): P2300R0 (175.9 KB), P2392R0 (180.0 KB), P0709R0 (185.7 KB), and P3045R0 (304.8 KB), hashes in [extreme-v2-hashes.json](extreme-v2-hashes.json).
+- **Arms:** [experiments/011-extreme-ablation.md](experiments/011-extreme-ablation.md) with criteria byte-matched to [paperweight.md](paperweight.md), untouched provider `temperature`, 3 single-pass runs per arm (36 doc runs total).
 
-## Reproducing Experiment 008
+| Arm | Triage unanimity | Per-check repeatability | Exact 10-bit identity | Exact score identity | Quote stability (3/3 pos) | Retries |
+| --- | --- | --- | --- | --- | --- | --- |
+| `direct` | 3/4 | **39/40 (97.5%)** | **3/4 (75%)** | 3/4 (75%) | 8/31 (25.8%) | 7 |
+| `hybrid_dossier` | **4/4** | 38/40 (95.0%) | **3/4 (75%)** | **4/4 (100%)** | 8/31 (25.8%) | **5** |
+| `rag` alone | **4/4** | 35/40 (87.5%) | 0/4 (0%) | 0/4 (0%) | **9/27 (33.3%)** | **5** |
 
-1. Restore `.papers/holdout-v2/` matching SHA-256 hashes in [holdout-v2-hashes.json](holdout-v2-hashes.json).
-2. Run `python -X utf8 build_v2_eval.py` to verify criteria parity and rebuild blinded shards.
-3. Run `python -X utf8 analyze_v2.py experiments/results/v2_direct experiments/results/v2_rag` to recount the archived JSON outputs.
+### Key observations from Experiment 011
+
+- **`rag` alone collapsed at extreme length:** Zero of four papers kept a stable score or bit vector across three runs. `rag` completely missed `future_evolution` on both P0709R0 (1/3 runs) and P3045R0 (0/3 runs, missing *"`'L'` is reserved for possible future localization use in case C++ standard library gets access to the ICU-like database"*).
+- **Chunking is unnecessary on `runpod/deepseek-v4-flash` up to 305 KB:** Even P3045R0 (304.8 KB, ~76k tokens) fits comfortably inside the model's 393,216-token context window and completed inline under 120 seconds.
+- **Where `hybrid_dossier` showed real promise:** One P3045R0 run under `hybrid_dossier` surfaced a real, borderline `quantitative_reach` passage (*"have more than 90% of all the stars on GitHub in the field of physical units libraries for C++"*) that both `direct` and `rag` missed on all three runs. On the flip side, `hybrid_dossier` dropped `future_evolution` on that same run (`38/40` vs `direct`'s `39/40`). With n = 4 papers, `direct` and `hybrid_dossier` are effectively tied on stability; both decisively outperform `rag` alone.
+- **Lone `direct` triage flip:** On P2392R0 (*"Posit for the sake of discussion"*), `direct` returned `toolchain` / `early_design` / `toolchain`, whereas both `rag` and `hybrid_dossier` returned `toolchain` 3/3.
+- **Tradeoff for deployment:** Pure `direct` drops Runvil's `rag` and `std` pack dependencies entirely (simpler, zero local embedding model needed), while `hybrid_dossier` adds a zero-model-call RAG lead pre-pass at the cost of requiring the `rag` pack.
+
+## Next decision
+
+Choose whether to simplify [paperweight.md](paperweight.md) to pure `direct` (zero `rag`/`std` dependencies), switch [paperweight.md](paperweight.md) to `hybrid_dossier`, or test `direct` vs `hybrid_dossier` against Joaquín's 10 legacy ground-truth papers next.
+
+## Reproducing Experiments 008 and 011
+
+1. Restore `.papers/holdout-v2/` matching [holdout-v2-hashes.json](holdout-v2-hashes.json) and `.papers/extreme-v2/` (plus `P2300R0`/`P2392R0` in `.papers/raw/`) matching [extreme-v2-hashes.json](extreme-v2-hashes.json).
+2. Run `python -X utf8 build_v2_eval.py` to verify criteria parity and rebuild Experiment 008 shards.
+3. Run `python -X utf8 analyze_v2.py experiments/results/v2_direct experiments/results/v2_rag` and `python -X utf8 analyze_011.py` to recount all archived JSON outputs.

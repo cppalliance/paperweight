@@ -151,3 +151,16 @@ Renamed `paperweight-ground-data.md` to [2026-12-30-paperweight-ground-data.md](
 - `hybrid_dossier`: full paper **plus** pre-computed `rag.query(..., top_k = 5)` lead dossier compiled in Lua ahead of grading, labeled as non-exhaustive pointers.
 
 **Measured across 3 independent single-pass runs per arm (`36` doc runs total):** triage unanimity, per-check 3-run unanimity (`40` paper-check pairs per arm), exact 10-bit / score identity (`4` papers per arm), quote stability on 3/3 positives, retry counts, and cross-arm agreement/diffs (inspecting every passage where arms disagree to check whether `hybrid_dossier` catches real evidence `direct` missed without inducing false positives).
+
+## 2026-12-30 | 012 | Experiment 011 results: rag alone collapses at 176-305 KB; direct and hybrid_dossier dominate
+
+**Raw outputs archived in `experiments/results/011/` ([analyze_011.py](analyze_011.py), `36` doc runs, all completed cleanly).**
+
+- `direct`: triage unanimity `3/4` (`P2392R0` flipped once to `early_design`), per-check repeatability **`39/40` (`97.5%`)**, exact 10-bit **`3/4`**, exact score `3/4`, quote stability `8/31`, retries `7`.
+- `hybrid_dossier`: triage unanimity **`4/4`**, per-check repeatability **`38/40` (`95.0%`)**, exact 10-bit **`3/4`**, exact score **`4/4`**, quote stability `8/31`, retries **`5`**.
+- `rag` alone: triage unanimity **`4/4`**, per-check repeatability **`35/40` (`87.5%`)**, exact 10-bit **`0/4`**, exact score **`0/4`**, quote stability `9/27`, retries **`5`**.
+
+**Diagnostic findings:**
+- `rag` alone missed `future_evolution` on both `P0709R0` (`1/3`) and `P3045R0` (`0/3`, missing *"`'L'` is reserved for possible future localization use..."*).
+- `hybrid_dossier` R3 surfaced a real borderline `quantitative_reach` passage in `P3045R0` (*"more than 90% of all the stars on GitHub in the field of physical units libraries for C++"*) that both `direct` and `rag` missed `3/3`, while dropping `future_evolution` on that same run.
+- Recorded full Experiment 008 and 011 results in [FINDINGS.md](FINDINGS.md). Left [paperweight.md](paperweight.md) unchanged pending PI choice between pure `direct` (zero `rag`/`std` dependencies) and `hybrid_dossier` (requires `rag` pack).
