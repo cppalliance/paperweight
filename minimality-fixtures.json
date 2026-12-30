@@ -1,0 +1,44 @@
+{
+  "question": "Why this remedy, and why this much?",
+  "scope": "Score only the passage. names_narrower means the author identifies a narrower or simpler remedy than what the author proposes. states_shortcoming means the author states something that narrower remedy fails to do, or a cost or limitation it has. Credit weak assertions; never infer unstated claims.",
+  "source": {
+    "path": ".papers/raw/P1112R0.md",
+    "sha256": "cd8c37b075ebcfd1e4d0181a4ca256500c5f9cca42d693a8adc56144ebdf9244",
+    "line": 36
+  },
+  "construction": "For cases with synthetic text, use synthetic verbatim. Otherwise decode source.path with utf-8-sig, select splitlines()[line - 1], and apply edits in order, requiring one exact match per edit.",
+  "cases": [
+    {
+      "id": "syn-no-narrower",
+      "synthetic": "We need to preserve insertion order and look up records by key without scanning. We propose a list with an index.",
+      "expected": {"names_narrower": 0, "states_shortcoming": 0},
+      "rationale": "States requirements and the proposed design without naming a narrower remedy."
+    },
+    {
+      "id": "syn-narrower-suffices",
+      "synthetic": "We need to preserve insertion order. A single ordered container would do that. We propose a family of containers.",
+      "expected": {"names_narrower": 1, "states_shortcoming": 0},
+      "rationale": "Identifies a narrower remedy and states that it meets the requirement rather than falling short."
+    },
+    {
+      "id": "syn-narrower-shortcoming",
+      "synthetic": "We need to preserve insertion order and look up records by key without scanning. A single list preserves order but requires scanning to find a key. We propose a list with an index.",
+      "expected": {"names_narrower": 1, "states_shortcoming": 1},
+      "rationale": "Identifies a single list and states its scanning limitation."
+    },
+    {
+      "id": "p1112-base",
+      "edits": [],
+      "expected": {"names_narrower": 1, "states_shortcoming": 1},
+      "rationale": "P1112R0 line 36 names simpler single-attribute designs ([[no_incremental_address]], [[smallestlayout]]) and states where each falls short (reflecting motivation; size reduction losing performance)."
+    },
+    {
+      "id": "p1112-stripped-shortcomings",
+      "edits": [
+        ["That is great for language lawyers, but programmers would benefit more from reflecting the motivation. So next it was [[optimized_layout]] and [[bestlayout]] along with [[smallestlayout]]. But at defining the semantics we (obviously) discovered that \"best\" is an elusive thing. Smallest was simple to define but in some special cases the size reduction may result loss of performance, not gain (i.e. on modern platforms going from 64 byte to 60). So we prefer an attribute family [[layout()]] with options already defined and ability to extend with relative ease. At the same time adding another strategy going the opposite direction, as it is trivial to define and implement, and cures an old pain. Within the strategy keywords \"best\" is still somewhat fishy, but in this framework is more intuitive. The compiler optimizer options also started as Osmall Ofast but as a multitude of elementary optimizations got controllable introduced O1 O2 O3 umbrella for the regular user meaning \"give me what you think is best\" without a special preference. It can be changed to \"optimized\" but we think it is just longer and not really more expressive. For \"declorder\" we also considered \"standard\" that aligns with the likely intent of use. However, this might confuse the user when other requirements of standard-layout class-ness are not fulfilled beyond the same access. (\"standard\" may be considered a separate strategy making the program ill-formed if not applicable).", "Instead we propose an attribute family [[layout()]]."]
+      ],
+      "expected": {"names_narrower": 1, "states_shortcoming": 0},
+      "rationale": "Keeps the simpler [[no_incremental_address]] alternative and the proposed [[layout()]] family, removing all stated shortcomings."
+    }
+  ]
+}

@@ -163,3 +163,14 @@ Threshold: three independent isolated readers per case (9 calls total) must matc
 - C1 `00`, C2 `00`, C3 `00` (predicted `00`)
 
 Unanimous 9/9 agreement. Merging "fails a task" and "violates a constraint or incurs a stated cost" into one shortcoming question removed the task-versus-constraint boundary dispute from Entry 016 while preserving sensitivity between A (`10`), B (`11`) and C (`00`).
+
+## 2026-12-30 | 018 | Pre-registration: held-out validation set and Runvil isolated repeatability
+
+**Validation holdout.** Selected 12 untouched WG21 documents from mailing metadata alone (`list_mailing_papers` only, without downloading or inspecting text) and froze them in [validation.csv](validation.csv): five R0 library proposals (`P0274R0`, `P1222R0`, `P1950R0`, `P3008R0`, `P4247R0`), five R0 language proposals (`P0683R0`, `P1306R0`, `P2481R0`, `P2647R0`, `P3405R0`) and two administrative non-proposals (`N4850`, `N5007`). Do not download or inspect these files until the final prompt and criteria are frozen.
+
+**Experiment 018 hypothesis and thresholds.** Earlier pilots ran inside frontier subagents or shared batch context. Production Paperweight runs on Runvil's `default` deployment (`runpod/deepseek-v4-flash`). We added [minimality-fixtures.json](minimality-fixtures.json) (the three synthetic passages plus `P1112R0` line 36 and a surgical shortcoming-stripped control), updated [prepare.py](prepare.py) to emit 14 blinded items (23 binary bits total) in `.papers/pilot/isolated_input.json`, and wrote [experiments/018-isolated-passages.md](experiments/018-isolated-passages.md) using `tasks.fanout` at `temperature = 0` with Lua verbatim substring verification (`>= 8` normalized chars).
+
+- **Predictions:** Every item matches `answer_key.json` (`5` standardization bits, `8` evolution bits, `10` minimality bits = `23` bits), with zero rejected quotes.
+- **Thresholds across 3 independent live runs (`R1`, `R2`, `R3`):**
+  1. **Repeatability:** `23/23` bit vectors identical across all three runs (`0` run-to-run bit flips).
+  2. **Accuracy:** at least `22/23` bits match expected ground truth, with `0` rejected quotes. Any discrepancy triggers passage-level error analysis before advancing to whole papers.

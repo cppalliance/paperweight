@@ -1,0 +1,13 @@
+mailing,paper,area,kind,title
+2016-02,P0274R0,library,proposal,Clump - A Vector-like Sequence Container with Embedded Storage
+2017-06,P0683R0,language,proposal,Default member initializers for bit-fields
+2018-10,P1222R0,library,proposal,A Standard flat_set
+2018-10,P1306R0,language,proposal,Expansion statements
+2020-01,N4850,admin,non_proposal,Editors' Report - Programming Languages - C++
+2020-01,P1950R0,library,proposal,An indirect value-type for C++
+2021-10,P2481R0,language,proposal,Forwarding reference to specific type/template
+2022-10,P2647R0,language,proposal,Permitting static constexpr variables in constexpr functions
+2023-10,P3008R0,library,proposal,Atomic floating-point min/max
+2024-10,P3405R0,language,proposal,Out-of-order designated initializers
+2025-03,N5007,admin,non_proposal,WG21 02/2025 Hagenberg Minutes of Meeting
+2026-12,P4247R0,library,proposal,std::uabs
