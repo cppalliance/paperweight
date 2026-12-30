@@ -24,6 +24,10 @@ In **Experiment 018** (tightened `future_evolution` and `early_design` wording, 
 
 In **Experiment 020** (Gemini Helium effort ablation on Joaquín's 10 papers, `experiments/020-effort.md` matching Exp 018 wording), reasoning effort produced a **monotonic overthinking curve**. Turning effort down from `high` (967.5 K total reasoning tokens, 32,252/doc) to **`low`** (178.5 K total, 5,949/doc - 5.4x fewer) raised positive rate from 184/300 (61.3%) to **197/300 (65.7%)**, lifted agreement with DeepSeek Exp 018 from 93/100 to **98/100 (98.0%)**, hit **37/64 (57.8%)** quote stability (highest measured), held **97/100 (97.0%)** repeatability and **10/10** triage unanimity with **4/330 (1.2%)** retries, and beat both `high` and DeepSeek on human rank correlation (`rho = 0.730`). Cranking effort up to **`xhigh`** (3.23 M total reasoning tokens, 107,789/doc - 18.1x `low`) dropped positive rate to 178/300 (59.3%), agreement with DeepSeek to 89/100, median duration to 157.1s (max 235.4s), and caused 1/30 `empty_reply` failure.
 
+In **Experiment 022** (full parity sweep of `gemini/gemini-helium` at `effort = "low"` across all 192 V2 doc runs previously run on DeepSeek: Exp 008 `direct`+`rag`, Exp 011 `direct`+`hybrid_dossier`+`rag`, Exp 013 `direct`+`hybrid_dossier`), Helium `low` beat DeepSeek across pooled all-mode metrics: **63/64 (98.4%)** vs 59/64 triage unanimity, **577/600 (96.2%)** vs 564/600 repeatability, **39/60 (65.0%)** vs 33/60 exact 10-bit vectors, **217/383 (56.7%)** vs 125/385 quote stability, and **21/1,992 (1.1%)** vs 80/1,992 retries, at nearly identical positive rate (1,188/1,800 = 66.0% vs 1,211/1,800 = 67.3%).
+
+In **Experiment 023** (third model family: `openai-responses/gpt-6.3-astra` at provider default, Joaquín 10, Exp 018 wording, 30 runs), Astra **matched or beat both DeepSeek and Helium `low` on every metric while using 64 reasoning tokens/doc** (1,911 total vs 178,461 Helium `low`, 852,049 DeepSeek, 967,547 Helium `high`, and 3,233,677 Helium `xhigh`): **99/100 (99.0%)** repeatability, **9/10 (90%)** exact 10-bit/scores, **10/10** triage unanimity, **50/67 (74.6%)** exact quote stability, **1/330 (0.3%)** retries, **36.6s** median wall time, **202/300 (67.3%)** positive rate, and **r = 0.675 / rho = 0.787** against legacy human means (highest rank correlation measured).
+
 Four checks - `problem`, `quantitative_reach`, `alternatives`, and `benchmarks` - achieved **14/14 (100%) three-run repeatability and 42/42 (100%) agreement against independent blind reference labels** in both `direct` and `rag` modes on Experiment 008, and **10/10 (100%)** repeatability on Joaquín's 10 papers (alongside `scope_restraint` at 10/10).
 
 ## Experiment 008 - Direct vs RAG single-variable ablation (0 to 99.2 KB)
@@ -219,6 +223,66 @@ Note on `low` wall duration: the 94.4s median reflects concurrent batch queueing
 - **Reasoning effort drove the strictness gap, not model family:** At `low`, Helium agreed **98/100 (98.0%)** with DeepSeek Exp 018 (only 2 diffs: `P3091R6` and `P2806R5` `future_evolution`), recovering all five other passages `high` rejected (`P3045R9` `quantitative_reach` 3/3, `P3100R8` `checkable_artifact` 3/3, `P2826R4` `scope_restraint` 2/3, `P2287R6` `alternatives` 2/3, `P2719R7` `future_evolution` 3/3). Both `P3045R9` `future_evolution` and `P2728R14` `future_evolution` stayed 3/3 and `P3045R9` stayed 3/3 `early_design` across all three effort levels.
 - **`xhigh` overthought past the mark:** Positive rate fell monotonically (`low` 65.7% -> `high` 61.3% -> `xhigh` 59.3%), agreement with DeepSeek fell (`98/100 -> 93/100 -> 89/100`), and `xhigh` dropped `P2287R6` `why_standard` (0/3, valid core-language gap) while also introducing 1/30 `empty_reply` failure and passing a bad `P3091R6` `adoption_cost` quote (*"Advantages of the R0 Design Over the Current Design"*). On `P2719R7`, `high` had actually slipped in two weak positives (`alternatives` citing ODR motivation, `field_experience` citing existing specification) that `xhigh` rejected, whereas `low` quoted genuine macro workarounds and edge-case testing.
 - **Pre-registered threshold check:** `low` passed >= 97/100 repeatability (97/100) and beat `high` on tokens (5.4x fewer), quote stability (+13.5 pp), and DeepSeek/human alignment; it sat 1 retry above <= 3/330 (4/330) and agreed 95/100 with `high` (vs >= 97/100) specifically because it stopped over-rejecting the 5 passages `high` filtered. Using `low` for Step 2 (full DeepSeek parity sweep) gives the cleanest cost-and-recall comparison while keeping `high` results from Exps 016 and 018 archived alongside it.
+
+## Experiment 022 - Full parity sweep: Helium `low` vs DeepSeek V4 Flash (192 doc runs each)
+
+Pre-registered in [LOG.md](LOG.md) Entry 022 (`ff02fda`); raw results archived in `experiments/results/022_helium_low/` ([analyze_022.py](analyze_022.py)). All 192 completed SQLite journals verified `gemini/gemini-helium` (11 initial `011_rag` journals stopped incomplete during a Runvil daemon restart and were cleanly re-run in `*_b.sqlite`).
+
+| Dataset / Mode | Model | Triage u | Rep | Exact vec / score | Quote stab | Retries / acc | Pos rate | Cross-agree |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 008 `direct` (16 docs) | DeepSeek | 15/16 | 133/140 (95.0%) | 8/14 / 8/14 | 29/85 (34.1%) | 29/468 (6.2%) | 266/420 (63.3%) | 129/140 (92.1%) |
+| 008 `direct` (16 docs) | **Helium `low`** | **16/16** | **136/140 (97.1%)** | **11/14 / 11/14** | **48/84 (57.1%)** | **2/468 (0.4%)** | 258/420 (61.4%) | 129/140 (92.1%) |
+| 008 `rag` (16 docs) | DeepSeek | 15/16 | 130/140 (92.9%) | 6/14 / 6/14 | 25/83 (30.1%) | 11/468 (2.4%) | 265/420 (63.1%) | 128/140 (91.4%) |
+| 008 `rag` (16 docs) | **Helium `low`** | **16/16** | **136/140 (97.1%)** | **10/14 / 10/14** | **49/83 (59.0%)** | **3/468 (0.6%)** | 257/420 (61.2%) | 128/140 (91.4%) |
+| 011 `direct` (4 docs) | DeepSeek | 3/4 | **39/40 (97.5%)** | **3/4 / 3/4** | 8/31 (25.8%) | 7/132 (5.3%) | 95/120 (79.2%) | 38/40 (95.0%) |
+| 011 `direct` (4 docs) | Helium `low` | **4/4** | 37/40 (92.5%) | 2/4 / 2/4 | **17/31 (54.8%)** | **2/132 (1.5%)** | 99/120 (82.5%) | 38/40 (95.0%) |
+| 011 `hybrid_dossier` | DeepSeek | **4/4** | **38/40 (95.0%)** | **3/4 / 4/4** | 8/31 (25.8%) | **5/132 (3.8%)** | 96/120 (80.0%) | 38/40 (95.0%) |
+| 011 `hybrid_dossier` | Helium `low` | **4/4** | **38/40 (95.0%)** | 2/4 / 2/4 | **18/30 (60.0%)** | **5/132 (3.8%)** | 94/120 (78.3%) | 38/40 (95.0%) |
+| 011 `rag` (4 docs) | DeepSeek | **4/4** | 35/40 (87.5%) | 0/4 / 0/4 | 9/27 (33.3%) | 5/132 (3.8%) | 89/120 (74.2%) | 35/40 (87.5%) |
+| 011 `rag` (4 docs) | **Helium `low`** | **4/4** | **38/40 (95.0%)** | **2/4 / 2/4** | **14/30 (46.7%)** | **1/132 (0.8%)** | 93/120 (77.5%) | 35/40 (87.5%) |
+| 013 `direct` (10 docs) | DeepSeek | **9/10** | 95/100 (95.0%) | **7/10 / 7/10** | 21/63 (33.3%) | 12/330 (3.6%) | 197/300 (65.7%) | 93/100 (93.0%) |
+| 013 `direct` (10 docs) | Helium `low` | **9/10** | **97/100 (97.0%)** | **7/10 / 7/10** | **36/62 (58.1%)** | **4/330 (1.2%)** | 190/300 (63.3%) | 93/100 (93.0%) |
+| 013 `hybrid_dossier` | DeepSeek | 9/10 | 94/100 (94.0%) | **6/10 / 6/10** | 25/65 (38.5%) | 11/330 (3.3%) | 203/300 (67.7%) | 95/100 (95.0%) |
+| 013 `hybrid_dossier` | Helium `low` | **10/10** | **95/100 (95.0%)** | 5/10 / 5/10 | **35/63 (55.6%)** | **4/330 (1.2%)** | 197/300 (65.7%) | 95/100 (95.0%) |
+| **Pooled `direct` (28 scored)** | DeepSeek | 27/30 | 267/280 (95.4%) | 18/28 / 18/28 | 58/179 (32.4%) | 48/930 (5.2%) | 558/840 (66.4%) | 260/280 (92.9%) |
+| **Pooled `direct` (28 scored)** | **Helium `low`** | **29/30** | **270/280 (96.4%)** | **20/28 / 20/28** | **101/177 (57.1%)** | **8/930 (0.9%)** | 547/840 (65.1%) | 260/280 (92.9%) |
+| **Pooled ALL modes (60 scored)** | DeepSeek | 59/64 | 564/600 (94.0%) | 33/60 / 34/60 | 125/385 (32.5%) | 80/1992 (4.0%) | 1211/1800 (67.3%) | - |
+| **Pooled ALL modes (60 scored)** | **Helium `low`** | **63/64** | **577/600 (96.2%)** | **39/60 / 39/60** | **217/383 (56.7%)** | **21/1992 (1.1%)** | 1188/1800 (66.0%) | - |
+
+- **Exp 008 reference labels (circularity caveat - drafted by parent model family):** Helium `low` matched DeepSeek on `008_direct` at 389/420 (92.6%, FP=14 FN=17 vs DeepSeek FP=18 FN=13) and hit 48/48 triage (vs 46/48), `toolchain` Spearman `[1.0, 1.0, 1.0]`. On `008_rag`, Helium `low` hit 388/420 (92.4%, FP=14 FN=18 vs DeepSeek 380/420) and `library`/`toolchain` Spearman `[1.0, 1.0, 1.0]`. Notice one genuine Helium `low` miss on `008_direct` (`085af410bef4` `benchmarks`, *"100 times slower... Averaged over an entire benchmark"*, DS 3/3 vs Helium `low` 0/3).
+- **Joaquín 10 human correlation (diagnostic, un-tightened Exp 013):** `direct` DeepSeek `r=0.692/rho=0.768` vs Helium `low` `r=0.586/rho=0.566`; `hybrid_dossier` DeepSeek `r=0.668/rho=0.689` vs Helium `low` `r=0.662/rho=0.646`. (Under Exp 018 tightened wording in Exp 020, Helium `low` rose to `rho=0.730`.)
+- **Helium `low` token totals (completed journals):** `008_direct` 269,528 reasoning / 6.97M prompt; `008_rag` 265,740 / 6.69M; `011_direct` 82,882 / 7.71M; `011_hybrid` 80,878 / 8.09M; `011_rag` 84,826 / 2.31M; `013_direct` 181,769 / 11.54M; `013_hybrid` 179,718 / 12.17M. Zero `empty_reply` or `tool_loop_exhausted` failures in any completed mode.
+
+## Experiment 023 - Third model family: `openai-responses/gpt-6.3-astra` (Joaquín 10, Exp 018 wording)
+
+Pre-registered in [LOG.md](LOG.md) Entry 023; raw results archived in `experiments/results/023_astra/` ([analyze_023.py](analyze_023.py)).
+
+- **Transport discovery:** OpenAI Chat Completions (`openai/gpt-6.3-astra`, `openai/gpt-5.5`) rejects reasoning plus function tools with HTTP 400. Switching to OpenAI Responses (`openai-responses/*`) worked cleanly on both: `gpt-5.5` (`effort = "low"`, 18.3s, 1,232 reasoning tokens, score 5, `1011100100`) and `gpt-6.3-astra` (provider default, 23.4s, 17 reasoning tokens, score 5, `1011100100`, 0 retries).
+- **All 30 journals verified `openai-responses/gpt-6.3-astra`, `completed`, zero errors.**
+
+| Metric (Joaquín 10, Exp 018 wording) | **Astra (default)** | Helium `low` | Helium `high` | Helium `xhigh` | DeepSeek (Exp 018) |
+| --- | --- | --- | --- | --- | --- |
+| Completed / failed | **30/30** | **30/30** | **30/30** | 30/31 (1 `empty_reply`) | **30/30** |
+| Triage unanimity | **10/10** | **10/10** | **10/10** | **10/10** | **10/10** |
+| Per-check repeatability | **99/100 (99.0%)** | 97/100 (97.0%) | **99/100 (99.0%)** | 97/100 (97.0%) | 93/100 (93.0%) |
+| Exact 10-bit / score identity | **9/10 (90%)** | 7/10 (70%) | **9/10 (90%)** | 8/10 (80%) | 6/10 (60%) |
+| Exact quote stability (3/3 pos) | **50/67 (74.6%)** | 37/64 (57.8%) | 27/61 (44.3%) | 29/58 (50.0%) | 21/65 (32.3%) |
+| Stop-tool retries / accepted | 1/330 (0.3%) | 4/330 (1.2%) | 1/330 (0.3%) | **0/330 (0.0%)** | 19/330 (5.8%) |
+| Positive rate | 202/300 (67.3%) | 197/300 (65.7%) | 184/300 (61.3%) | 178/300 (59.3%) | 205/300 (68.3%) |
+| Total reasoning tokens (30 runs) | **1,911 (64/doc)** | 178,461 (5,949/doc) | 967,547 (32,252/doc) | 3,233,677 (107,789/doc) | 852,049 (28,402/doc) |
+| Total completion tokens (30 runs) | **22,881** | 200,832 | 991,231 | 3,258,751 | 887,386 |
+| Wall duration (min / med / max) | **14.4s / 36.6s / 122.8s** | 46.3s / 94.4s / 114.0s | 33.7s / 63.2s / 95.9s | 96.7s / 157.1s / 220.6s | 40.6s / 77.0s / 115.7s |
+| Human mean `r` / `rho` (diag) | **0.675 / 0.787** | 0.657 / 0.730 | 0.605 / 0.546 | 0.643 / 0.577 | **0.675** / 0.705 |
+| Agree vs DeepSeek 018 | 97/100 (97.0%) | **98/100 (98.0%)** | 93/100 (93.0%) | 89/100 (89.0%) | 100/100 |
+
+- **Quote quality check:** On `P3100R8` `future_evolution` (3/3 identical), Astra quoted the `"safe C++"` profile compatibility argument; on `P2806R5` `future_evolution` (3/3 identical), Astra quoted the `*expr-or-braced-init-list*` grammar compatibility with pattern matching; on `P3091R6` `future_evolution` (3/3 identical), Astra quoted `P1255` (`std::reference_or`); on `P2719R7` `future_evolution` (3/3 identical), Astra quoted `std::type_identity` avoiding API explosion; on `P2826R4` `scope_restraint` (3/3), Astra quoted direct recursion; and Astra rejected `P3045R9` `quantitative_reach` (>90% GitHub stars) 3/3. Its lone flip in 100 pairs was `P3100R8` `checkable_artifact` (`[0,0,1]`, citing `P3850` prototype).
+- **Cross-model agreement:** Astra agreed 97/100 with DeepSeek 018, 95/100 with Helium `low`, 94/100 with Helium `high`, and 90/100 with Helium `xhigh`.
+
+## Steps 3 & 4 synthesis: model roles vs sticking to one model
+
+- **Core architectural discovery:** Because Paperweight V2 already decomposes scoring into 10 single-pass binary quote lookups, **heavy chain-of-thought reasoning hurts repeatability, quote stability, speed, and cost** across all three families (64 reasoning tokens/doc on Astra beat 5.9 K on Helium `low`, 28.4 K on DeepSeek, 32.3 K on Helium `high`, and 107.8 K on Helium `xhigh`).
+- **DeepSeek V4 Flash no longer earns a slot:** Helium `low` beat DeepSeek across all 192 pooled doc runs (577/600 vs 564/600 rep, 39/60 vs 33/60 exact, 56.7% vs 32.5% quote stability, 21/1,992 vs 80/1,992 retries, 4.8x fewer reasoning tokens), and Astra beat both on Joaquín 10 (99/100 rep, 9/10 exact, 74.6% quote stability, 1/330 retries, 36.6s median, 64 reasoning tokens/doc, `rho = 0.787`).
+- **Recommendation:** Stick to **one model** - **`openai-responses/gpt-6.3-astra`** (pure `direct` mode) - *if* it confirms the same dominance on Exp 008, Exp 011, and a fresh untouched holdout. Only add a second model (**Astra + Helium `low`**, NOT DeepSeek) if you specifically want a `contested` flag on the ~5% cross-family disagreements (`95/100` agreement).
 
 ## Next decision
 
