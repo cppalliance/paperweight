@@ -476,3 +476,23 @@ Updated `analyze_v2.py`, `analyze_011.py`, `analyze_013.py`, [FINDINGS.md](FINDI
   - `gemini/gemini-helium` (`low`): 50/52 triage, 452/470 (96.2%) rep, 32/47 exact vec (33/47 score), 152/256 (59.4%) quote stab, 14/1,563 (0.9%) retries, `joaquin-10` `r = 0.586 / rho = 0.566`.
 - **Cross-model agreement (470 pairs):** Astra vs Opus `med` **443/470 (94.3%)**, Opus `med` vs Helium `low` 441/470 (93.8%), Astra vs Helium `low` 436/470 (92.8%).
 - **Prompt + rules updated:** [paperweight.md](paperweight.md) now leaves `secondary` at its native provider default unless `secondary_effort` is passed explicitly (fixing the `low` override that hurt Opus 5.6). [AGENTS.md](AGENTS.md) sets the default pair to `openai-responses/gpt-6.3-astra` and `anthropic/claude-opus-5-6` (`medium`). Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).
+
+## 2026-12-30 | 040 | Audit of HTML `<del>`/`<ins>` diff cleanup in `clean_paper()` (negative result: leave `clean_paper()` unchanged)
+
+**Step 1 (pushed):** Fast-forwarded `origin/master` to `c0d657e`.
+
+**Hypothesis tested before modifying `clean_paper()`:** Previous summaries (Entries 032, 034, 037) described `P3433R0`'s `<del>` tags as diff markup slipping into quotes, motivating a test of `<del>`/`<ins>` stripping in `clean_paper()`. Before running models, [audit_diff_tags.py](audit_diff_tags.py) inspected all 52 benchmark papers and all 5,839 archived positive quotes (excluding `033_rag_verify`).
+
+**Findings (zero model tokens spent):**
+- **Docs with markup:** 23/52 benchmark docs contain `<del>` or `<ins>`; 17/52 contain `<del>`. All 12/17 non-`tomd` or wording-only docs place every `<del>` strictly after the `Wording` heading (for example `P3100R8`: 72 after / 0 before; `P2719R7`: 80/0; `P2998R0`: 21/0; `P3407R0`: 10/0; `P2287R6`: 10/0; `P0317R0`: 8/0).
+- **Prose `<del>` tags (5/17 docs) are `tomd` PDF conversion artifacts, not real wording diffs** (all 5 carry `<!-- tomd:` headers):
+  - `holdout-v4/P3433R0.md` (6/6 false `<del>`): `::`, `::pmr::polymorphic_allocator&lt;&gt;`, `(obj...)`.
+  - `holdout-v3/P2946R0.md` (6/6 false `<del>`): syntax-colored C++, section titles, and footnote `1`.
+  - `holdout-v2/P0707R0.md` (1/1 false `<del>`): `static_assert(Regular<S<???>>); // what goes in ???`.
+  - `extreme-v2/P0709R0.md` (2/2 false `<del>`): `"test.exception3"`, `"main.exception"`.
+  - `raw/P2392R0.md` (3/3 double-escaped): `&lt;del&gt;cast-expression&lt;/del&gt;`, `&lt;del&gt;the decl-specifier-seq&lt;/del&gt;`.
+  - Out-of-benchmark `raw/P3412R0.md` (`tomd=True`) similarly wraps 10 real code tokens (`{ or }`, `&lt;CharT, Args...&gt;`, `::string()`, etc.) in `<del>`.
+- **Quote impact across 5,839 archived positive quotes:** Only **27/5,839** contain literal `<del>` or `<ins>` tags - **21/27** from `P3433R0` (`adoption_cost` 18/18 positive, `alternatives` 3/18) and **6/27** from `P2946R0` (`future_evolution`, all 6 citing `behavior<del>1</del>`). **0/5,839** quotes contained real deleted wording-diff markup.
+- **Correction to Entries 032, 034, and 037:** All 4/4 `c10_p3433_alt_del` verifier outputs in `033_rag_verify` returned `misapplied` because the passage describes an internal `product-type` implementation complication, not because of `<del>` diff markup.
+
+**Decision:** Leave [paperweight.md](paperweight.md)'s `clean_paper()` **unchanged**. Deleting `<del>...</del>` contents would corrupt `P3433R0`, `P2946R0`, `P0707R0`, `P0709R0`, and `P3412R0` (for example turning `std<del>::</del>make_obj_using_allocator` into `stdmake_obj_using_allocator`); unwrapping `<del>`/`</del>` tags would merge deleted and inserted text inside real `Proposed Wording` diffs (`P3100R8`, `P2719R7`, `P2998R0`, `P3407R0`, `P2287R6`, `P0317R0`). Fixing false `<del>` emission belongs upstream in `tomd`. Updated [FINDINGS.md](FINDINGS.md) and [STATE.md](STATE.md).

@@ -450,6 +450,16 @@ Opus 5.6 peaked sharply at its native default **`medium`** (88/90 vs 86/90 `low`
 - **Pooled cross-model agreement (470 pairs):** **Astra vs Opus `med` 443/470 (94.3%)**, Opus `med` vs Helium `low` 441/470 (93.8%), Astra vs Helium `low` 436/470 (92.8%).
 - **Bottom line:** Across 52 documents, **`openai-responses/gpt-6.3-astra` (default)** + **`anthropic/claude-opus-5-6` (`medium` default)** is the clear champion `dual_clerk` pair (Astra leads repeatability 98.3% and exact scorecards 40/47; Opus `med` leads triage 52/52, quote stability 74.8%, retries 4/1,563, and Pearson `r = 0.730`).
 
+## Diff-markup audit (`clean_paper()` - negative result)
+
+Reproduced by [audit_diff_tags.py](audit_diff_tags.py) (zero model tokens spent; `LOG.md` Entry 040). Testing before editing `clean_paper()` overturned the assumption in Exps 031, 033, and 036 prose that `P3433R0`'s `<del>` tags represent deleted diff markup slipping into quotes:
+
+- **Across all 52 benchmark papers:** 23/52 contain `<del>` or `<ins>`, 17/52 contain `<del>`, and 12/17 place every `<del>` strictly after the `Wording` heading (for example `P3100R8`: 72/0; `P2719R7`: 80/0; `P2998R0`: 21/0; `P3407R0`: 10/0; `P2287R6`: 10/0; `P0317R0`: 8/0).
+- **All 5/17 papers with `<del>` before a `Wording` heading are `tomd` PDF conversions emitting false `<del>` tags** (`P3433R0`: 6/6 tokens like `::` and `(obj...)`; `P2946R0`: 6/6 syntax-colored code, section titles, and footnote `1`; `P0707R0`: 1/1 `static_assert` line; `P0709R0`: 2/2 string literals; `P2392R0`: 3/3 double-escaped `&lt;del&gt;...&lt;/del&gt;`). Out-of-benchmark `P3412R0` (`tomd`) similarly wraps 10 real code tokens in `<del>`.
+- **Across all 5,839 archived positive quotes (excluding `033_rag_verify`):** **27/5,839** contain literal `<del>`/`<ins>` tags - 21 from `P3433R0` (`adoption_cost` 18/18, `alternatives` 3/18) and 6 from `P2946R0` (`future_evolution`) - and **0/5,839** quote real deleted wording-diff markup.
+- **Exp 033 correction:** All 4/4 `c10_p3433_alt_del` verifier outputs rejected the passage as an internal `product-type` complication rather than `<del>` diff markup.
+- **Decision:** Keep `clean_paper()` unchanged. Stripping `<del>...</del>` content would corrupt `tomd` papers (`std<del>::</del>make_obj_using_allocator` -> `stdmake_obj_using_allocator`), while unwrapping tags would merge deleted and inserted text inside real `Proposed Wording` diffs. False `<del>` emission belongs upstream in `tomd`.
+
 ## Next decision
 
 Choose between: (1) testing the **Helium+RAG quote-verifier hypothesis** (DeepSeek proposes `true` quotes, Helium+RAG verifies only those positive hits to test whether pairing DS recall with Helium precision resolves the 7 diffs without V1 Entry 028's one-sided FP shift), (2) confirming the Experiment 018 wording on a **fresh untouched holdout** across both models (plus deciding whether a prior revision of the same paper counts for `alternatives`), or (3) syncing [paperweight.md](paperweight.md) and choosing the shipping architecture.
