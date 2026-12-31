@@ -1,0 +1,98 @@
+{
+  "P2930R0": {
+    "bytes": 43021,
+    "sha256": "4f4bcfceca1944f7d83aae7289cccea4918339b3b2bd4aad31bd9cf606bbd984",
+    "snapshot": "papers/P2930R0.md",
+    "url": "https://wg21.link/p2930r0"
+  },
+  "N5065": {
+    "bytes": 17879,
+    "sha256": "7067afcc952cd5b7ceb6e15c706749541ee0aca235609ff0673333e566e07108",
+    "snapshot": "papers/N5065.md",
+    "url": "https://wg21.link/n5065"
+  },
+  "P3294R0": {
+    "bytes": 69507,
+    "sha256": "a34583f65024b0338a2ecb54ba27847fe547dc90fd9f5b643177e9ec272b189a",
+    "snapshot": "papers/P3294R0.md",
+    "url": "https://wg21.link/p3294r0"
+  },
+  "P2921R0": {
+    "bytes": 12236,
+    "sha256": "6fa3d55dd42c2f2ee1ff6a003f7adb69bd1b8d2c7355c9f5d6cfe6ceba5b1998",
+    "snapshot": "papers/P2921R0.md",
+    "url": "https://wg21.link/p2921r0"
+  },
+  "P3413R0": {
+    "bytes": 11365,
+    "sha256": "1e1418174aad03a8abb0fdfc6d18cd1e76f7851a2ac762b8be965aea5cb94fc6",
+    "snapshot": "papers/P3413R0.md",
+    "url": "https://wg21.link/p3413r0"
+  },
+  "P3349R0": {
+    "bytes": 5518,
+    "sha256": "2ff8881741acb8c21e0dae5c8eeabc96aaff318aeb9bd448e981b9fdc98a1483",
+    "snapshot": "papers/P3349R0.md",
+    "url": "https://wg21.link/p3349r0"
+  },
+  "P3833R0": {
+    "bytes": 21762,
+    "sha256": "aabdfc23e4b4c19401400ad6247581be4cff2f4bc61e850bd081a039a5461977",
+    "snapshot": "papers/P3833R0.md",
+    "url": "https://wg21.link/p3833r0"
+  },
+  "P3421R0": {
+    "bytes": 6251,
+    "sha256": "77e39eaee3f22f76e86be48afb985a8b0bcb85a109204c639ba5d9a91d02c7a9",
+    "snapshot": "papers/P3421R0.md",
+    "url": "https://wg21.link/p3421r0"
+  },
+  "P2998R0": {
+    "bytes": 29230,
+    "sha256": "3762c7145c804f24807eaaf8bbb2249ddfdcd70936044de24b717889746a9f96",
+    "snapshot": "papers/P2998R0.md",
+    "url": "https://wg21.link/p2998r0"
+  },
+  "P3425R0": {
+    "bytes": 46224,
+    "sha256": "f20f5e56109a833f351765b0530329423f6b492f6cbd03f6a0e23e76dc3440aa",
+    "snapshot": "papers/P3425R0.md",
+    "url": "https://wg21.link/p3425r0"
+  },
+  "P3433R0": {
+    "bytes": 6473,
+    "sha256": "50b29462955bf6515899fc16bf77a6ba67e5586d732030e1f22c1e04053b3117",
+    "snapshot": "papers/P3433R0.md",
+    "url": "https://wg21.link/p3433r0"
+  },
+  "P4452R0": {
+    "bytes": 16356,
+    "sha256": "955df3d6487605d2363ea7d3bbf90adee3190ac7d8ec7cb2e8437e76b83262be",
+    "snapshot": "papers/P4452R0.md",
+    "url": "https://wg21.link/p4452r0"
+  },
+  "P3367R0": {
+    "bytes": 46224,
+    "sha256": "63d6a54849eaf914224938562cef3c8b7630bdd656f4d72a9d2a3db642a5d708",
+    "snapshot": "papers/P3367R0.md",
+    "url": "https://wg21.link/p3367r0"
+  },
+  "P2645R0": {
+    "bytes": 12993,
+    "sha256": "4793552393b4440efe7a4daae5960af6a6d85f0784265ec1eb865d6885a6c36b",
+    "snapshot": "papers/P2645R0.md",
+    "url": "https://wg21.link/p2645r0"
+  },
+  "P3407R0": {
+    "bytes": 39790,
+    "sha256": "0cd4b171da274fe60c34c590f6a6e9a65738923f19ef1366a1db9482ef891601",
+    "snapshot": "papers/P3407R0.md",
+    "url": "https://wg21.link/p3407r0"
+  },
+  "P3153R0": {
+    "bytes": 77525,
+    "sha256": "75ad63f60d5ade7d371d7513e8491a0cbb9da0ff0409f93b4886c4898ed5d8b0",
+    "snapshot": "papers/P3153R0.md",
+    "url": "https://wg21.link/p3153r0"
+  }
+}
